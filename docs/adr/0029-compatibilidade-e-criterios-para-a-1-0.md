@@ -32,6 +32,10 @@ Para a 1.0, a interface deixa de crescer: capacidades novas vão para interfaces
 `IAccessProvisioningClient` (ADR 0024), e o `AccessClient` as implementa. As sobrecargas com parâmetros opcionais seguem o padrão do
 ADR 0006.
 
+**Recorte da 1.0.** Só entram na garantia da 1.0 as operações validadas em hardware, conforme a
+[matriz de validação](../matriz-validacao.md) (#67). As demais, incluindo chaves HID, código OEM e REP iDClass enquanto
+não houver registro, continuam no pacote marcadas como não validadas e fora da promessa de compatibilidade.
+
 **Critérios de saída do alpha (para a 1.0):**
 1. Cassetes gravados nos firmwares 6.9.12 e 6.13.1 e conferidos com o simulador (ADR 0011). Issue #31.
 2. Exceções por desfecho estáveis e sem tipo exato no consumo (ADR 0026). Issues #32 e #34.
@@ -39,8 +43,8 @@ ADR 0006.
 4. Uma rodada de validação num iDFace real e a medição com 1 mil e 10 mil usuários. Issues #33 e #35.
 5. Investigação do PIN `UNKNOWN` e teste no firmware V6.26. Issue #36.
 6. Validação em outros firmwares e modelos da linha de acesso. Issue #40.
-7. `PublicAPI.Unshipped.txt` revisado e sem `[Obsolete]` remanescente da 0.x que a política não preveja. Issue a abrir.
-8. Pelo menos uma versão beta sem quebra de API. Issue a abrir.
+7. `PublicAPI.Unshipped.txt` revisado e sem `[Obsolete]` remanescente da 0.x que a política não preveja. Issue #69.
+8. Pelo menos uma versão beta sem quebra de API. Issue #70.
 
 ## Consequências
 

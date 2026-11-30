@@ -7,12 +7,17 @@
 Levantamento atualizado em 2026-11-20 sobre as **96 páginas** (dump em [`docs/controlid-api`](controlid-api/README.md)) da [documentação oficial da linha de acesso](https://www.controlid.com.br/docs/access-api-pt/). Cada endpoint, objeto, evento e seção de configuração
 documentados tem um método, modelo ou rota tipados no pacote.
 
-| Item | Cobertura |
-| --- | --- |
-| Endpoints chamados no equipamento | 180 de 180 (os 11 de chaves HID e OEM pelo `IAccessProvisioningClient`, ADR 0024); 2 fora por decisão: `tests/ControlId.Net.Tests/Cobertura/nao-cobrir.txt` |
-| Rotas que o equipamento chama no seu servidor (Monitor, Push, modo online) | todas, no `ControlId.Net.AspNetCore` |
-| Objetos (`load/create/modify/destroy_objects`) | 37 de 37, com modelo e CRUD tipado |
-| Seções de configuração | 34 seções, 245 parâmetros |
+| Item | Cobertura | Validação em equipamento |
+| --- | --- | --- |
+| Endpoints chamados no equipamento | 169 de 169, sem contar HID e OEM; 2 fora por decisão: `tests/ControlId.Net.Tests/Cobertura/nao-cobrir.txt` | parcial |
+| Rotas que o equipamento chama no seu servidor (Monitor, Push, modo online) | todas, no `ControlId.Net.AspNetCore` | parcial |
+| Objetos (`load/create/modify/destroy_objects`) | 37 de 37, com modelo e CRUD tipado | parcial |
+| Seções de configuração | 34 seções, 245 parâmetros | parcial |
+| Chaves do leitor HID e código OEM (`IAccessProvisioningClient`, ADR 0024) | 11 endpoints implementados, fora do total acima | **não validado** |
+| REP iDClass (`RepClient`) | 47 comandos implementados, fora do total acima | **não validado** |
+
+"Cobertura" quer dizer método tipado conforme a documentação, não teste em hardware. O que já foi observado num equipamento
+real, operação por operação, está na [matriz de validação](matriz-validacao.md).
 
 A lista de endpoints abaixo é a mesma do teste `DocumentationCoverageTests`, que chama cada método contra um
 equipamento simulado e confere o endpoint e o método HTTP. Ao surgir um endpoint novo na documentação,

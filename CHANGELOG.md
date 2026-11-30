@@ -4,7 +4,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 
 ## [Unreleased]
 
-## [0.11.0-alpha.1] - 2026-11-27
+## [0.11.0-alpha.1] - 2026-11-30
 
 Resolve as issues abertas do repositório. Tem mudanças de comportamento: veja **Changed** e o [guia de migração para a 0.11](docs/migrando-para-0.11.md).
 
@@ -39,6 +39,7 @@ Resolve as issues abertas do repositório. Tem mudanças de comportamento: veja 
 - **Contrato do JSON do modo online** (#64): [docs/modo-online-respostas.md](docs/modo-online-respostas.md) documenta o envelope `result`, os campos e os códigos de `event`, o formato de `actions`, o fallback de `ControlIdOnlineOptions` e as regras de `device_id` e token; `OnlineResponseContractTests` verifica o contrato.
 - **Upsert parcial** (#66): a documentação de `CreateOrModifyObjectsAsync` descreve o que fica gravado quando o fallback falha no meio e que repetir a chamada converge para o estado desejado sem duplicar registros.
 - **Matriz de validação e cassetes** (#67): [docs/matriz-validacao.md](docs/matriz-validacao.md) reúne modelo × firmware × operação do que foi observado em equipamento real e ensina a gravar um cassete; `CassetteRegressionTests` reproduz os cassetes com `ReplayHandler`, e o cassete sintético cobre login + `system_information`.
+- **Recorte da 1.0** (#67): a tabela de [cobertura](docs/COBERTURA.md) separa implementado de validado, com HID/OEM e REP fora do total e marcados como não validados; o [ADR 0029](docs/adr/0029-compatibilidade-e-criterios-para-a-1-0.md) limita a garantia da 1.0 às operações validadas em hardware.
 - **ADR 0031** (#68): [docs/adr/0031-sem-camada-result.md](docs/adr/0031-sem-camada-result.md) registra a decisão de não criar `TryXxxAsync` nem `Result<T>`/`CommandOutcome` por ora e mostra como adaptar o desfecho no consumidor.
 
 ### Fixed
