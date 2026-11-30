@@ -105,9 +105,9 @@ public sealed class ObjectMetadata
 {
     /// <summary>Campos da tabela, por nome.</summary>
     [JsonPropertyName("fields")]
-    public Dictionary<string, ObjectFieldMetadata> Fields { get; set; } = new();
+    public IReadOnlyDictionary<string, ObjectFieldMetadata> Fields { get; set; } = new Dictionary<string, ObjectFieldMetadata>();
 
     /// <summary>Relacionamentos de join: nome do join para as referências <c>{ object, field }</c>.</summary>
     [JsonPropertyName("joins")]
-    public Dictionary<string, List<ForeignKey>> Joins { get; set; } = new();
+    public IReadOnlyDictionary<string, IReadOnlyList<ForeignKey>> Joins { get; set; } = new Dictionary<string, IReadOnlyList<ForeignKey>>();
 }

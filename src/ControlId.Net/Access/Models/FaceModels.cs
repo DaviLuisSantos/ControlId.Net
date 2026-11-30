@@ -142,7 +142,7 @@ public sealed class FaceImageResult
 
     /// <summary>Motivos da recusa.</summary>
     [JsonPropertyName("errors")]
-    public List<FaceImageError> Errors { get; set; } = new();
+    public IReadOnlyList<FaceImageError> Errors { get; set; } = [];
 
     /// <summary>Template facial em Base64 (extrações).</summary>
     [JsonPropertyName("face_template")]

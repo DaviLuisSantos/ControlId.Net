@@ -64,7 +64,7 @@ public sealed class WifiData
 {
     /// <summary>Adaptadores detectados (<c>"internal"</c> e/ou <c>"usb"</c>).</summary>
     [JsonPropertyName("available_adapters")]
-    public List<string> AvailableAdapters { get; set; } = new();
+    public IReadOnlyList<string> AvailableAdapters { get; set; } = [];
 
     /// <summary>Adaptador selecionado, como o equipamento informa (<c>"internal"</c>, <c>"usb"</c> ou <c>"disabled"</c>).</summary>
     [JsonPropertyName("source")]

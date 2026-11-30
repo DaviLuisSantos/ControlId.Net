@@ -34,7 +34,7 @@ public sealed class DaoNotification : MonitorNotification
 {
     /// <summary>Registros alterados.</summary>
     [JsonPropertyName("object_changes")]
-    public List<ObjectChange> ObjectChanges { get; set; } = new();
+    public IReadOnlyList<ObjectChange> ObjectChanges { get; set; } = [];
 
     /// <summary>Atalho: logs de acesso inseridos nesta notificação.</summary>
     public IReadOnlyList<AccessLog> GetInsertedAccessLogs() =>

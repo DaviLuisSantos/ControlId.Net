@@ -9,11 +9,11 @@ public sealed class DoorsState
 {
     /// <summary>Portas acionadas por relé (iDAccess, iDFit, iDBox).</summary>
     [JsonPropertyName("doors")]
-    public List<DoorState> Doors { get; set; } = new();
+    public IReadOnlyList<DoorState> Doors { get; set; } = [];
 
     /// <summary>SecBoxes (iDFlex, iDAccess Pro, iDAccess Nano).</summary>
     [JsonPropertyName("sec_boxes")]
-    public List<DoorState> SecBoxes { get; set; } = new();
+    public IReadOnlyList<DoorState> SecBoxes { get; set; } = [];
 }
 
 /// <summary>Resposta de <c>alarm_status.fcgi</c>.</summary>

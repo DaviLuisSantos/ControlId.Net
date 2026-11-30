@@ -36,15 +36,15 @@ public sealed class IoState
 {
     /// <summary>Um item por GPIO do equipamento.</summary>
     [JsonPropertyName("gpios")]
-    public List<IoGpioState> Gpios { get; set; } = new();
+    public IReadOnlyList<IoGpioState> Gpios { get; set; } = [];
 
     /// <summary>Um item por relé do equipamento.</summary>
     [JsonPropertyName("relays")]
-    public List<IoRelayState> Relays { get; set; } = new();
+    public IReadOnlyList<IoRelayState> Relays { get; set; } = [];
 
     /// <summary>Um item por SecBox conectada.</summary>
     [JsonPropertyName("sec_boxes")]
-    public List<IoSecBoxState> SecBoxes { get; set; } = new();
+    public IReadOnlyList<IoSecBoxState> SecBoxes { get; set; } = [];
 }
 
 /// <summary>Estado de um GPIO em <see cref="IoState"/>. Os campos anuláveis só vêm quando o GPIO tem o papel/estado que os define.</summary>

@@ -45,6 +45,13 @@
   </Suppression>
   <Suppression>
     <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:ControlId.Access.AccessClient.SyncUserAsync(ControlId.Access.DesiredUser,System.Threading.CancellationToken)</Target>
+    <Left>lib/net8.0/ControlId.Net.dll</Left>
+    <Right>lib/net8.0/ControlId.Net.dll</Right>
+    <IsBaselineSuppression>true</IsBaselineSuppression>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
     <Target>M:ControlId.Access.AccessDeviceEvent.get_TimestampUtc</Target>
     <Left>lib/net8.0/ControlId.Net.dll</Left>
     <Right>lib/net8.0/ControlId.Net.dll</Right>
@@ -60,6 +67,27 @@
   <Suppression>
     <DiagnosticId>CP0002</DiagnosticId>
     <Target>M:ControlId.Access.ChangeLog.get_TimestampUtc</Target>
+    <Left>lib/net8.0/ControlId.Net.dll</Left>
+    <Right>lib/net8.0/ControlId.Net.dll</Right>
+    <IsBaselineSuppression>true</IsBaselineSuppression>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:ControlId.Access.DoorsState.get_Doors</Target>
+    <Left>lib/net8.0/ControlId.Net.dll</Left>
+    <Right>lib/net8.0/ControlId.Net.dll</Right>
+    <IsBaselineSuppression>true</IsBaselineSuppression>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:ControlId.Access.DoorsState.get_SecBoxes</Target>
+    <Left>lib/net8.0/ControlId.Net.dll</Left>
+    <Right>lib/net8.0/ControlId.Net.dll</Right>
+    <IsBaselineSuppression>true</IsBaselineSuppression>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:ControlId.Access.FaceImageResult.get_Errors</Target>
     <Left>lib/net8.0/ControlId.Net.dll</Left>
     <Right>lib/net8.0/ControlId.Net.dll</Right>
     <IsBaselineSuppression>true</IsBaselineSuppression>
@@ -94,6 +122,55 @@
   </Suppression>
   <Suppression>
     <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:ControlId.Access.IAccessClient.SyncUserAsync(ControlId.Access.DesiredUser,System.Threading.CancellationToken)</Target>
+    <Left>lib/net8.0/ControlId.Net.dll</Left>
+    <Right>lib/net8.0/ControlId.Net.dll</Right>
+    <IsBaselineSuppression>true</IsBaselineSuppression>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:ControlId.Access.IoState.get_Gpios</Target>
+    <Left>lib/net8.0/ControlId.Net.dll</Left>
+    <Right>lib/net8.0/ControlId.Net.dll</Right>
+    <IsBaselineSuppression>true</IsBaselineSuppression>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:ControlId.Access.IoState.get_Relays</Target>
+    <Left>lib/net8.0/ControlId.Net.dll</Left>
+    <Right>lib/net8.0/ControlId.Net.dll</Right>
+    <IsBaselineSuppression>true</IsBaselineSuppression>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:ControlId.Access.IoState.get_SecBoxes</Target>
+    <Left>lib/net8.0/ControlId.Net.dll</Left>
+    <Right>lib/net8.0/ControlId.Net.dll</Right>
+    <IsBaselineSuppression>true</IsBaselineSuppression>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:ControlId.Access.Monitoring.DaoNotification.get_ObjectChanges</Target>
+    <Left>lib/net8.0/ControlId.Net.dll</Left>
+    <Right>lib/net8.0/ControlId.Net.dll</Right>
+    <IsBaselineSuppression>true</IsBaselineSuppression>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:ControlId.Access.ObjectMetadata.get_Fields</Target>
+    <Left>lib/net8.0/ControlId.Net.dll</Left>
+    <Right>lib/net8.0/ControlId.Net.dll</Right>
+    <IsBaselineSuppression>true</IsBaselineSuppression>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:ControlId.Access.ObjectMetadata.get_Joins</Target>
+    <Left>lib/net8.0/ControlId.Net.dll</Left>
+    <Right>lib/net8.0/ControlId.Net.dll</Right>
+    <IsBaselineSuppression>true</IsBaselineSuppression>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
     <Target>M:ControlId.Access.Online.ExitButtonLog.get_TimeUtc</Target>
     <Left>lib/net8.0/ControlId.Net.dll</Left>
     <Right>lib/net8.0/ControlId.Net.dll</Right>
@@ -102,6 +179,34 @@
   <Suppression>
     <DiagnosticId>CP0002</DiagnosticId>
     <Target>M:ControlId.Access.Online.OnlineIdentificationEvent.get_TimeUtc</Target>
+    <Left>lib/net8.0/ControlId.Net.dll</Left>
+    <Right>lib/net8.0/ControlId.Net.dll</Right>
+    <IsBaselineSuppression>true</IsBaselineSuppression>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:ControlId.Access.RemoteEnrollResult.get_Fingerprints</Target>
+    <Left>lib/net8.0/ControlId.Net.dll</Left>
+    <Right>lib/net8.0/ControlId.Net.dll</Right>
+    <IsBaselineSuppression>true</IsBaselineSuppression>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:ControlId.Access.WifiData.get_AvailableAdapters</Target>
+    <Left>lib/net8.0/ControlId.Net.dll</Left>
+    <Right>lib/net8.0/ControlId.Net.dll</Right>
+    <IsBaselineSuppression>true</IsBaselineSuppression>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:ControlId.Rep.RepCsvImportResult.get_ErrorRows</Target>
+    <Left>lib/net8.0/ControlId.Net.dll</Left>
+    <Right>lib/net8.0/ControlId.Net.dll</Right>
+    <IsBaselineSuppression>true</IsBaselineSuppression>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:ControlId.Rep.RepUserPage.get_Users</Target>
     <Left>lib/net8.0/ControlId.Net.dll</Left>
     <Right>lib/net8.0/ControlId.Net.dll</Right>
     <IsBaselineSuppression>true</IsBaselineSuppression>
@@ -136,6 +241,13 @@
   </Suppression>
   <Suppression>
     <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:ControlId.Access.AccessClient.SyncUserAsync(ControlId.Access.DesiredUser,System.Threading.CancellationToken)</Target>
+    <Left>lib/netstandard2.0/ControlId.Net.dll</Left>
+    <Right>lib/netstandard2.0/ControlId.Net.dll</Right>
+    <IsBaselineSuppression>true</IsBaselineSuppression>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
     <Target>M:ControlId.Access.AccessDeviceEvent.get_TimestampUtc</Target>
     <Left>lib/netstandard2.0/ControlId.Net.dll</Left>
     <Right>lib/netstandard2.0/ControlId.Net.dll</Right>
@@ -151,6 +263,27 @@
   <Suppression>
     <DiagnosticId>CP0002</DiagnosticId>
     <Target>M:ControlId.Access.ChangeLog.get_TimestampUtc</Target>
+    <Left>lib/netstandard2.0/ControlId.Net.dll</Left>
+    <Right>lib/netstandard2.0/ControlId.Net.dll</Right>
+    <IsBaselineSuppression>true</IsBaselineSuppression>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:ControlId.Access.DoorsState.get_Doors</Target>
+    <Left>lib/netstandard2.0/ControlId.Net.dll</Left>
+    <Right>lib/netstandard2.0/ControlId.Net.dll</Right>
+    <IsBaselineSuppression>true</IsBaselineSuppression>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:ControlId.Access.DoorsState.get_SecBoxes</Target>
+    <Left>lib/netstandard2.0/ControlId.Net.dll</Left>
+    <Right>lib/netstandard2.0/ControlId.Net.dll</Right>
+    <IsBaselineSuppression>true</IsBaselineSuppression>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:ControlId.Access.FaceImageResult.get_Errors</Target>
     <Left>lib/netstandard2.0/ControlId.Net.dll</Left>
     <Right>lib/netstandard2.0/ControlId.Net.dll</Right>
     <IsBaselineSuppression>true</IsBaselineSuppression>
@@ -185,6 +318,55 @@
   </Suppression>
   <Suppression>
     <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:ControlId.Access.IAccessClient.SyncUserAsync(ControlId.Access.DesiredUser,System.Threading.CancellationToken)</Target>
+    <Left>lib/netstandard2.0/ControlId.Net.dll</Left>
+    <Right>lib/netstandard2.0/ControlId.Net.dll</Right>
+    <IsBaselineSuppression>true</IsBaselineSuppression>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:ControlId.Access.IoState.get_Gpios</Target>
+    <Left>lib/netstandard2.0/ControlId.Net.dll</Left>
+    <Right>lib/netstandard2.0/ControlId.Net.dll</Right>
+    <IsBaselineSuppression>true</IsBaselineSuppression>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:ControlId.Access.IoState.get_Relays</Target>
+    <Left>lib/netstandard2.0/ControlId.Net.dll</Left>
+    <Right>lib/netstandard2.0/ControlId.Net.dll</Right>
+    <IsBaselineSuppression>true</IsBaselineSuppression>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:ControlId.Access.IoState.get_SecBoxes</Target>
+    <Left>lib/netstandard2.0/ControlId.Net.dll</Left>
+    <Right>lib/netstandard2.0/ControlId.Net.dll</Right>
+    <IsBaselineSuppression>true</IsBaselineSuppression>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:ControlId.Access.Monitoring.DaoNotification.get_ObjectChanges</Target>
+    <Left>lib/netstandard2.0/ControlId.Net.dll</Left>
+    <Right>lib/netstandard2.0/ControlId.Net.dll</Right>
+    <IsBaselineSuppression>true</IsBaselineSuppression>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:ControlId.Access.ObjectMetadata.get_Fields</Target>
+    <Left>lib/netstandard2.0/ControlId.Net.dll</Left>
+    <Right>lib/netstandard2.0/ControlId.Net.dll</Right>
+    <IsBaselineSuppression>true</IsBaselineSuppression>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:ControlId.Access.ObjectMetadata.get_Joins</Target>
+    <Left>lib/netstandard2.0/ControlId.Net.dll</Left>
+    <Right>lib/netstandard2.0/ControlId.Net.dll</Right>
+    <IsBaselineSuppression>true</IsBaselineSuppression>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
     <Target>M:ControlId.Access.Online.ExitButtonLog.get_TimeUtc</Target>
     <Left>lib/netstandard2.0/ControlId.Net.dll</Left>
     <Right>lib/netstandard2.0/ControlId.Net.dll</Right>
@@ -193,6 +375,34 @@
   <Suppression>
     <DiagnosticId>CP0002</DiagnosticId>
     <Target>M:ControlId.Access.Online.OnlineIdentificationEvent.get_TimeUtc</Target>
+    <Left>lib/netstandard2.0/ControlId.Net.dll</Left>
+    <Right>lib/netstandard2.0/ControlId.Net.dll</Right>
+    <IsBaselineSuppression>true</IsBaselineSuppression>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:ControlId.Access.RemoteEnrollResult.get_Fingerprints</Target>
+    <Left>lib/netstandard2.0/ControlId.Net.dll</Left>
+    <Right>lib/netstandard2.0/ControlId.Net.dll</Right>
+    <IsBaselineSuppression>true</IsBaselineSuppression>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:ControlId.Access.WifiData.get_AvailableAdapters</Target>
+    <Left>lib/netstandard2.0/ControlId.Net.dll</Left>
+    <Right>lib/netstandard2.0/ControlId.Net.dll</Right>
+    <IsBaselineSuppression>true</IsBaselineSuppression>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:ControlId.Rep.RepCsvImportResult.get_ErrorRows</Target>
+    <Left>lib/netstandard2.0/ControlId.Net.dll</Left>
+    <Right>lib/netstandard2.0/ControlId.Net.dll</Right>
+    <IsBaselineSuppression>true</IsBaselineSuppression>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:ControlId.Rep.RepUserPage.get_Users</Target>
     <Left>lib/netstandard2.0/ControlId.Net.dll</Left>
     <Right>lib/netstandard2.0/ControlId.Net.dll</Right>
     <IsBaselineSuppression>true</IsBaselineSuppression>

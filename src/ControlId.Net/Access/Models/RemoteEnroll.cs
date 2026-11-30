@@ -183,7 +183,7 @@ public sealed class RemoteEnrollResult
 
     /// <summary>Digital: imagem capturada em cada etapa do cadastro.</summary>
     [JsonPropertyName("fingerprints")]
-    public List<CapturedImage>? Fingerprints { get; set; }
+    public IReadOnlyList<CapturedImage>? Fingerprints { get; set; }
 
     /// <summary>
     /// Face capturada no modo online (<c>face_create</c>, campo <c>face</c>). No cadastro síncrono e no Monitor a foto

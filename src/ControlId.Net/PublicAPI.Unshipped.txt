@@ -18,3 +18,35 @@
 *REMOVED*ControlId.Access.IAccessClient.ResetToFactoryDefaultAsync(bool keepNetworkSettings, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
 *REMOVED*ControlId.Access.Online.ExitButtonLog.TimeUtc.get -> System.DateTimeOffset
 *REMOVED*ControlId.Access.Online.OnlineIdentificationEvent.TimeUtc.get -> System.DateTimeOffset?
+*REMOVED*ControlId.Access.DoorsState.Doors.get -> System.Collections.Generic.List<ControlId.Access.Monitoring.DoorState!>!
+*REMOVED*ControlId.Access.DoorsState.SecBoxes.get -> System.Collections.Generic.List<ControlId.Access.Monitoring.DoorState!>!
+*REMOVED*ControlId.Access.FaceImageResult.Errors.get -> System.Collections.Generic.List<ControlId.Access.FaceImageError!>!
+*REMOVED*ControlId.Access.Monitoring.DaoNotification.ObjectChanges.get -> System.Collections.Generic.List<ControlId.Access.Monitoring.ObjectChange!>!
+*REMOVED*ControlId.Access.RemoteEnrollResult.Fingerprints.get -> System.Collections.Generic.List<ControlId.Access.CapturedImage!>?
+*REMOVED*ControlId.Rep.RepCsvImportResult.ErrorRows.get -> System.Collections.Generic.List<int>!
+*REMOVED*ControlId.Rep.RepUserPage.Users.get -> System.Collections.Generic.List<ControlId.Rep.RepUser!>!
+*REMOVED*ControlId.Access.IoState.Gpios.get -> System.Collections.Generic.List<ControlId.Access.IoGpioState!>!
+*REMOVED*ControlId.Access.IoState.Relays.get -> System.Collections.Generic.List<ControlId.Access.IoRelayState!>!
+*REMOVED*ControlId.Access.IoState.SecBoxes.get -> System.Collections.Generic.List<ControlId.Access.IoSecBoxState!>!
+*REMOVED*ControlId.Access.ObjectMetadata.Fields.get -> System.Collections.Generic.Dictionary<string!, ControlId.Access.ObjectFieldMetadata!>!
+*REMOVED*ControlId.Access.ObjectMetadata.Joins.get -> System.Collections.Generic.Dictionary<string!, System.Collections.Generic.List<ControlId.Access.ForeignKey!>!>!
+*REMOVED*ControlId.Access.WifiData.AvailableAdapters.get -> System.Collections.Generic.List<string!>!
+*REMOVED*ControlId.Access.AccessClient.SyncUserAsync(ControlId.Access.DesiredUser! desired, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<ControlId.Access.UserSyncResult!>!
+*REMOVED*ControlId.Access.AccessClient.SyncUserAsync(ControlId.Access.DesiredUser! desired, ControlId.Access.UserSyncOptions? options, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task<ControlId.Access.UserSyncResult!>!
+*REMOVED*ControlId.Access.IAccessClient.SyncUserAsync(ControlId.Access.DesiredUser! desired, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<ControlId.Access.UserSyncResult!>!
+*REMOVED*ControlId.Access.IAccessClient.SyncUserAsync(ControlId.Access.DesiredUser! desired, ControlId.Access.UserSyncOptions? options, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task<ControlId.Access.UserSyncResult!>!
+ControlId.Access.DoorsState.Doors.get -> System.Collections.Generic.IReadOnlyList<ControlId.Access.Monitoring.DoorState!>!
+ControlId.Access.DoorsState.SecBoxes.get -> System.Collections.Generic.IReadOnlyList<ControlId.Access.Monitoring.DoorState!>!
+ControlId.Access.FaceImageResult.Errors.get -> System.Collections.Generic.IReadOnlyList<ControlId.Access.FaceImageError!>!
+ControlId.Access.Monitoring.DaoNotification.ObjectChanges.get -> System.Collections.Generic.IReadOnlyList<ControlId.Access.Monitoring.ObjectChange!>!
+ControlId.Access.RemoteEnrollResult.Fingerprints.get -> System.Collections.Generic.IReadOnlyList<ControlId.Access.CapturedImage!>?
+ControlId.Rep.RepCsvImportResult.ErrorRows.get -> System.Collections.Generic.IReadOnlyList<int>!
+ControlId.Rep.RepUserPage.Users.get -> System.Collections.Generic.IReadOnlyList<ControlId.Rep.RepUser!>!
+ControlId.Access.IoState.Gpios.get -> System.Collections.Generic.IReadOnlyList<ControlId.Access.IoGpioState!>!
+ControlId.Access.IoState.Relays.get -> System.Collections.Generic.IReadOnlyList<ControlId.Access.IoRelayState!>!
+ControlId.Access.IoState.SecBoxes.get -> System.Collections.Generic.IReadOnlyList<ControlId.Access.IoSecBoxState!>!
+ControlId.Access.ObjectMetadata.Fields.get -> System.Collections.Generic.IReadOnlyDictionary<string!, ControlId.Access.ObjectFieldMetadata!>!
+ControlId.Access.ObjectMetadata.Joins.get -> System.Collections.Generic.IReadOnlyDictionary<string!, System.Collections.Generic.IReadOnlyList<ControlId.Access.ForeignKey!>!>!
+ControlId.Access.WifiData.AvailableAdapters.get -> System.Collections.Generic.IReadOnlyList<string!>!
+ControlId.Access.AccessClient.SyncUserAsync(ControlId.Access.DesiredUser! desired, ControlId.Access.UserSyncOptions? options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<ControlId.Access.UserSyncResult!>!
+ControlId.Access.IAccessClient.SyncUserAsync(ControlId.Access.DesiredUser! desired, ControlId.Access.UserSyncOptions? options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<ControlId.Access.UserSyncResult!>!

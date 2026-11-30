@@ -131,7 +131,7 @@ public sealed class RepUserPage
     [JsonPropertyName("count")] public int Count { get; set; }
 
     /// <summary>Usuários desta página.</summary>
-    [JsonPropertyName("users")] public List<RepUser> Users { get; set; } = new();
+    [JsonPropertyName("users")] public IReadOnlyList<RepUser> Users { get; set; } = [];
 }
 
 /// <summary>Modo de operação do REP.</summary>

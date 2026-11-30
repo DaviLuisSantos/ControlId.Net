@@ -65,5 +65,5 @@ public sealed class RepCsvImportResult
     [JsonPropertyName("imported_templates_num")] public int ImportedTemplates { get; set; }
 
     /// <summary>Linhas do CSV com erro.</summary>
-    [JsonPropertyName("error_in_rows")] public List<int> ErrorRows { get; set; } = new();
+    [JsonPropertyName("error_in_rows")] public IReadOnlyList<int> ErrorRows { get; set; } = [];
 }

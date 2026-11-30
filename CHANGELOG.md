@@ -4,6 +4,10 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 
 ## [Unreleased]
 
+### Changed
+- **`SyncUserAsync` com uma assinatura só** (#69): `SyncUserAsync(desired, options = null, cancellationToken = default)`. **Migração:** quem passava o token como segundo argumento escreve `cancellationToken: token` ([guia](docs/migrando-para-0.12.md)).
+- **Coleções das respostas somente leitura** (#69): `DoorsState`, `IoState`, `ObjectMetadata`, `FaceImageResult`, `RemoteEnrollResult`, `WifiData`, `DaoNotification`, `RepUserPage` e `RepCsvImportResult` expõem `IReadOnlyList<T>` e `IReadOnlyDictionary<,>`. **Migração:** copie com `ToList()` quando precisar alterar.
+
 ### Removed
 - **APIs obsoletas** (#69), com [guia de migração](docs/migrando-para-0.12.md): as sobrecargas sem `DataLossConfirmation` de `DeleteAllUserImagesAsync`, `DeleteAllFaceTemplatesAsync`, `DeleteAllAdministratorsAsync` e `ResetToFactoryDefaultAsync`; as propriedades `*Utc` de `AccessDeviceEvent`, `AlarmLog`, `ChangeLog`, `ExitButtonLog` e `OnlineIdentificationEvent` (use as `Local*`); e `SecBoxsSettings` (use `SecBoxSettings`).
 

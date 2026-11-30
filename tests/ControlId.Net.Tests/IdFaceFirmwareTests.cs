@@ -98,7 +98,7 @@ public class IdFaceFirmwareTests
         Assert.True(extracted.Success);
         Assert.Equal("QUJD", extracted.FaceTemplate);
         Assert.False(rejected.Success);
-        Assert.False(new FaceImageResult { Errors = { new FaceImageError { Code = 2 } } }.Success);
+        Assert.False(new FaceImageResult { Errors = new[] { new FaceImageError { Code = 2 } } }.Success);
     }
 
     [Fact]

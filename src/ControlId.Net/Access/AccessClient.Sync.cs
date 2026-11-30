@@ -45,12 +45,8 @@ public sealed partial class AccessClient
     }
 
     /// <inheritdoc/>
-    public Task<UserSyncResult> SyncUserAsync(DesiredUser desired, CancellationToken cancellationToken = default) =>
-        SyncUserAsync(desired, null, cancellationToken);
-
-    /// <inheritdoc/>
     public async Task<UserSyncResult> SyncUserAsync(
-        DesiredUser desired, UserSyncOptions? options, CancellationToken cancellationToken)
+        DesiredUser desired, UserSyncOptions? options = null, CancellationToken cancellationToken = default)
     {
         if (desired is null)
         {
