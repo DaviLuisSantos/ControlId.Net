@@ -155,10 +155,6 @@ public partial interface IAccessClient : IControlIdClient
     /// <summary>Remove as fotos que não pertencem a nenhum usuário (<c>dangling</c>).</summary>
     Task DeleteDanglingUserImagesAsync(CancellationToken cancellationToken = default);
 
-    /// <summary>Remove as fotos de todos os usuários. Obsoleto: use a sobrecarga com <see cref="DataLossConfirmation"/>.</summary>
-    [Obsolete("Apaga dados sem volta: use a sobrecarga com DataLossConfirmation.Confirmed.")]
-    Task DeleteAllUserImagesAsync(CancellationToken cancellationToken = default);
-
     /// <summary>
     /// Remove as fotos de todos os usuários (e, no facial, o cadastro facial deles), sem volta. Exige
     /// <see cref="DataLossConfirmation.Confirmed"/>.
@@ -180,10 +176,6 @@ public partial interface IAccessClient : IControlIdClient
 
     /// <summary><c>face_template_destroy.fcgi</c>: remove os templates faciais dos usuários informados.</summary>
     Task DeleteFaceTemplatesAsync(IEnumerable<long> userIds, CancellationToken cancellationToken = default);
-
-    /// <summary><c>face_template_destroy.fcgi</c> com <c>all</c>. Obsoleto: use a sobrecarga com <see cref="DataLossConfirmation"/>.</summary>
-    [Obsolete("Apaga dados sem volta: use a sobrecarga com DataLossConfirmation.Confirmed.")]
-    Task DeleteAllFaceTemplatesAsync(CancellationToken cancellationToken = default);
 
     /// <summary>
     /// <c>face_template_destroy.fcgi</c> com <c>all</c>: remove todos os templates faciais, sem volta. Exige
@@ -477,12 +469,6 @@ public partial interface IAccessClient : IControlIdClient
     Task RebootToUpdateModeAsync(CancellationToken cancellationToken = default);
 
     /// <summary>
-    /// <c>reset_to_factory_default.fcgi</c>. Obsoleto: use a sobrecarga com <see cref="DataLossConfirmation"/>.
-    /// </summary>
-    [Obsolete("Apaga dados sem volta: use a sobrecarga com DataLossConfirmation.Confirmed.")]
-    Task ResetToFactoryDefaultAsync(bool keepNetworkSettings, CancellationToken cancellationToken = default);
-
-    /// <summary>
     /// <c>reset_to_factory_default.fcgi</c>: APAGA TODOS OS DADOS (usuários, fotos, logs, regras, configuração) e volta às
     /// configurações de fábrica. Com <paramref name="keepNetworkSettings"/>, mantém IP e rede. Exige
     /// <see cref="DataLossConfirmation.Confirmed"/>.
@@ -494,10 +480,6 @@ public partial interface IAccessClient : IControlIdClient
     /// APAGA os dados de usuário, sem volta. Exige <see cref="DataLossConfirmation.Confirmed"/>.
     /// </summary>
     Task ResetToFactoryDefaultAsync(DataLossConfirmation confirmation, FactoryResetOptions options, CancellationToken cancellationToken = default);
-
-    /// <summary><c>delete_admins.fcgi</c>. Obsoleto: use a sobrecarga com <see cref="DataLossConfirmation"/>.</summary>
-    [Obsolete("Apaga dados sem volta: use a sobrecarga com DataLossConfirmation.Confirmed.")]
-    Task DeleteAllAdministratorsAsync(CancellationToken cancellationToken = default);
 
     /// <summary>
     /// <c>delete_admins.fcgi</c>: remove todos os administradores do equipamento, sem volta. Exige

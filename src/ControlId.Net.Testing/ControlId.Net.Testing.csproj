@@ -7,9 +7,6 @@
     <PackageId>ControlId.Net.Testing</PackageId>
     <Description>Gravação e reprodução de conversas com o equipamento Control iD para testes: um handler HTTP grava as requisições e respostas num cassete JSON (com os segredos mascarados) e outro reproduz o cassete sem equipamento.</Description>
     <PackageTags>controlid;control-id;idaccess;idflex;idface;testing;record-replay;cassette;vcr;controle-de-acesso</PackageTags>
-
-    <!-- Pacote novo: não há versão publicada para comparar a API. -->
-    <PackageValidationBaselineVersion></PackageValidationBaselineVersion>
   </PropertyGroup>
 
   <ItemGroup Condition="'$(TargetFramework)' == 'netstandard2.0'">

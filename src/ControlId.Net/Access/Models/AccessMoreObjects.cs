@@ -358,11 +358,6 @@ public sealed class ChangeLog
     /// <summary><see cref="Timestamp"/> como hora local do equipamento (<see cref="DateTimeKind.Unspecified"/>, sem fuso).</summary>
     [JsonIgnore]
     public DateTime LocalTimestamp => DeviceLocalTime.FromEpoch(Timestamp);
-
-    /// <summary><see cref="Timestamp"/> lido como UTC. O equipamento grava a hora local dele, não UTC.</summary>
-    [Obsolete("O equipamento grava a hora local dele, não UTC. Use LocalTimestamp.")]
-    [JsonIgnore]
-    public DateTimeOffset TimestampUtc => DateTimeOffset.FromUnixTimeSeconds(Timestamp);
 }
 
 /// <summary>Objeto <c>access_log_access_rules</c>: regras de acesso avaliadas num log (somente leitura).</summary>

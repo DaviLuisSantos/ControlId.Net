@@ -156,12 +156,4 @@ public class ConfigurationPhase6Tests
             """{"hid_reader":{"format_ask":"1"},"sec_box":{"out_mode":"CARD","wiegand_format_size":"26"}}""",
             device.RequestsTo("set_configuration.fcgi").Single().Body);
     }
-
-#pragma warning disable CS0618 // a classe antiga continua funcionando, agora na seção certa
-    [Fact]
-    public void Obsolete_SecBoxsSettings_writes_to_sec_box()
-    {
-        Assert.Equal("sec_box", new SecBoxsSettings().SectionName);
-    }
-#pragma warning restore CS0618
 }

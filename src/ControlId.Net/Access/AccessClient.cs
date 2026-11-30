@@ -478,11 +478,6 @@ public sealed partial class AccessClient : IAccessClient, IControlIdClientDiagno
         _transport.PostRawAsync("user_destroy_image.fcgi", new Dictionary<string, object> { ["dangling"] = true }, cancellationToken);
 
     /// <inheritdoc/>
-    [Obsolete("Apaga dados sem volta: use a sobrecarga com DataLossConfirmation.Confirmed.")]
-    public Task DeleteAllUserImagesAsync(CancellationToken cancellationToken = default) =>
-        DeleteAllUserImagesAsync(DataLossConfirmation.Confirmed, cancellationToken);
-
-    /// <inheritdoc/>
     public Task DeleteAllUserImagesAsync(DataLossConfirmation confirmation, CancellationToken cancellationToken = default)
     {
         DataLoss.Require(confirmation, nameof(DeleteAllUserImagesAsync));
@@ -524,11 +519,6 @@ public sealed partial class AccessClient : IAccessClient, IControlIdClientDiagno
             "face_template_destroy.fcgi",
             new Dictionary<string, object> { ["user_ids"] = (userIds ?? throw new ArgumentNullException(nameof(userIds))).ToList() },
             cancellationToken);
-
-    /// <inheritdoc/>
-    [Obsolete("Apaga dados sem volta: use a sobrecarga com DataLossConfirmation.Confirmed.")]
-    public Task DeleteAllFaceTemplatesAsync(CancellationToken cancellationToken = default) =>
-        DeleteAllFaceTemplatesAsync(DataLossConfirmation.Confirmed, cancellationToken);
 
     /// <inheritdoc/>
     public Task DeleteAllFaceTemplatesAsync(DataLossConfirmation confirmation, CancellationToken cancellationToken = default)
@@ -1141,11 +1131,6 @@ public sealed partial class AccessClient : IAccessClient, IControlIdClientDiagno
         _transport.PostRawAsync("reboot_recovery.fcgi", null, cancellationToken);
 
     /// <inheritdoc/>
-    [Obsolete("Apaga dados sem volta: use a sobrecarga com DataLossConfirmation.Confirmed.")]
-    public Task ResetToFactoryDefaultAsync(bool keepNetworkSettings, CancellationToken cancellationToken = default) =>
-        ResetToFactoryDefaultAsync(DataLossConfirmation.Confirmed, keepNetworkSettings, cancellationToken);
-
-    /// <inheritdoc/>
     public Task ResetToFactoryDefaultAsync(DataLossConfirmation confirmation, bool keepNetworkSettings, CancellationToken cancellationToken = default) =>
         ResetToFactoryDefaultAsync(confirmation, new FactoryResetOptions { KeepNetworkSettings = keepNetworkSettings }, cancellationToken);
 
@@ -1171,11 +1156,6 @@ public sealed partial class AccessClient : IAccessClient, IControlIdClientDiagno
 
         return _transport.PostRawAsync("reset_to_factory_default.fcgi", body, cancellationToken);
     }
-
-    /// <inheritdoc/>
-    [Obsolete("Apaga dados sem volta: use a sobrecarga com DataLossConfirmation.Confirmed.")]
-    public Task DeleteAllAdministratorsAsync(CancellationToken cancellationToken = default) =>
-        DeleteAllAdministratorsAsync(DataLossConfirmation.Confirmed, cancellationToken);
 
     /// <inheritdoc/>
     public Task DeleteAllAdministratorsAsync(DataLossConfirmation confirmation, CancellationToken cancellationToken = default)

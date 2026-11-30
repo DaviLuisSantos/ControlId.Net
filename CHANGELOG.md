@@ -4,6 +4,9 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 
 ## [Unreleased]
 
+### Removed
+- **APIs obsoletas** (#69), com [guia de migração](docs/migrando-para-0.12.md): as sobrecargas sem `DataLossConfirmation` de `DeleteAllUserImagesAsync`, `DeleteAllFaceTemplatesAsync`, `DeleteAllAdministratorsAsync` e `ResetToFactoryDefaultAsync`; as propriedades `*Utc` de `AccessDeviceEvent`, `AlarmLog`, `ChangeLog`, `ExitButtonLog` e `OnlineIdentificationEvent` (use as `Local*`); e `SecBoxsSettings` (use `SecBoxSettings`).
+
 ## [0.11.0-alpha.1] - 2026-11-30
 
 Resolve as issues abertas do repositório. Tem mudanças de comportamento: veja **Changed** e o [guia de migração para a 0.11](docs/migrando-para-0.11.md).

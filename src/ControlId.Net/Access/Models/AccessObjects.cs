@@ -107,11 +107,6 @@ public sealed class AccessDeviceEvent
     /// <summary><see cref="Timestamp"/> como hora local do equipamento (<see cref="DateTimeKind.Unspecified"/>, sem fuso).</summary>
     [JsonIgnore]
     public DateTime LocalTimestamp => DeviceLocalTime.FromEpoch(Timestamp);
-
-    /// <summary><see cref="Timestamp"/> lido como UTC. O equipamento grava a hora local dele, não UTC.</summary>
-    [Obsolete("O equipamento grava a hora local dele, não UTC. Use LocalTimestamp.")]
-    [JsonIgnore]
-    public DateTimeOffset TimestampUtc => DateTimeOffset.FromUnixTimeSeconds(Timestamp);
 }
 
 /// <summary>Objeto <c>alarm_logs</c>: alarmes disparados e desligados.</summary>
@@ -161,11 +156,6 @@ public sealed class AlarmLog
     /// <summary><see cref="Time"/> como hora local do equipamento (<see cref="DateTimeKind.Unspecified"/>, sem fuso).</summary>
     [JsonIgnore]
     public DateTime LocalTime => DeviceLocalTime.FromEpoch(Time);
-
-    /// <summary><see cref="Time"/> lido como UTC. O equipamento grava a hora local dele, não UTC.</summary>
-    [Obsolete("O equipamento grava a hora local dele, não UTC. Use LocalTime.")]
-    [JsonIgnore]
-    public DateTimeOffset TimeUtc => DateTimeOffset.FromUnixTimeSeconds(Time);
 }
 
 /// <summary>Objeto <c>sec_boxs</c>: o módulo de acionamento externo (MAE/SecBox) do iDFlex, iDAccess Pro e iDAccess Nano.</summary>

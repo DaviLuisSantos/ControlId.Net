@@ -2,71 +2,197 @@
 <!-- https://learn.microsoft.com/dotnet/fundamentals/package-validation/diagnostic-ids -->
 <Suppressions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
   <Suppression>
-    <DiagnosticId>CP0006</DiagnosticId>
-    <Target>M:ControlId.Access.IAccessClient.EnrollAndWaitAsync(ControlId.Access.RemoteEnrollRequest,System.Nullable{System.TimeSpan},System.Nullable{System.TimeSpan},System.Threading.CancellationToken)</Target>
+    <DiagnosticId>CP0001</DiagnosticId>
+    <Target>T:ControlId.Access.Configuration.SecBoxsSettings</Target>
     <Left>lib/net8.0/ControlId.Net.dll</Left>
     <Right>lib/net8.0/ControlId.Net.dll</Right>
     <IsBaselineSuppression>true</IsBaselineSuppression>
   </Suppression>
   <Suppression>
-    <DiagnosticId>CP0006</DiagnosticId>
-    <Target>M:ControlId.Access.IAccessClient.GetCapabilitiesAsync(System.Threading.CancellationToken)</Target>
-    <Left>lib/net8.0/ControlId.Net.dll</Left>
-    <Right>lib/net8.0/ControlId.Net.dll</Right>
-    <IsBaselineSuppression>true</IsBaselineSuppression>
-  </Suppression>
-  <Suppression>
-    <DiagnosticId>CP0006</DiagnosticId>
-    <Target>M:ControlId.Access.IAccessClient.SyncUserAsync(ControlId.Access.DesiredUser,ControlId.Access.UserSyncOptions,System.Threading.CancellationToken)</Target>
-    <Left>lib/net8.0/ControlId.Net.dll</Left>
-    <Right>lib/net8.0/ControlId.Net.dll</Right>
-    <IsBaselineSuppression>true</IsBaselineSuppression>
-  </Suppression>
-  <Suppression>
-    <DiagnosticId>CP0006</DiagnosticId>
-    <Target>M:ControlId.Access.IAccessClient.SyncUserAsync(ControlId.Access.DesiredUser,System.Threading.CancellationToken)</Target>
-    <Left>lib/net8.0/ControlId.Net.dll</Left>
-    <Right>lib/net8.0/ControlId.Net.dll</Right>
-    <IsBaselineSuppression>true</IsBaselineSuppression>
-  </Suppression>
-  <Suppression>
-    <DiagnosticId>CP0006</DiagnosticId>
-    <Target>M:ControlId.Access.IAccessClient.SyncUsersAsync(System.Collections.Generic.IEnumerable{ControlId.Access.DesiredUser},ControlId.Access.UserSyncOptions,System.Threading.CancellationToken)</Target>
-    <Left>lib/net8.0/ControlId.Net.dll</Left>
-    <Right>lib/net8.0/ControlId.Net.dll</Right>
-    <IsBaselineSuppression>true</IsBaselineSuppression>
-  </Suppression>
-  <Suppression>
-    <DiagnosticId>CP0006</DiagnosticId>
-    <Target>M:ControlId.Access.IAccessClient.EnrollAndWaitAsync(ControlId.Access.RemoteEnrollRequest,System.Nullable{System.TimeSpan},System.Nullable{System.TimeSpan},System.Threading.CancellationToken)</Target>
+    <DiagnosticId>CP0001</DiagnosticId>
+    <Target>T:ControlId.Access.Configuration.SecBoxsSettings</Target>
     <Left>lib/netstandard2.0/ControlId.Net.dll</Left>
     <Right>lib/netstandard2.0/ControlId.Net.dll</Right>
     <IsBaselineSuppression>true</IsBaselineSuppression>
   </Suppression>
   <Suppression>
-    <DiagnosticId>CP0006</DiagnosticId>
-    <Target>M:ControlId.Access.IAccessClient.GetCapabilitiesAsync(System.Threading.CancellationToken)</Target>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:ControlId.Access.AccessClient.DeleteAllAdministratorsAsync(System.Threading.CancellationToken)</Target>
+    <Left>lib/net8.0/ControlId.Net.dll</Left>
+    <Right>lib/net8.0/ControlId.Net.dll</Right>
+    <IsBaselineSuppression>true</IsBaselineSuppression>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:ControlId.Access.AccessClient.DeleteAllFaceTemplatesAsync(System.Threading.CancellationToken)</Target>
+    <Left>lib/net8.0/ControlId.Net.dll</Left>
+    <Right>lib/net8.0/ControlId.Net.dll</Right>
+    <IsBaselineSuppression>true</IsBaselineSuppression>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:ControlId.Access.AccessClient.DeleteAllUserImagesAsync(System.Threading.CancellationToken)</Target>
+    <Left>lib/net8.0/ControlId.Net.dll</Left>
+    <Right>lib/net8.0/ControlId.Net.dll</Right>
+    <IsBaselineSuppression>true</IsBaselineSuppression>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:ControlId.Access.AccessClient.ResetToFactoryDefaultAsync(System.Boolean,System.Threading.CancellationToken)</Target>
+    <Left>lib/net8.0/ControlId.Net.dll</Left>
+    <Right>lib/net8.0/ControlId.Net.dll</Right>
+    <IsBaselineSuppression>true</IsBaselineSuppression>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:ControlId.Access.AccessDeviceEvent.get_TimestampUtc</Target>
+    <Left>lib/net8.0/ControlId.Net.dll</Left>
+    <Right>lib/net8.0/ControlId.Net.dll</Right>
+    <IsBaselineSuppression>true</IsBaselineSuppression>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:ControlId.Access.AlarmLog.get_TimeUtc</Target>
+    <Left>lib/net8.0/ControlId.Net.dll</Left>
+    <Right>lib/net8.0/ControlId.Net.dll</Right>
+    <IsBaselineSuppression>true</IsBaselineSuppression>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:ControlId.Access.ChangeLog.get_TimestampUtc</Target>
+    <Left>lib/net8.0/ControlId.Net.dll</Left>
+    <Right>lib/net8.0/ControlId.Net.dll</Right>
+    <IsBaselineSuppression>true</IsBaselineSuppression>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:ControlId.Access.IAccessClient.DeleteAllAdministratorsAsync(System.Threading.CancellationToken)</Target>
+    <Left>lib/net8.0/ControlId.Net.dll</Left>
+    <Right>lib/net8.0/ControlId.Net.dll</Right>
+    <IsBaselineSuppression>true</IsBaselineSuppression>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:ControlId.Access.IAccessClient.DeleteAllFaceTemplatesAsync(System.Threading.CancellationToken)</Target>
+    <Left>lib/net8.0/ControlId.Net.dll</Left>
+    <Right>lib/net8.0/ControlId.Net.dll</Right>
+    <IsBaselineSuppression>true</IsBaselineSuppression>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:ControlId.Access.IAccessClient.DeleteAllUserImagesAsync(System.Threading.CancellationToken)</Target>
+    <Left>lib/net8.0/ControlId.Net.dll</Left>
+    <Right>lib/net8.0/ControlId.Net.dll</Right>
+    <IsBaselineSuppression>true</IsBaselineSuppression>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:ControlId.Access.IAccessClient.ResetToFactoryDefaultAsync(System.Boolean,System.Threading.CancellationToken)</Target>
+    <Left>lib/net8.0/ControlId.Net.dll</Left>
+    <Right>lib/net8.0/ControlId.Net.dll</Right>
+    <IsBaselineSuppression>true</IsBaselineSuppression>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:ControlId.Access.Online.ExitButtonLog.get_TimeUtc</Target>
+    <Left>lib/net8.0/ControlId.Net.dll</Left>
+    <Right>lib/net8.0/ControlId.Net.dll</Right>
+    <IsBaselineSuppression>true</IsBaselineSuppression>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:ControlId.Access.Online.OnlineIdentificationEvent.get_TimeUtc</Target>
+    <Left>lib/net8.0/ControlId.Net.dll</Left>
+    <Right>lib/net8.0/ControlId.Net.dll</Right>
+    <IsBaselineSuppression>true</IsBaselineSuppression>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:ControlId.Access.AccessClient.DeleteAllAdministratorsAsync(System.Threading.CancellationToken)</Target>
     <Left>lib/netstandard2.0/ControlId.Net.dll</Left>
     <Right>lib/netstandard2.0/ControlId.Net.dll</Right>
     <IsBaselineSuppression>true</IsBaselineSuppression>
   </Suppression>
   <Suppression>
-    <DiagnosticId>CP0006</DiagnosticId>
-    <Target>M:ControlId.Access.IAccessClient.SyncUserAsync(ControlId.Access.DesiredUser,ControlId.Access.UserSyncOptions,System.Threading.CancellationToken)</Target>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:ControlId.Access.AccessClient.DeleteAllFaceTemplatesAsync(System.Threading.CancellationToken)</Target>
     <Left>lib/netstandard2.0/ControlId.Net.dll</Left>
     <Right>lib/netstandard2.0/ControlId.Net.dll</Right>
     <IsBaselineSuppression>true</IsBaselineSuppression>
   </Suppression>
   <Suppression>
-    <DiagnosticId>CP0006</DiagnosticId>
-    <Target>M:ControlId.Access.IAccessClient.SyncUserAsync(ControlId.Access.DesiredUser,System.Threading.CancellationToken)</Target>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:ControlId.Access.AccessClient.DeleteAllUserImagesAsync(System.Threading.CancellationToken)</Target>
     <Left>lib/netstandard2.0/ControlId.Net.dll</Left>
     <Right>lib/netstandard2.0/ControlId.Net.dll</Right>
     <IsBaselineSuppression>true</IsBaselineSuppression>
   </Suppression>
   <Suppression>
-    <DiagnosticId>CP0006</DiagnosticId>
-    <Target>M:ControlId.Access.IAccessClient.SyncUsersAsync(System.Collections.Generic.IEnumerable{ControlId.Access.DesiredUser},ControlId.Access.UserSyncOptions,System.Threading.CancellationToken)</Target>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:ControlId.Access.AccessClient.ResetToFactoryDefaultAsync(System.Boolean,System.Threading.CancellationToken)</Target>
+    <Left>lib/netstandard2.0/ControlId.Net.dll</Left>
+    <Right>lib/netstandard2.0/ControlId.Net.dll</Right>
+    <IsBaselineSuppression>true</IsBaselineSuppression>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:ControlId.Access.AccessDeviceEvent.get_TimestampUtc</Target>
+    <Left>lib/netstandard2.0/ControlId.Net.dll</Left>
+    <Right>lib/netstandard2.0/ControlId.Net.dll</Right>
+    <IsBaselineSuppression>true</IsBaselineSuppression>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:ControlId.Access.AlarmLog.get_TimeUtc</Target>
+    <Left>lib/netstandard2.0/ControlId.Net.dll</Left>
+    <Right>lib/netstandard2.0/ControlId.Net.dll</Right>
+    <IsBaselineSuppression>true</IsBaselineSuppression>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:ControlId.Access.ChangeLog.get_TimestampUtc</Target>
+    <Left>lib/netstandard2.0/ControlId.Net.dll</Left>
+    <Right>lib/netstandard2.0/ControlId.Net.dll</Right>
+    <IsBaselineSuppression>true</IsBaselineSuppression>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:ControlId.Access.IAccessClient.DeleteAllAdministratorsAsync(System.Threading.CancellationToken)</Target>
+    <Left>lib/netstandard2.0/ControlId.Net.dll</Left>
+    <Right>lib/netstandard2.0/ControlId.Net.dll</Right>
+    <IsBaselineSuppression>true</IsBaselineSuppression>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:ControlId.Access.IAccessClient.DeleteAllFaceTemplatesAsync(System.Threading.CancellationToken)</Target>
+    <Left>lib/netstandard2.0/ControlId.Net.dll</Left>
+    <Right>lib/netstandard2.0/ControlId.Net.dll</Right>
+    <IsBaselineSuppression>true</IsBaselineSuppression>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:ControlId.Access.IAccessClient.DeleteAllUserImagesAsync(System.Threading.CancellationToken)</Target>
+    <Left>lib/netstandard2.0/ControlId.Net.dll</Left>
+    <Right>lib/netstandard2.0/ControlId.Net.dll</Right>
+    <IsBaselineSuppression>true</IsBaselineSuppression>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:ControlId.Access.IAccessClient.ResetToFactoryDefaultAsync(System.Boolean,System.Threading.CancellationToken)</Target>
+    <Left>lib/netstandard2.0/ControlId.Net.dll</Left>
+    <Right>lib/netstandard2.0/ControlId.Net.dll</Right>
+    <IsBaselineSuppression>true</IsBaselineSuppression>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:ControlId.Access.Online.ExitButtonLog.get_TimeUtc</Target>
+    <Left>lib/netstandard2.0/ControlId.Net.dll</Left>
+    <Right>lib/netstandard2.0/ControlId.Net.dll</Right>
+    <IsBaselineSuppression>true</IsBaselineSuppression>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:ControlId.Access.Online.OnlineIdentificationEvent.get_TimeUtc</Target>
     <Left>lib/netstandard2.0/ControlId.Net.dll</Left>
     <Right>lib/netstandard2.0/ControlId.Net.dll</Right>
     <IsBaselineSuppression>true</IsBaselineSuppression>

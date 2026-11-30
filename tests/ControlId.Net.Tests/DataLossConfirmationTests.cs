@@ -38,17 +38,4 @@ public class DataLossConfirmationTests
 
         Assert.Single(device.RequestsTo(endpoint));
     }
-
-#pragma warning disable CS0618 // as sobrecargas antigas continuam funcionando até saírem
-    [Fact]
-    public async Task Obsolete_overloads_still_work()
-    {
-        var device = new FakeDeviceHandler().OnJson("login.fcgi", """{"session":"s"}""").OnJson("delete_admins.fcgi", "{}");
-        using var client = new AccessClient(Options, device.CreateClient());
-
-        await client.DeleteAllAdministratorsAsync();
-
-        Assert.Single(device.RequestsTo("delete_admins.fcgi"));
-    }
-#pragma warning restore CS0618
 }

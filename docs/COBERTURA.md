@@ -341,7 +341,7 @@ em exemplos, sem descrição, ficam como `string`.
 | `rfid` (nome inferido) | `RfidSettings` | 2 |
 | `rs485` (nome inferido) | `Rs485Settings` | 3 |
 | `sec_box` | `SecBoxSettings` | 17 |
-| `sec_box` (parâmetros da SecBox) | `SecBoxSettings.OutMode`, `SecBoxSettings.WiegandFormatSize` (antes em `SecBoxsSettings`, hoje obsoleta) | 2 |
+| `sec_box` (parâmetros da SecBox) | `SecBoxSettings.OutMode`, `SecBoxSettings.WiegandFormatSize` (a antiga `SecBoxsSettings` saiu na 0.12) | 2 |
 | `snmp_agent` | `SnmpAgentSettings` | 1 |
 | `uhf` | `UhfSettings` | 10 |
 | `video_player` | `VideoPlayerSettings` | 6 |

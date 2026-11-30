@@ -551,10 +551,10 @@ O JSON exato que o equipamento recebe (`event`, `user_id`, `portal_id`, `user_na
 
 ### Hora local dos eventos (#50)
 
-O equipamento grava a **hora local dele**, não UTC. As propriedades `*Utc` antigas (as de cada modelo da
-tabela abaixo) ficaram `[Obsolete]`: tratavam a hora de parede como UTC e
-saíam deslocadas pelo fuso. Use as novas, que devolvem `DateTime` com `Kind = Unspecified` (hora de parede do relógio do
-equipamento, sem conversão) ([ADR 0028](adr/0028-hora-local-dos-eventos.md)):
+O equipamento grava a **hora local dele**, não UTC. As propriedades `*Utc` antigas tratavam a hora de parede como UTC e
+saíam deslocadas pelo fuso; ficaram obsoletas na 0.11 e saíram na 0.12 ([migração](migrando-para-0.12.md)). Use as
+propriedades abaixo, que devolvem `DateTime` com `Kind = Unspecified` (hora de parede do relógio do equipamento, sem
+conversão) ([ADR 0028](adr/0028-hora-local-dos-eventos.md)):
 
 | Modelo | Propriedade nova |
 | --- | --- |
