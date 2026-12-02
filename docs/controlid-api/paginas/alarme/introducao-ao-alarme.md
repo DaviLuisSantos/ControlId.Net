@@ -35,7 +35,7 @@ Comando para alterar e obter o *status* atual do *alarme*. Possibilita também a
 | 12 | Zona monitorada aberta | PIN de pânico |
 | 13 | Senha de pânico | - |
 | 14 | PIN de pânico | - |
-| 15 | Violação de entrada supervisionada (a partir da versão V5.15.0) | - |
+| 15 NEW! | Violação de entrada supervisionada (a partir da versão V5.15.0) | - |
 
 ***É importante notar que, na linha iDAccess, as causas *11* e *12* (Zona de Alarme Monitorada) são exclusivas dos equipamentos *iDFit* e *iDAccess*, visto que ambos possuem relé interno de acionamento da fechadura (e pinos de detecção de porta) por serem equipamentos anteriores à Secbox, portanto, o suporte a Zona de Alarme Monitorada é um recurso disponível apenas para os dispositivos sem Secbox.***
 

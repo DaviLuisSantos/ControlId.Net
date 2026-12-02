@@ -101,27 +101,27 @@ Formato do JSON que o equipamento envia para o servidor:
 
 #### POST /api/notifications/template
 
-Enviado quando um template é cadastrado remotamente, caso os parâmetros **sync** e **save** da requisição no *endpoint* **/remote_enroll.fcgi** forem **false** e a configuração [*extract_template*](../configuracoes/parametros-configuracao.md#online_client) estiver **ativada** (caso contrário, é enviada a notificação [fingerprint](../monitor/introducao-ao-monitor.md#post-apinotificationsfingerprint)). Veja [Cadastro Remoto Biometria, Facial, Cartão, PIN ou Senha](../acoes/cadastro-remoto-biometria-facial-cartao.md) para mais informações.
+Enviado quando um template é cadastrado remotamente, caso os parâmetros **sync** NEW! e **save** da requisição no *endpoint* **/remote_enroll.fcgi** forem **false** e a configuração [*extract_template*](../configuracoes/parametros-configuracao.md#online_client) estiver **ativada** (caso contrário, é enviada a notificação [fingerprint](../monitor/introducao-ao-monitor.md#post-apinotificationsfingerprint)). Veja [Cadastro Remoto Biometria, Facial, Cartão, PIN ou Senha](../acoes/cadastro-remoto-biometria-facial-cartao.md) para mais informações.
 
-Campos enviados no JSON:
+NEW! Campos enviados no JSON:
 
-- **user_id** *(int64)*: ID do usuário cadastrado.
-- **finger_type** *(int)*: 1 se for dedo de pânico ou 0 caso contrário.
-- **template** *(string)*: Template biométrico extraído pelo equipamento.
-- **device_id** *(int64)*: ID do equipamento.
-- **time** *(int)*: Momento do envio em Unix Timestamp.
+- **user_id** NEW! *(int64)*: ID do usuário cadastrado.
+- **finger_type** NEW! *(int)*: 1 se for dedo de pânico ou 0 caso contrário.
+- **template** NEW! *(string)*: Template biométrico extraído pelo equipamento.
+- **device_id** NEW! *(int64)*: ID do equipamento.
+- **time** NEW! *(int)*: Momento do envio em Unix Timestamp.
 
 #### POST /api/notifications/fingerprint
 
-Enviado quando uma biometria é cadastrada remotamente, caso os parâmetros **sync** e **save** da requisição no *endpoint* **/remote_enroll.fcgi** forem **false** e a configuração [*extract_template*](../configuracoes/parametros-configuracao.md#online_client) estiver **desativada**. Contém as imagens do dedo capturadas pelo equipamento. Veja [Cadastro Remoto Biometria, Facial, Cartão, PIN ou Senha](../acoes/cadastro-remoto-biometria-facial-cartao.md) para mais informações.
+Enviado quando uma biometria é cadastrada remotamente, caso os parâmetros **sync** NEW! e **save** da requisição no *endpoint* **/remote_enroll.fcgi** forem **false** e a configuração [*extract_template*](../configuracoes/parametros-configuracao.md#online_client) estiver **desativada**. Contém as imagens do dedo capturadas pelo equipamento. Veja [Cadastro Remoto Biometria, Facial, Cartão, PIN ou Senha](../acoes/cadastro-remoto-biometria-facial-cartao.md) para mais informações.
 
 Campos enviados no JSON:
 
 - **user_id** *(int64)*: ID do usuário cadastrado.
 - **finger_type** *(int)*: 1 se for dedo de pânico ou 0 caso contrário.
-- **card_id** *(string)*: Matrícula do usuário (pode ser vazio).
+- **card_id** NEW! *(string)*: Matrícula do usuário (pode ser vazio).
 - **device_id** *(int64)*: ID do equipamento.
-- **fingerprints** *(array de objetos JSON)*: Lista com as imagens das digitais capturadas, cada uma com os campos **width** *(int)*, **height** *(int)* e **image** *(string)*, a imagem em escala de cinza (1 byte por pixel) codificada em Base64.
+- **fingerprints** NEW! *(array de objetos JSON)*: Lista com as imagens das digitais capturadas, cada uma com os campos **width** *(int)*, **height** *(int)* e **image** *(string)*, a imagem em escala de cinza (1 byte por pixel) codificada em Base64.
 
 Formato do JSON que o equipamento envia para o servidor:
 
@@ -143,14 +143,14 @@ Formato do JSON que o equipamento envia para o servidor:
 
 #### POST /api/notifications/user_image
 
-Disponível nas versões **[V6](../particularidade-dos-produtos/versoes-de-firmware.md)**, **[V7](../particularidade-dos-produtos/versoes-de-firmware.md)** e **[V8](../particularidade-dos-produtos/versoes-de-firmware.md)**.
+Disponível nas versões **[V6](../particularidade-dos-produtos/versoes-de-firmware.md)**, **[V7](../particularidade-dos-produtos/versoes-de-firmware.md)** e **[V8](../particularidade-dos-produtos/versoes-de-firmware.md)**. NEW!
 
 Enviado quando uma face é cadastrada remotamente, caso os parâmetros **sync** e **save** da requisição no *endpoint* **/remote_enroll.fcgi** forem **false** e a configuração **return_face_template** do módulo **enroller** esteja definida como **0 (padrão)**. Veja [Cadastro Remoto Biometria, Facial, Cartão, PIN ou Senha](../acoes/cadastro-remoto-biometria-facial-cartao.md) para mais informações.
 
 Campos enviados no JSON:
 
 - **user_id** *(int64)*: ID do usuário cadastrado.
-- **user_image** *(string)*: Foto do usuário codificada em Base64.
+- **user_image** NEW! *(string)*: Foto do usuário codificada em Base64.
 - **device_id** *(int64)*: ID do equipamento.
 - **time** *(int)*: Momento do envio em Unix Timestamp.
 
@@ -163,7 +163,7 @@ Enviado quando uma face é cadastrada remotamente, caso os parâmetros **sync** 
 Campos enviados no JSON:
 
 - **user_id** *(int64)*: ID do usuário cadastrado.
-- **face_template** *(string)*: Template facial codificado em Base64.
+- **face_template** NEW! *(string)*: Template facial codificado em Base64.
 - **device_id** *(int64)*: ID do equipamento.
 - **time** *(int)*: Momento do envio em Unix Timestamp.
 
@@ -174,20 +174,20 @@ Enviado quando um cartão é cadastrado remotamente, caso os parâmetros **sync*
 Campos enviados no JSON:
 
 - **user_id** *(int64)*: ID do usuário cadastrado.
-- **value** *(int64)*: Número do cartão.
+- **value** NEW! *(int64)*: Número do cartão.
 - **device_id** *(int64)*: ID do equipamento.
 - **time** *(int)*: Momento do envio em Unix Timestamp.
 
 #### POST /api/notifications/tag
 
-Disponível apenas em **equipamentos da linha iDAccess**.
+Disponível apenas em **equipamentos da linha iDAccess** NEW!.
 
-Enviado quando uma tag é cadastrada remotamente, caso os parâmetros **sync** e **save** da requisição no *endpoint* **/remote_enroll.fcgi** forem **false**. Veja [Cadastro Remoto Biometria, Facial, Cartão, PIN ou Senha](../acoes/cadastro-remoto-biometria-facial-cartao.md) para mais informações.
+Enviado quando uma tag é cadastrada remotamente, caso os parâmetros **sync** NEW! e **save** da requisição no *endpoint* **/remote_enroll.fcgi** forem **false**. Veja [Cadastro Remoto Biometria, Facial, Cartão, PIN ou Senha](../acoes/cadastro-remoto-biometria-facial-cartao.md) para mais informações.
 
 Campos enviados no JSON:
 
 - **user_id** *(int64)*: ID do usuário cadastrado.
-- **value** *(string)*: Valor da tag.
+- **value** NEW! *(string)*: Valor da tag.
 - **device_id** *(int64)*: ID do equipamento.
 - **time** *(int)*: Momento do envio em Unix Timestamp.
 
@@ -198,7 +198,7 @@ Enviado quando um PIN é cadastrado remotamente, caso os parâmetros **sync** e 
 Campos enviados no JSON:
 
 - **user_id** *(int64)*: ID do usuário cadastrado.
-- **value** *(string)*: Valor do PIN.
+- **value** NEW! *(string)*: Valor do PIN.
 - **device_id** *(int64)*: ID do equipamento.
 - **time** *(int)*: Momento do envio em Unix Timestamp.
 
@@ -209,7 +209,7 @@ Enviado quando uma senha é cadastrada remotamente, caso os parâmetros **sync**
 Campos enviados no JSON:
 
 - **user_id** *(int64)*: ID do usuário cadastrado.
-- **value** *(string)*: Valor da senha.
+- **value** NEW! *(string)*: Valor da senha.
 - **device_id** *(int64)*: ID do equipamento.
 - **time** *(int)*: Momento do envio em Unix Timestamp.
 
@@ -328,10 +328,10 @@ Formato do JSON que o equipamento envia para o servidor:
 Observação:
 
 - O JSON enviado possui um campo opcional *access_event_id* que associa o evento reportado com o identificador correspondente da tabela [access_events](../objetos/lista-de-objetos.md#access_events). Esse campo é incluído quando o parâmetro de configuração do *monitor* [inform_access_event_id](../configuracoes/parametros-configuracao.md#monitor) está configurado com o valor 1.
-- Nos **equipamentos da linha iDAccess**, o JSON também contém o objeto **event**, com os campos **type** *(int)* (código do evento: 1 para abertura, 2 para fechamento e 3 para desistência), **name** *(string)* (nome do evento: "OPEN", "CLOSE" ou "GIVE UP"), **time** *(int)* (momento do evento em Unix Timestamp) e **uuid** *(string)* (identificador único do evento de acesso).
-- Nos **equipamentos da linha iDAccess**, quando o usuário tem o acesso liberado mas desiste de passar pela porta, é enviada uma notificação em que o objeto **door** contém o campo **give_up** *(bool)* com valor **true** no lugar do campo **open**.
+- Nos **equipamentos da linha iDAccess** NEW!, o JSON também contém o objeto **event**, com os campos **type** *(int)* (código do evento: 1 para abertura, 2 para fechamento e 3 para desistência), **name** *(string)* (nome do evento: "OPEN", "CLOSE" ou "GIVE UP"), **time** *(int)* (momento do evento em Unix Timestamp) e **uuid** *(string)* (identificador único do evento de acesso).
+- Nos **equipamentos da linha iDAccess** NEW!, quando o usuário tem o acesso liberado mas desiste de passar pela porta, é enviada uma notificação em que o objeto **door** contém o campo **give_up** *(bool)* com valor **true** no lugar do campo **open**.
 
-Exemplo de JSON enviado por um equipamento da linha iDAccess:
+NEW! Exemplo de JSON enviado por um equipamento da linha iDAccess:
 
 ```
 {
@@ -380,8 +380,8 @@ Formato do JSON que o equipamento envia para o servidor:
 Observação:
 
 - O JSON enviado possui um campo opcional *access_event_id* que associa o evento reportado com o identificador correspondente da tabela [access_events](../objetos/lista-de-objetos.md#access_events). Esse campo é incluído quando o parâmetro de configuração do *monitor* [inform_access_event_id](../configuracoes/parametros-configuracao.md#monitor) está configurado com o valor 1.
-- O objeto **event** contém os campos **type** *(int)* (código do evento: 1 para abertura, 2 para fechamento e 3 para desistência), **name** *(string)* (nome do evento: "OPEN", "CLOSE" ou "GIVE UP"), **time** *(int)* (momento do evento em Unix Timestamp) e **uuid** *(string)* (identificador único do evento de acesso). Disponível nos **equipamentos da linha iDAccess** e nas versões **[V6](../particularidade-dos-produtos/versoes-de-firmware.md)** e **[V7](../particularidade-dos-produtos/versoes-de-firmware.md)**.
-- Quando o usuário tem o acesso liberado mas desiste de passar pela porta, é enviada uma notificação em que o objeto **secbox** contém o campo **give_up** *(bool)* com valor **true** no lugar do campo **open**. Disponível nos **equipamentos da linha iDAccess** e nas versões **[V6](../particularidade-dos-produtos/versoes-de-firmware.md)** e **[V7](../particularidade-dos-produtos/versoes-de-firmware.md)**.
+- O objeto **event** NEW! contém os campos **type** *(int)* (código do evento: 1 para abertura, 2 para fechamento e 3 para desistência), **name** *(string)* (nome do evento: "OPEN", "CLOSE" ou "GIVE UP"), **time** *(int)* (momento do evento em Unix Timestamp) e **uuid** *(string)* (identificador único do evento de acesso).
+- Quando o usuário tem o acesso liberado mas desiste de passar pela porta, é enviada uma notificação em que o objeto **secbox** contém o campo **give_up** NEW! *(bool)* com valor **true** no lugar do campo **open**.
 
 #### POST /api/notifications/access_photo
 
@@ -432,7 +432,7 @@ Observação:
 
 Disponível nas versões **[V6](../particularidade-dos-produtos/versoes-de-firmware.md)**, **[V7](../particularidade-dos-produtos/versoes-de-firmware.md)** e **[V8](../particularidade-dos-produtos/versoes-de-firmware.md)**.
 
-Uma requisição é enviada neste *endpoint* sempre que o equipamento realiza uma chamada de interfonia SIP. A mensagem não possui campos específicos: contém apenas o ID do equipamento e o momento do envio.
+NEW! Uma requisição é enviada neste *endpoint* sempre que o equipamento realiza uma chamada de interfonia SIP. A mensagem não possui campos específicos: contém apenas o ID do equipamento e o momento do envio.
 
 Formato do JSON que o equipamento envia para o servidor:
 

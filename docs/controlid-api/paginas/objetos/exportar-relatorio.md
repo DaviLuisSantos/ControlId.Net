@@ -153,7 +153,7 @@ $.ajax({
 });
 ```
 
-Gerando relatório paginado (segunda página, com 100 registros por página):
+NEW! Gerando relatório paginado (segunda página, com 100 registros por página):
 
 ```
 $.ajax({
@@ -263,8 +263,8 @@ Permite a extração de Logs de Auditoria. O relatório pode ser utilizado como 
 - **time** : Log de auditoria do tempo. Registra as mudanças no horário do dispositivo.
 - **online** : Log de auditoria do modo online. Registra as conexões e as respostas do servidor.
 - **menu** : Log de auditoria do menu do dispositivo. Registra o acesso ao menu em modos offline e online.
-- **boot** : Log de auditoria de inicialização. Registra as inicializações do equipamento.
-- **push** : Log de auditoria do servidor push. Registra a comunicação com o servidor do modo push.
+- **boot** NEW! : Log de auditoria de inicialização. Registra as inicializações do equipamento.
+- **push** NEW! : Log de auditoria do servidor push. Registra a comunicação com o servidor do modo push.
 
 *Parâmetros*
 
@@ -275,8 +275,8 @@ Permite a extração de Logs de Auditoria. O relatório pode ser utilizado como 
 - **time** *(int)* : Habilita o filtro para os logs do evento de horário do dispositivo. Para desabilitar, "0"; para habilitar, "1".
 - **online** *(int)* : Habilita o filtro para os logs do evento de modo online. Para desabilitar, "0"; para habilitar, "1".
 - **menu** *(int)* : Habilita o filtro para os logs do evento de menu. Para desabilitar, "0"; para habilitar, "1".
-- **boot** *(int)* : Habilita o filtro para os logs do evento de inicialização. Para desabilitar, "0"; para habilitar, "1".
-- **push** *(int)* : Habilita o filtro para os logs do evento do servidor push. Para desabilitar, "0"; para habilitar, "1".
+- **boot** NEW! *(int)* : Habilita o filtro para os logs do evento de inicialização. Para desabilitar, "0"; para habilitar, "1".
+- **push** NEW! *(int)* : Habilita o filtro para os logs do evento do servidor push. Para desabilitar, "0"; para habilitar, "1".
 
 *Resposta*
 

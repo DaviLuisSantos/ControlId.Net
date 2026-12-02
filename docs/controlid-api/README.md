@@ -1,6 +1,6 @@
 # Dump da documentação da Access API (Control iD)
 
-Gerado em 2026-11-20 por `tools/controlid-docs-dump/dump_controlid_docs.py`. Não edite à mão: rode o script de novo para atualizar.
+Gerado em 2026-12-02 por `tools/controlid-docs-dump/dump_controlid_docs.py`. Não edite à mão: rode o script de novo para atualizar.
 
 - Site: https://www.controlid.com.br/docs/access-api-pt/ — 96 páginas em [`paginas/`](paginas/)
 - Coleção Postman: https://documenter.getpostman.com/view/10800185/SztHW4xo — 434 requisições em [`postman/`](postman/) (bruto em `postman/colecao.json`)
@@ -30,6 +30,7 @@ Gerado em 2026-11-20 por `tools/controlid-docs-dump/dump_controlid_docs.py`. Nã
 
 ### changelog
 
+- [Atualizações — novembro de 2026](paginas/changelog/novembro-2026.md)
 - [Atualizações — setembro de 2026](paginas/changelog/setembro-2026.md)
 
 ### configuracoes
@@ -144,7 +145,6 @@ Gerado em 2026-11-20 por `tools/controlid-docs-dump/dump_controlid_docs.py`. Nã
 - [Criarhashde senha de usuário](paginas/sistema/criar-hash-de-senha-de-usuario.md)
 - [Desativar Interface Web](paginas/sistema/desativar-interface-web.md)
 - [Dual sided do SecBoxNEW!](paginas/sistema/dual-sided-secbox.md)
-- [Firmware aprovado pelo OEMNEW!](paginas/sistema/firmware-aprovado-oem.md)
 - [Obter informações do sistema](paginas/sistema/obter-informacoes-do-sistema.md)
 - [Redefinir as configurações](paginas/sistema/redefinir-as-configuracoes.md)
 - [Redirecionar Requisição](paginas/sistema/redirecionar-requisicao.md)

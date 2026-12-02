@@ -526,7 +526,8 @@
       "Configurações / Visualizar configurações do módulo mifare"
     ],
     "paginas": [
-      "configuracoes/obter-configuracoes"
+      "configuracoes/obter-configuracoes",
+      "sistema/obter-informacoes-do-sistema"
     ]
   },
   "get_dual_sided_status.fcgi": {
@@ -591,6 +592,7 @@
     "metodos": [],
     "postman": [],
     "paginas": [
+      "changelog/novembro-2026",
       "sistema/obter-informacoes-do-sistema"
     ]
   },
@@ -598,8 +600,9 @@
     "metodos": [],
     "postman": [],
     "paginas": [
+      "changelog/novembro-2026",
       "changelog/setembro-2026",
-      "sistema/firmware-aprovado-oem"
+      "sistema/obter-informacoes-do-sistema"
     ]
   },
   "get_openvpn_log.fcgi": {
@@ -1385,6 +1388,7 @@
       "Sistema / Voltar configurações de fábrica exceto rede"
     ],
     "paginas": [
+      "changelog/novembro-2026",
       "changelog/setembro-2026",
       "sistema/redefinir-as-configuracoes"
     ]
@@ -1790,14 +1794,16 @@
     "metodos": [],
     "postman": [],
     "paginas": [
+      "changelog/novembro-2026",
       "changelog/setembro-2026",
-      "sistema/firmware-aprovado-oem"
+      "sistema/obter-informacoes-do-sistema"
     ]
   },
   "set_oem_code.fcgi": {
     "metodos": [],
     "postman": [],
     "paginas": [
+      "changelog/novembro-2026",
       "sistema/obter-informacoes-do-sistema"
     ]
   },

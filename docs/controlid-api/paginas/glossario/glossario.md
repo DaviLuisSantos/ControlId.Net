@@ -15,6 +15,8 @@ quer ele tenha de fato adentrado nesta área ou não.
 **Botoeira:** dispositivo que permite a abertura de uma porta, sem que haja a necessidade de
 identificação no equipamento.
 
+**Código OEM:** *Original Equipment Manufacturer*, ou fabricante do equipamento original. É a identificação gravada no equipamento que indica a qual integrador ele está vinculado. A gravação exige licença fornecida pela Control iD e parceria comercial.
+
 **CSV:** *Comma separated values*. É um formato de arquivo no qual os dados formam uma tabela,
 onde as colunas são separadas por vírgulas. Este arquivo pode ser visualizado como uma
 tabela se aberto num editor de planilhas.

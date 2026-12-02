@@ -12,8 +12,8 @@ Configurações gerais do equipamento.
 | --- | --- | --- |
 | **auto_reboot_hour** | *string* | Hora em que o equipamento reinicia automaticamente. Valores entre "0" e "23". É necessário reiniciar o equipamento para que alterações nesse parâmetro entrem em vigor. |
 | **auto_reboot_minute** | *string* | Minuto em que o equipamento realiza o reinício automático. Valores entre "0" e "59". É necessário reiniciar o equipamento para que alterações nesse parâmetro entrem em vigor. |
-| **auto_reboot** | *int* | Chave geral do reinício automático. O reinício agendado só é executado quando este parâmetro é "1"; com "0" o agendamento continua configurado, mas nenhum reinício é realizado. Valores: "0" ou "1". |
-| **auto_reboot_days** | *string* | Dias da semana em que o reinício automático é executado, na forma de uma máscara de 7 caracteres "0" e "1", na ordem domingo, segunda, terça, quarta, quinta, sexta e sábado. Por exemplo, "0111110" reinicia de segunda a sexta. A máscara "0000000" é tratada como todos os dias, e não como desativado — para desativar o reinício automático use **auto_reboot** = "0". Uma máscara com tamanho diferente ou com caracteres que não sejam "0" e "1" é rejeitada e o agendamento volta para 01:00 todos os dias. Padrão: "1111111". |
+| **auto_reboot** NEW! | *int* | Chave geral do reinício automático. O reinício agendado só é executado quando este parâmetro é "1"; com "0" o agendamento continua configurado, mas nenhum reinício é realizado. Valores: "0" ou "1". |
+| **auto_reboot_days** NEW! | *string* | Dias da semana em que o reinício automático é executado, na forma de uma máscara de 7 caracteres "0" e "1", na ordem domingo, segunda, terça, quarta, quinta, sexta e sábado. Por exemplo, "0111110" reinicia de segunda a sexta. A máscara "0000000" é tratada como todos os dias, e não como desativado — para desativar o reinício automático use **auto_reboot** = "0". Uma máscara com tamanho diferente ou com caracteres que não sejam "0" e "1" é rejeitada e o agendamento volta para 01:00 todos os dias. Padrão: "1111111". |
 | **clear_expired_users** | *string* | Parâmetro que configura o grupo de pessoas expiradas a ter seus dados limpos após o reinício diário do equipamento. Valores: "all" (usuários e visitantes), "visitors" (somente visitantes) ou "disable" (desabilitado). É necessário reiniciar o equipamento para que alterações nesse parâmetro entrem em vigor. |
 | **url_reboot_enabled** | *string* | Habilita a possibilidade de reinício imediato do dispositivo a partir do endpoint "/reboot". Para desabilitar "0", e para habilitar "1". |
 | **keep_user_image** | *int* | Parâmetro responsável por manter ou não a foto do usuário após o seu cadastro. Valores: "1", padrão, a foto do usuário é mantida; ou "0", a foto do usuário é removida imediatamente após o cadastro. |
@@ -34,8 +34,10 @@ Configurações gerais do equipamento.
 | **exception_mode** | *string* | Esse parâmetro deve ser definido quando o equipamento precisa permanecer com a entrada sempre liberada ou sempre bloqueada, as opções são **emergency** e **lock_down**. Para sair destes modos, basta definir esta configuração com qualquer outro valor, o padrão é **none**. Quando **emergency** está habilitado, o equipamento permanece com a entrada sempre liberada e a tela e as identificações permanecem travadas. Quando **lock_down** está habilitado, o equipamento permanece com a entrada sempre bloqueada e a tela e as identificações permanecem travadas. |
 | **doorN_exception_mode** | *string* | Esse parâmetro - exclusivo para a linha de acesso V3 - configura o comportamento da porta N, onde N varia de 1 a 4, caso o **exception_mode** não seja **emergency** e nem **lock_down**. As opções possíveis são as mesmas do **exception_mode** (**emergency** e **lock_down**) - ambas travam as identificações, mas não travam a tela - sendo que o valor padrão também é **none**. Caso o valor seja **emergency**, a porta permanece liberada. Quando **lock_down** está habilitado, a porta permanece sempre bloqueada. Por fim, para qualquer outro valor, a porta volta a operar normalmente. |
 | **language** | *string* | Usado para alterar o idioma do equipamento, os valores possíveis são: **pt_BR** (Português), **spa_SPA** (Espanhol) e **en_US** (Inglês). Após a alteração do idioma do equipamento é necessário reiniciá-lo. |
-| **daylight_savings_time_start** | *int* | A data de início do horário de verão (Unix timestamp). |
-| **daylight_savings_time_end** | *int* | A data de fim do horário de verão (Unix timestamp). |
+| **daylight_savings_time_start** NEW! | *string* | Data de início do horário de verão, no formato "ddmmaaaa" (por exemplo, "18102026"). Uma string vazia remove a data. A data precisa ser válida; caso contrário, é retornado o erro "Invalid parameter value". |
+| **daylight_savings_time_end** NEW! | *string* | Data de fim do horário de verão, no formato "ddmmaaaa" (por exemplo, "21022027"). Uma string vazia remove a data. A data precisa ser válida; caso contrário, é retornado o erro "Invalid parameter value". |
+| **daylight_savings_time_start_time** NEW! | *string* | Hora de início do horário de verão, no formato "hhmm" (por exemplo, "0000"). Uma string vazia equivale a 00:00. A hora precisa ser válida; caso contrário, é retornado o erro "Invalid parameter value". Disponível apenas na versão **[V7](../particularidade-dos-produtos/versoes-de-firmware.md)**. |
+| **daylight_savings_time_end_time** NEW! | *string* | Hora de fim do horário de verão, no formato "hhmm" (por exemplo, "2359"). Uma string vazia equivale a 00:00. A hora precisa ser válida; caso contrário, é retornado o erro "Invalid parameter value". Disponível apenas na versão **[V7](../particularidade-dos-produtos/versoes-de-firmware.md)**. |
 | **password_only** | *string* | Quando habilitado e no modo online, o equipamento pedirá somente a senha em vez de pedir o ID e senha para identificação do usuário através da interface gráfica do dispositivo. O request [*new_user_id_and_password*](../modos-de-operacao/eventos-de-identificacao-online.md#evento-id-e-senha) enviado pelo dispositivo não muda, o user_id virá zerado. Utilize os valores "1" ou "0" para habilitar ou desabilitar respectivamente. |
 | **hide_password_only** | *string* | Quando é atribuído o valor "0" a este parâmetro e **password_only** (descrito acima) está habilitado, o equipamento não esconderá a senha que é digitada. O padrão é "1". |
 | **password_only_tip** | *string* | Esta configuração muda o texto da dica que é mostrada quando **password_only** está habilitado. Quando vazio, mostra a mensagem padrão. O valor padrão é vazio. |
@@ -45,6 +47,7 @@ Configurações gerais do equipamento.
 | **send_code_when_not_authorized** | *int* | Habilita o envio de código de transação negada quando um evento de usuário não autorizado ocorre. |
 | **screen_always_on** | *int* | No iDFace, mantém a tela sempre ligada quando "1" e desliga a tela quando o equipamento está ocioso quando o seu valor é "0". |
 | **web_server_enabled** | *string* | Habilita a interface Web. A API continua completamente funcional, apenas a interface Web é alterada. Para desabilitar "0" e para habilitar "1". |
+| **oem_approved_fw** NEW! | *string* | Versão de firmware aprovada pelo OEM, no formato `major.minor.patch`. Uma string vazia indica que não há restrição. Somente leitura: pode ser lido por `get_configuration`, mas é recusado em `set_configuration`. Para alterar, use [set_oem_approved_fw](../sistema/obter-informacoes-do-sistema.md#post-set_oem_approved_fwfcgi) (veja [Firmware aprovado pelo OEM](../sistema/obter-informacoes-do-sistema.md#firmware-aprovado-pelo-oem)). |
 
 ### *catra*
 
@@ -56,7 +59,7 @@ Configurações específicas da catraca.
 | **daily_reset** | *string* | "0" ou "1". Habilita o *reset* de logs para o controle de anti-dupla entrada. Os acessos serão apagados todos os dias à meia-noite. |
 | **gateway** | *string* | Sentido da entrada. Deve ser "clockwise" ou "anticlockwise" (horário ou anti-horário respectivamente). |
 | **operation_mode** | *string* | Modo de operação da catraca. Controla quais sentidos da catraca serão controlados ou liberados. Deve ser "blocked", "entrance_open", "exit_open", "both_open" (Ambas controladas, entrada liberada, saída liberada e ambas liberadas respectivamente). |
-| **relay_timeout** | *int* | Tempo de acionamento, em milissegundos, do relé da catraca. O valor "0" desabilita o acionamento do relé. |
+| **relay_timeout** NEW! | *int* | Tempo de acionamento, em milissegundos, do relé da catraca. O valor "0" desabilita o acionamento do relé. |
 
 ### *opening_times*
 
@@ -113,7 +116,7 @@ A configuração do módulo RFID permite que, para cartões ASK, a quantidade de
 | --- | --- | --- |
 | **ask_site_code_size** | *string* | Tamanho do código de área, possui dois possíveis valores "0" bits e "8" bits. O valor de "0" bits possibilita que o tamanho do código de usuário, indicado por **ask_user_code_size**, seja de "40" bits. Padrão é "8" bits. |
 | **ask_user_code_size** | *string* | Tamanho do código de usuário, possui quatro possíveis valores "16" bits, "24" bits, "32" bits e "40" bits. O valor de "40" bits só é válido se o tamanho do código de área, indicado por **ask_site_code_size**, for "0" bits. Padrão é "16" bits. |
-| **ask_site_code_shift** | *int* | Posição, em bits, em que o site code começa dentro do dado do cartão ASK, usada para separá-lo do user code. A soma de **ask_site_code_shift** e **ask_site_code_size** não pode exceder o comprimento do dado do cartão. |
+| **ask_site_code_shift** NEW! | *int* | Posição, em bits, em que o site code começa dentro do dado do cartão ASK, usada para separá-lo do user code. A soma de **ask_site_code_shift** e **ask_site_code_size** não pode exceder o comprimento do dado do cartão. |
 
 ### *hid_reader* NEW!
 
@@ -191,7 +194,7 @@ Configurações do identificador.
 | **face_identification_enabled** | *int* | Disponível para dispositivos iDFace a partir da versão 6.5.1. Determina se a identificação facial está habilitada. Valores: "0" para desativada ou "1" para ativada. |
 | **qrcode_identification_enabled** | *int* | Disponível para dispositivos iDFace a partir da versão 6.5.1. Determina se a identificação por QR Code está habilitada. Valores: "0" para desativada ou "1" para ativada. |
 | **pin_identification_enabled** | *int* | No momento só está disponível para o iDFace a partir da versão 6.9.0. Em breve estará disponível para os equipamentos da linha V5. Determina se a identificação habilitada é o modo de ID + Senha ou o modo PIN. Valores: "0" para ativar apenas o modo de ID + Senha e "1" para habilitar apenas o modo PIN. |
-| **log_type** | *bool* | Esta configuração só é válida para o iDFlex ponto (apesar de existir para os outros dispositivos) e determina se as batidas customizadas (tipos de batidas) estão habilitadas. |
+| **log_type** NEW! | *int* | Habilita ("1") ou desabilita ("0") os tipos personalizados, cadastrados no objeto [*log_types*](../objetos/lista-de-objetos.md#log_types). Funciona em qualquer modo de operação: no [Modo Ponto](../modo-ponto/funcionamento.md) os tipos aparecem como tipos de batida e, fora dele, como tipos de acesso. Quando habilitado, a identificação fica bloqueada até que um tipo seja selecionado na tela do equipamento, e o tipo selecionado é registrado no campo **log_type_id** do log de acesso. Na versão **[V7](../particularidade-dos-produtos/versoes-de-firmware.md)**, se não houver nenhum tipo cadastrado, a identificação não é bloqueada. |
 | **multi_factor_authentication** | *int* | Esta configuração determina se a autenticação múltipla deve ser utilizada. Para a linha de acesso V5: 0 = Desabilitado 1 = Cartão + Biometria Para dispositivos iDFace: 0 = Desabilitado 1 = identificação qualquer: {Cartão, Senha, QR Code ou PIN} + Face. |
 | **verbose_logging** | *string* | Se ativado, registra todos os tipos de acesso, inclusive não identificados. Utiliza mais memória. Se desativado, registra apenas acessos autorizados e não autorizados. Valores: "0" ou "1". |
 | **antipassback_enabled** | *string* | Habilita ou desabilita a configuração de anti-passback, que bloqueia acessos repetidos de uma mesma pessoa. Valores: "0" ou "1". |
@@ -240,9 +243,9 @@ Configurações do *client* (equipamento) quando em modo enterprise.
 | **server_id** | *int 64* | Id do servidor de acesso na tabela **devices**, que indica para quem serão enviados os eventos de identificação. |
 | **extract_template** | *string* | Configura se, em caso de identificação por biometria, o equipamento irá extrair o template da digital e enviá-lo ou se irá enviar a imagem da digital. Valores: "0" ou "1". |
 | **contingency_enabled** | *int* | Indica se o terminal deve ou não entrar em contingência quando houver falha na comunicação com o servidor de acesso. Valores: 0 ou 1. Valor 0 indica modo de contingência desativado, o valor 1 indica modo de contingência ativado. |
-| **max_connection_attempts** | *int* | Número de tentativas consecutivas sem sucesso de alcançar o servidor antes de o equipamento entrar em contingência. |
-| **server_default_response_time** | *int* | Tempo, em milissegundos, que o equipamento aguarda a resposta do servidor antes de aplicar a ação padrão do modo online. |
-| **extract_face_template** | *int* | Define o que o [cadastro remoto](../acoes/cadastro-remoto-biometria-facial-cartao.md) síncrono do tipo "face" retorna: com "0", a imagem do usuário (**user_image**); com "1", o template facial (**face_template**). Valores: "0" ou "1". Disponível nas versões **[V6](../particularidade-dos-produtos/versoes-de-firmware.md)**, **[V7](../particularidade-dos-produtos/versoes-de-firmware.md)** e **[V8](../particularidade-dos-produtos/versoes-de-firmware.md)**. |
+| **max_connection_attempts** NEW! | *int* | Número de tentativas consecutivas sem sucesso de alcançar o servidor antes de o equipamento entrar em contingência. |
+| **server_default_response_time** NEW! | *int* | Tempo, em milissegundos, que o equipamento aguarda a resposta do servidor antes de aplicar a ação padrão do modo online. |
+| **extract_face_template** NEW! | *int* | Define o que o [cadastro remoto](../acoes/cadastro-remoto-biometria-facial-cartao.md) síncrono do tipo "face" retorna: com "0", a imagem do usuário (**user_image**); com "1", o template facial (**face_template**). Valores: "0" ou "1". Disponível nas versões **[V6](../particularidade-dos-produtos/versoes-de-firmware.md)**, **[V7](../particularidade-dos-produtos/versoes-de-firmware.md)** e **[V8](../particularidade-dos-produtos/versoes-de-firmware.md)**. |
 | **max_request_attempts** | *int* | Quantidade de tentativas que o equipamento faz para se comunicar com o servidor antes de entrar no modo de contingência. |
 | **request_timeout** | *int* | Indica o tempo de timeout em milissegundos que o dispositivo irá aguardar pela resposta das requisições. O tempo máximo permitido é de 5000 ms. |
 | **alive_interval** | *int* | Indica o intervalo de tempo em milissegundos em que o dispositivo irá tentar voltar para o modo online quando em contingência (device_is_alive). |
@@ -255,7 +258,7 @@ Parâmetros de configuração do [*Monitor*](../monitor/introducao-ao-monitor.md
 | --- | --- | --- |
 | **request_timeout** | *int* | O tempo, em ms, para a requisição atingir o timeout. |
 | **hostname** | *string* | O endereço para onde a requisição será enviada, por exemplo, o IP do servidor. |
-| **infer** | *int* | Com "1", o equipamento atualiza automaticamente o **hostname** com o endereço do último servidor que o contatou, de modo que o monitor acompanhe o servidor sem reconfiguração manual. Valores: "0" ou "1". |
+| **infer** NEW! | *int* | Com "1", o equipamento atualiza automaticamente o **hostname** com o endereço do último servidor que o contatou, de modo que o monitor acompanhe o servidor sem reconfiguração manual. Valores: "0" ou "1". |
 | **port** | *string* | A porta para onde a requisição será enviada. |
 | **path** | *string* | Este parâmetro define o caminho que compõe o endpoint onde os eventos do monitor são notificados. O valor padrão deste parâmetro é "api/notifications". |
 | **inform_access_event_id** | *int* | Determina se o id da entrada na tabela [access_events](../objetos/lista-de-objetos.md#access_events) deve ser reportado nos endpoints *catra_event*, *door* e *secbox*. |
@@ -360,8 +363,8 @@ Parâmetros de configuração referentes ao [*Streaming iDFace*](../particularid
 | **rtsp_rgb** | *int* | Altera a câmera que está sendo utilizada para o streaming. Valores: "0" para IR e "1" para RGB. |
 | **rtsp_username** | *string* | Altera a credencial de usuário para que a transmissão só seja habilitada a partir do preenchimento do usuário e senha corretos |
 | **rtsp_password** | *string* | Altera a credencial de senha para que a transmissão só seja habilitada a partir do preenchimento do usuário e senha corretos |
-| **rtsp_video_width** | *int* | Largura, em pixels, do stream de vídeo RTSP. |
-| **rtsp_video_height** | *int* | Altura, em pixels, do stream de vídeo RTSP. |
+| **rtsp_video_width** NEW! | *int* | Largura, em pixels, do stream de vídeo RTSP. |
+| **rtsp_video_height** NEW! | *int* | Altura, em pixels, do stream de vídeo RTSP. |
 | **rtsp_port** | *int* | Altera a porta utilizada para a transmissão. |
 | **rtsp_codec** | *string* | Altera o codec de vídeo utilizado na transmissão. Valores: "mjpeg" para codec MJPEG e "h264" para codec H.264 |
 | **rtsp_flipped** | *int* | Habilita o espelhamento do vídeo. Valores: "0" para desabilitado e "1" para habilitado. |
@@ -372,13 +375,15 @@ Parâmetros de configuração referentes ao [*Streaming iDFace*](../particularid
 
 ### *video_stream*
 
-Parâmetros de configuração da marca d'água da transmissão de vídeo do [*Streaming iDFace*](../particularidade-dos-produtos/streaming-idface.md). Disponível nas versões **[V6](../particularidade-dos-produtos/versoes-de-firmware.md)**, **[V7](../particularidade-dos-produtos/versoes-de-firmware.md)** e **[V8](../particularidade-dos-produtos/versoes-de-firmware.md)**.
+Parâmetros de configuração da transmissão de vídeo (marca d'água, bitrate e descoberta ONVIF) do [*Streaming iDFace*](../particularidade-dos-produtos/streaming-idface.md). Disponível nas versões **[V6](../particularidade-dos-produtos/versoes-de-firmware.md)**, **[V7](../particularidade-dos-produtos/versoes-de-firmware.md)** e **[V8](../particularidade-dos-produtos/versoes-de-firmware.md)**.
 
 | Campo | Tipo | Descrição |
 | --- | --- | --- |
 | **rtsp_watermark** | *int* | Habilita marca d'água na transmissão de vídeo. Valores: "0" para desabilitado e "1" para habilitado. |
 | **rtsp_watermark_logo_enabled** | *int* | Habilita logo na transmissão de vídeo. Valores: "0" para desabilitado e "1" para habilitado. |
 | **rtsp_watermark_custom_logo_enabled** | *int* | Habilita utilização de logo customizado na transmissão de vídeo. Valores: "0" para desabilitado e "1" para habilitado. |
+| **max_bitrate** | *int* | Bitrate máximo da transmissão de vídeo. Valores: números inteiros entre 600 e 6000, inclusive. |
+| **onvif_discoverable** | *int* | Habilita a descoberta do equipamento via ONVIF (WS-Discovery). Com "0", o equipamento não responde às buscas na rede, mas o serviço ONVIF continua acessível pelo IP e pela porta configurados. Valores: "0" para desabilitado e "1" para habilitado (padrão). |
 
 ### *ntp*
 

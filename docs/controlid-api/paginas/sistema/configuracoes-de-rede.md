@@ -20,18 +20,18 @@ Altera as configurações de rede do equipamento. O método HTTP usado é o **PO
 - **web_server_port** *(int)* : Número da porta de comunicação do Acesso. Exemplo: 80.
 - **ssl_enabled** *(bool)* : Habilita a [criptografia por SSL (HTTPS)](../sistema/configuracoes-de-rede.md#ssl) do servidor web. Valores: "true" para habilitar e "false" para desabilitar.
 - **self_signed_certificate** *(bool)* : Habilita a configuração para usar certificado autoassinado. Valores: "true" para habilitar certificado autoassinado e "false" para habilitar SSL com certificado de terceiro.
-- **primary_dns** *(string)*: Indica o DNS primário do equipamento. Padrão: "8.8.8.8".
-- **secondary_dns** *(string)*: Indica o DNS secundário do equipamento. Padrão: "8.8.4.4".
-- **interface** *(string)*: Seleciona a qual interface as configurações se aplicam. O valor "1" indica a interface cabeada; qualquer outro valor indica a interface sem fio. Quando omitido, a interface cabeada é utilizada. Disponível apenas na versão **[V8](../particularidade-dos-produtos/versoes-de-firmware.md)**.
-- **dhcp_enabled** *(bool)*: Habilita o DHCP na interface selecionada. Quando habilitado, os campos de endereço acima são obtidos automaticamente. O padrão é a configuração atual da interface.
-- **ten_mbps** *(bool)*: Força o link cabeado a negociar em 10 Mbps em vez de 100 Mbps. O padrão é a configuração atual do equipamento.
-- **auto_dns_enabled** *(bool)*: Habilita a obtenção automática dos servidores DNS. O padrão é a configuração atual do equipamento. Disponível apenas na versão **[V6](../particularidade-dos-produtos/versoes-de-firmware.md)**.
-- **wifi_source** *(string)*: Seleciona o adaptador Wi-Fi utilizado quando as configurações se aplicam à interface sem fio (**interface** diferente de "1"). Valores: `"internal"` (adaptador interno), `"usb"` (dongle Wi-Fi USB); qualquer outro valor desabilita o Wi-Fi. O padrão é a configuração atual do equipamento. Disponível apenas na versão **[V8](../particularidade-dos-produtos/versoes-de-firmware.md)**.
+- **primary_dns** NEW! *(string)*: Indica o DNS primário do equipamento. Padrão: "8.8.8.8".
+- **secondary_dns** NEW! *(string)*: Indica o DNS secundário do equipamento. Padrão: "8.8.4.4".
+- **interface** NEW! *(string)*: Seleciona a qual interface as configurações se aplicam. O valor "1" indica a interface cabeada; qualquer outro valor indica a interface sem fio. Quando omitido, a interface cabeada é utilizada. Disponível apenas na versão **[V8](../particularidade-dos-produtos/versoes-de-firmware.md)**.
+- **dhcp_enabled** NEW! *(bool)*: Habilita o DHCP na interface selecionada. Quando habilitado, os campos de endereço acima são obtidos automaticamente. O padrão é a configuração atual da interface.
+- **ten_mbps** NEW! *(bool)*: Força o link cabeado a negociar em 10 Mbps em vez de 100 Mbps. O padrão é a configuração atual do equipamento.
+- **auto_dns_enabled** NEW! *(bool)*: Habilita a obtenção automática dos servidores DNS. O padrão é a configuração atual do equipamento. Disponível apenas na versão **[V6](../particularidade-dos-produtos/versoes-de-firmware.md)**.
+- **wifi_source** NEW! *(string)*: Seleciona o adaptador Wi-Fi utilizado quando as configurações se aplicam à interface sem fio (**interface** diferente de "1"). Valores: `"internal"` (adaptador interno), `"usb"` (dongle Wi-Fi USB); qualquer outro valor desabilita o Wi-Fi. O padrão é a configuração atual do equipamento. Disponível apenas na versão **[V8](../particularidade-dos-produtos/versoes-de-firmware.md)**.
 
 *Resposta*
 
 - Esta chamada não possui retorno, exceto em **equipamentos da linha iDFace e iDFace Max com firmware [V8](../particularidade-dos-produtos/versoes-de-firmware.md)**, que retornam:
-- **result** *(int)*: Código do resultado da aplicação das configurações: `5` (sucesso), `0` (IP inválido), `1` (máscara de rede inválida), `2` (gateway inválido), `3` (porta inválida), `4` (falha de configuração), `6` (falha de SSL) ou `7` (IP indisponível). Disponível apenas na versão **[V8](../particularidade-dos-produtos/versoes-de-firmware.md)**.
+- **result** NEW! *(int)*: Código do resultado da aplicação das configurações: `5` (sucesso), `0` (IP inválido), `1` (máscara de rede inválida), `2` (gateway inválido), `3` (porta inválida), `4` (falha de configuração), `6` (falha de SSL) ou `7` (IP indisponível). Disponível apenas na versão **[V8](../particularidade-dos-produtos/versoes-de-firmware.md)**.
 
 #### Exemplo de requisição
 
@@ -614,9 +614,9 @@ $.ajax({
 - **login** *(string)*: Credencial de nome de usuário;
 - **password** *(string)*: Credencial de senha de usuário;
 - **inner_auth** *(int)*: Autenticação interna. 0: MS-CHAPv2. 1: MD5. 2: GTC.
-- **eap_auth** *(int)*: Método EAP externo. Valores: `0` (PEAP), `1` (TTLS) ou `2` (TLS). O padrão é a configuração atual do equipamento.
-- **uses_certificate** *(bool)*: Determina se a autenticação utiliza certificado de cliente. Envie o certificado pelos endpoints descritos em [Certificados EAP](../sistema/certificados-eap.md).
-- **interface** *(string)*: Seleciona a qual interface o 802.1X se aplica. O valor "1" indica a interface cabeada; qualquer outro valor indica a interface sem fio. Quando omitido, a interface cabeada é utilizada.
+- **eap_auth** NEW! *(int)*: Método EAP externo. Valores: `0` (PEAP), `1` (TTLS) ou `2` (TLS). O padrão é a configuração atual do equipamento.
+- **uses_certificate** NEW! *(bool)*: Determina se a autenticação utiliza certificado de cliente. Envie o certificado pelos endpoints descritos em [Certificados EAP](../sistema/certificados-eap.md).
+- **interface** NEW! *(string)*: Seleciona a qual interface o 802.1X se aplica. O valor "1" indica a interface cabeada; qualquer outro valor indica a interface sem fio. Quando omitido, a interface cabeada é utilizada.
 
 *Resposta*
 
@@ -648,7 +648,7 @@ Retorna o status atual da conexão de autenticação 802.1X.
 
 *Parâmetros*
 
-- **interface** *(string)*: Seleciona sobre qual interface o status será retornado. Valores: `"wired"` (padrão) ou `"wireless"`. Note que este endpoint recebe a interface como nome, diferentemente de [configure_802_1X](../sistema/configuracoes-de-rede.md#post-configure_802_1xfcgi) acima, que a recebe como `"1"` para cabeada.
+- **interface** NEW! *(string)*: Seleciona sobre qual interface o status será retornado. Valores: `"wired"` (padrão) ou `"wireless"`. Note que este endpoint recebe a interface como nome, diferentemente de [configure_802_1X](../sistema/configuracoes-de-rede.md#post-configure_802_1xfcgi) acima, que a recebe como `"1"` para cabeada.
 
 *Resposta*
 

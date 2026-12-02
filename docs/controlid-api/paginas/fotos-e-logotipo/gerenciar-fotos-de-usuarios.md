@@ -38,12 +38,12 @@ Obtém a lista de ids dos usuários que possuem fotos, implementado a partir da 
 
 *Parâmetros*
 
-- **get_timestamp** *(int)*: Se positivo, a resposta traz, no lugar de **user_ids**, a lista **image_info** com o timestamp de cadastro de cada foto. Padrão: 0. Disponível nas versões **[V6](../particularidade-dos-produtos/versoes-de-firmware.md)**, **[V7](../particularidade-dos-produtos/versoes-de-firmware.md)** e **[V8](../particularidade-dos-produtos/versoes-de-firmware.md)**.
+- **get_timestamp** NEW! *(int)*: Se positivo, a resposta traz, no lugar de **user_ids**, a lista **image_info** com o timestamp de cadastro de cada foto. Padrão: 0. Disponível nas versões **[V6](../particularidade-dos-produtos/versoes-de-firmware.md)**, **[V7](../particularidade-dos-produtos/versoes-de-firmware.md)** e **[V8](../particularidade-dos-produtos/versoes-de-firmware.md)**.
 
 *Resposta*
 
 - **user_ids** *(array de int 64)* : ids dos usuários que possui fotos.
-- **image_info** *(array de objetos JSON)*: Retornado no lugar de **user_ids** quando *get_timestamp* é positivo. Cada objeto contém **user_id** *(int64)*, o identificador do usuário, e **timestamp** *(int)*, o timestamp de cadastro da foto no padrão Unix Timestamp.
+- **image_info** NEW! *(array de objetos JSON)*: Retornado no lugar de **user_ids** quando *get_timestamp* é positivo. Cada objeto contém **user_id** *(int64)*, o identificador do usuário, e **timestamp** *(int)*, o timestamp de cadastro da foto no padrão Unix Timestamp.
 
 #### Exemplo de requisição
 

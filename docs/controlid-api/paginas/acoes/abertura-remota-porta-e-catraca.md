@@ -168,7 +168,7 @@ Obtém o estado das portas do equipamento (aberta / fechada). O método HTTP usa
 "code" : 1
 ```
 
-Nas versões **[V7](../particularidade-dos-produtos/versoes-de-firmware.md)** e **[V8](../particularidade-dos-produtos/versoes-de-firmware.md)**, quando não há SecBox nem porta detectados, a mensagem retornada é `"Fail to retrieve doors states"`. Também pode ser retornada a mensagem `"Door count message parameter is invalid"`, em caso de falha ao obter a quantidade de portas.
+Nas versões **[V7](../particularidade-dos-produtos/versoes-de-firmware.md)** e **[V8](../particularidade-dos-produtos/versoes-de-firmware.md)**, quando não há SecBox nem porta detectados, a mensagem retornada é `"Fail to retrieve doors states"`. Também pode ser retornada a mensagem `"Door count message parameter is invalid"`, em caso de falha ao obter a quantidade de portas. NEW!
 
 #### Exemplo de requisição
 

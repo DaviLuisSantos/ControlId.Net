@@ -10,7 +10,7 @@ O passo a passo para configurar o equipamento no modo de operação online pode 
 
 Tentativa de identificação por biometria.
 
-Disponível nas versões **[V6](../particularidade-dos-produtos/versoes-de-firmware.md)**, **[V7](../particularidade-dos-produtos/versoes-de-firmware.md)** e **[V8](../particularidade-dos-produtos/versoes-de-firmware.md)**.
+Disponível nas versões **[V6](../particularidade-dos-produtos/versoes-de-firmware.md)**, **[V7](../particularidade-dos-produtos/versoes-de-firmware.md)** e **[V8](../particularidade-dos-produtos/versoes-de-firmware.md)**. NEW!
 
 O método HTTP usado é o POST. O **contentType** é **application/octet-stream**. Todos os parâmetros são enviados através da query string, exceto o binário da imagem.
 
@@ -20,20 +20,20 @@ Este evento é enviado quando o equipamento opera em [Modo Enterprise](../modos-
 
 *Parâmetros*
 
-- **device_id** *(int 64)* : ID único do equipamento.
+- **device_id** NEW! *(int 64)* : ID único do equipamento.
 - **identifier_id** *(int)* : ID do identificador (wiegand, RFID, biometria), vide [Formatação *identifier_id*](../modos-de-operacao/eventos-de-identificacao-online.md#formatacao-identifier_id).
 - **width** *(int)* : Largura, em pixels, da imagem enviada.
 - **height** *(int)* : Altura, em pixels, da imagem enviada.
 - **session** *(string)* : Número da sessão.
-- **time** *(int)* : Momento do acesso em Unix Timestamp.
+- **time** NEW! *(int)* : Momento do acesso em Unix Timestamp.
 - **portal_id** *(int)* : Identificador do portal.
-- **uuid** *(string)* : Identificador Único Universal.
+- **uuid** NEW! *(string)* : Identificador Único Universal.
 - **variance** *(int)* : Parâmetro de qualidade na identificação biométrica.
 - **imagem** *(binário (octet-stream))* : Imagem da digital em formato binário. É enviado 1 byte por pixel, em escala de cinza (**Este é o único parâmetro enviado no corpo da mensagem**).
 
 *Resposta*
 
-- **result** *(Objeto JSON)* : Descrito em [Mensagem de Retorno](../modos-de-operacao/eventos-de-identificacao-online.md#mensagem-de-retorno).
+- **result** NEW! *(Objeto JSON)* : Descrito em [Mensagem de Retorno](../modos-de-operacao/eventos-de-identificacao-online.md#mensagem-de-retorno).
 
 ## Evento template biométrica
 
@@ -62,24 +62,24 @@ Este evento é enviado quando o equipamento opera em [Modo Enterprise](../modos-
 
 ## Evento template facial
 
-Tentativa de identificação por reconhecimento facial.
+NEW! Tentativa de identificação por reconhecimento facial.
 
 Disponível nas versões **[V6](../particularidade-dos-produtos/versoes-de-firmware.md)**, **[V7](../particularidade-dos-produtos/versoes-de-firmware.md)** e **[V8](../particularidade-dos-produtos/versoes-de-firmware.md)**.
 
-O método HTTP usado é o POST. O **contentType** é **application/x-www-form-urlencoded**. Todos os parâmetros são enviados através do corpo da requisição como um formulário codificado em URL.
+O método HTTP usado é o POST. O **contentType** NEW! é **application/x-www-form-urlencoded**. Todos os parâmetros são enviados através do corpo da requisição como um formulário codificado em URL.
 
-Este evento é enviado quando o equipamento opera em [Modo Enterprise](../modos-de-operacao/introducao-aos-modos-de-operacao.md#modo-enterprise), ou seja, quando a configuração [*local_identification*](../configuracoes/parametros-configuracao.md#general) estiver **desativada**. O equipamento detecta a face, extrai o template facial e o envia ao servidor para identificação.
+Este evento é enviado quando o equipamento opera em [Modo Enterprise](../modos-de-operacao/introducao-aos-modos-de-operacao.md#modo-enterprise), ou seja, quando a configuração [*local_identification*](../configuracoes/parametros-configuracao.md#general) estiver **desativada** NEW!. O equipamento detecta a face, extrai o template facial e o envia ao servidor para identificação.
 
 ### POST /new_face_template.fcgi
 
 *Parâmetros*
 
 - **device_id** *(int 64)* : ID único do equipamento.
-- **identifier_id** *(int)* : ID do identificador, vide [Formatação *identifier_id*](../modos-de-operacao/eventos-de-identificacao-online.md#formatacao-identifier_id).
+- **identifier_id** NEW! *(int)* : ID do identificador, vide [Formatação *identifier_id*](../modos-de-operacao/eventos-de-identificacao-online.md#formatacao-identifier_id).
 - **uuid** *(string)* : Identificador Único Universal.
 - **time** *(int)* : Momento do acesso em Unix Timestamp.
-- **template** *(string)* : Template facial extraído pelo equipamento, codificado em Base64. Disponível nas versões **[V7](../particularidade-dos-produtos/versoes-de-firmware.md)** e **[V8](../particularidade-dos-produtos/versoes-de-firmware.md)**.
-- **templateFF**, **templateMF** e **templateMM** *(string)* : Templates faciais extraídos pelo equipamento, codificados em Base64. Quando o usuário está sem máscara, são preenchidos **templateFF** e **templateMF** e **templateMM** é enviado vazio; quando o usuário está de máscara, apenas **templateMM** é preenchido. Disponível apenas na versão **[V6](../particularidade-dos-produtos/versoes-de-firmware.md)**.
+- **template** NEW! *(string)* : Template facial extraído pelo equipamento, codificado em Base64. Disponível nas versões **[V7](../particularidade-dos-produtos/versoes-de-firmware.md)** e **[V8](../particularidade-dos-produtos/versoes-de-firmware.md)**.
+- **templateFF** NEW!, **templateMF** e **templateMM** *(string)* : Templates faciais extraídos pelo equipamento, codificados em Base64. Quando o usuário está sem máscara, são preenchidos **templateFF** e **templateMF** e **templateMM** é enviado vazio; quando o usuário está de máscara, apenas **templateMM** é preenchido. Disponível apenas na versão **[V6](../particularidade-dos-produtos/versoes-de-firmware.md)**.
 
 *Resposta*
 
@@ -144,7 +144,7 @@ Tentativa de identificação por UHF tag.
 
 O método HTTP usado é o POST. O **contentType** é **application/x-www-form-urlencoded**. Todos os parâmetros são através do corpo da requisição como um formulário codificado em URL.
 
-Este evento é enviado quando o equipamento opera em [Modo Enterprise](../modos-de-operacao/introducao-aos-modos-de-operacao.md#modo-enterprise), ou seja, quando a configuração [*local_identification*](../configuracoes/parametros-configuracao.md#general) estiver **desativada**.
+Este evento é enviado quando o equipamento opera em [Modo Enterprise](../modos-de-operacao/introducao-aos-modos-de-operacao.md#modo-enterprise), ou seja, quando a configuração [*local_identification*](../configuracoes/parametros-configuracao.md#general) estiver **desativada** NEW!.
 
 ### POST /new_uhf_tag.fcgi
 
@@ -187,7 +187,7 @@ Este evento é enviado quando o equipamento opera em [Modo Enterprise](../modos-
 
 ## Evento PIN
 
-Tentativa de identificação por PIN.
+NEW! Tentativa de identificação por PIN.
 
 O método HTTP usado é o POST. O **contentType** é **application/x-www-form-urlencoded**. Todos os parâmetros são enviados através do corpo da requisição como um formulário codificado em URL.
 
@@ -199,8 +199,8 @@ Este evento é enviado quando o equipamento opera em [Modo Enterprise](../modos-
 
 - **device_id** *(int 64)* : ID único do equipamento.
 - **identifier_id** *(int)* : ID do identificador, vide [Formatação *identifier_id*](../modos-de-operacao/eventos-de-identificacao-online.md#formatacao-identifier_id).
-- **component_id** *(int)* : ID do componente que realizou a identificação (exclusivo para [**iDBlock Next**](../particularidade-dos-produtos/idblock-next.md#eventos-de-identificacao-no-modo-online)).
-- **pin** *(string)* : PIN informado pelo usuário.
+- **component_id** NEW! *(int)* : ID do componente que realizou a identificação (exclusivo para [**iDBlock Next**](../particularidade-dos-produtos/idblock-next.md#eventos-de-identificacao-no-modo-online)).
+- **pin** NEW! *(string)* : PIN informado pelo usuário.
 - **uuid** *(string)* : Identificador Único Universal.
 - **time** *(int)* : Momento do acesso em Unix Timestamp.
 
@@ -274,60 +274,60 @@ Este evento é enviado quando o equipamento opera em Modo Online, ou seja, [Modo
 
 ## Eventos de cadastro
 
-Além dos eventos de identificação, o equipamento em modo online envia ao servidor os resultados de cadastros remotos assíncronos (veja [Cadastro Remoto Biometria, Facial, Cartão, PIN ou Senha](../acoes/cadastro-remoto-biometria-facial-cartao.md)) e de autocadastros realizados no próprio equipamento, pelas rotas descritas abaixo. Em todos os casos é esperada uma resposta HTTP Status code OK.
+NEW! Além dos eventos de identificação, o equipamento em modo online envia ao servidor os resultados de cadastros remotos assíncronos (veja [Cadastro Remoto Biometria, Facial, Cartão, PIN ou Senha](../acoes/cadastro-remoto-biometria-facial-cartao.md)) e de autocadastros realizados no próprio equipamento, pelas rotas descritas abaixo. Em todos os casos é esperada uma resposta HTTP Status code OK.
 
 ### POST /template_create.fcgi
 
-Enviado quando ocorre o cadastro remoto de biometria e a configuração [*extract_template*](../configuracoes/parametros-configuracao.md#online_client) está **ativada** (caso contrário, é enviado o *fingerprint_create.fcgi*). O método HTTP usado é o POST. O **contentType** é **application/octet-stream**. Todos os parâmetros são enviados através da query string, exceto o binário do template.
+Enviado quando ocorre o cadastro remoto de biometria e a configuração [*extract_template*](../configuracoes/parametros-configuracao.md#online_client) está **ativada** NEW! (caso contrário, é enviado o *fingerprint_create.fcgi*). O método HTTP usado é o POST. O **contentType** é **application/octet-stream**. Todos os parâmetros são enviados através da query string, exceto o binário do template.
 
 *Parâmetros*
 
-- **user_id** *(int 64)* : ID do usuário.
-- **finger_type** *(int)* : 1 se for dedo de pânico ou 0 caso contrário.
-- **card_id** *(string)* : Matrícula do usuário (pode ser vazio).
-- **temp_num** *(int)* : Número de templates enviados (sempre 1).
-- **size0** *(int)* : Tamanho, em bytes, do template enviado.
+- **user_id** NEW! *(int 64)* : ID do usuário.
+- **finger_type** NEW! *(int)* : 1 se for dedo de pânico ou 0 caso contrário.
+- **card_id** NEW! *(string)* : Matrícula do usuário (pode ser vazio).
+- **temp_num** NEW! *(int)* : Número de templates enviados (sempre 1).
+- **size0** NEW! *(int)* : Tamanho, em bytes, do template enviado.
 - **device_id** *(int 64)* : ID único do equipamento.
-- **template** *(binário (octet-stream))* : Template biométrico extraído pelo equipamento (**Este é o único parâmetro enviado no corpo da mensagem**).
+- **template** NEW! *(binário (octet-stream))* : Template biométrico extraído pelo equipamento (**Este é o único parâmetro enviado no corpo da mensagem**).
 
 ### POST /face_template_create.fcgi
 
 Disponível nas versões **[V6](../particularidade-dos-produtos/versoes-de-firmware.md)**, **[V7](../particularidade-dos-produtos/versoes-de-firmware.md)** e **[V8](../particularidade-dos-produtos/versoes-de-firmware.md)**.
 
-Enviado quando ocorre o cadastro remoto de face e a configuração **return_face_template** do módulo **enroller** está definida como **1** (caso contrário, é enviado o *face_create.fcgi*). O método HTTP usado é o POST. O **contentType** é **application/json**.
+Enviado quando ocorre o cadastro remoto de face e a configuração **return_face_template** NEW! do módulo **enroller** está definida como **1** (caso contrário, é enviado o *face_create.fcgi*). O método HTTP usado é o POST. O **contentType** é **application/json**.
 
 *Parâmetros*
 
-- **user_id** *(string)* : ID do usuário.
-- **registration** *(string)* : Matrícula do usuário (pode ser vazio).
-- **device_id** *(string)* : ID único do equipamento.
-- **face_template** *(string)* : Template facial codificado em Base64.
+- **user_id** NEW! *(string)* : ID do usuário.
+- **registration** NEW! *(string)* : Matrícula do usuário (pode ser vazio).
+- **device_id** NEW! *(string)* : ID único do equipamento.
+- **face_template** NEW! *(string)* : Template facial codificado em Base64.
 
 ### POST /tag_create.fcgi
 
-Disponível apenas em **equipamentos da linha iDAccess**.
+Disponível apenas em **equipamentos da linha iDAccess** NEW!.
 
-Enviado quando ocorre o cadastro remoto de tag. O método HTTP usado é o POST. O **contentType** é **application/json**.
+Enviado quando ocorre o cadastro remoto de tag. O método HTTP usado é o POST. O **contentType** NEW! é **application/json**.
 
 *Parâmetros*
 
 - **user_id** *(int 64)* : ID do usuário.
-- **tag_value** *(string)* : Valor da tag.
+- **tag_value** NEW! *(string)* : Valor da tag.
 - **device_id** *(int 64)* : ID único do equipamento.
 
 ### POST /new_user_enrolled.fcgi
 
-Disponível nas versões **[V7](../particularidade-dos-produtos/versoes-de-firmware.md)** e **[V8](../particularidade-dos-produtos/versoes-de-firmware.md)**.
+Disponível nas versões **[V7](../particularidade-dos-produtos/versoes-de-firmware.md)** e **[V8](../particularidade-dos-produtos/versoes-de-firmware.md)**. NEW!
 
-Enviado quando um usuário conclui o autocadastro facial no próprio equipamento (modo quiosque) e o servidor deve ser notificado do novo cadastro. O método HTTP usado é o POST. O **contentType** é **application/json**.
+Enviado quando um usuário conclui o autocadastro facial no próprio equipamento (modo quiosque) e o servidor deve ser notificado do novo cadastro. O método HTTP usado é o POST. O **contentType** NEW! é **application/json**.
 
 *Parâmetros*
 
-- **user_id** *(int 64)* : ID do usuário cadastrado.
+- **user_id** NEW! *(int 64)* : ID do usuário cadastrado.
 - **device_id** *(int 64)* : ID único do equipamento.
-- **user_image** *(string)* : Foto do usuário codificada em Base64.
-- **face_template** *(string)* : Template facial do usuário codificado em Base64.
-- **image_timestamp** *(int)* : Momento de cadastro da foto em Unix Timestamp.
+- **user_image** NEW! *(string)* : Foto do usuário codificada em Base64.
+- **face_template** NEW! *(string)* : Template facial do usuário codificado em Base64.
+- **image_timestamp** NEW! *(int)* : Momento de cadastro da foto em Unix Timestamp.
 
 ## Formatação *identifier_id*
 
@@ -390,7 +390,7 @@ Resultado da análise da tentativa de identificação.
 
 | Campo | Tipo | Descrição |
 | --- | --- | --- |
-| **event** | *int* | Tipo do evento, pode ser:  1. Equipamento inválido 2. Parâmetros de identificação inválidos 3. Não identificado 4. Identificação pendente 5. Tempo de identificação esgotado 6. Acesso negado 7. Acesso concedido 8. Acesso pendente (usado quando o acesso depende de mais de uma pessoa) 9. Usuário não é administrador (usado quando um usuário tenta acessar o menu mas não é administrador) 10. Acesso não identificado (quando o portal é aberto através da API e o motivo não é informado) 11. Acesso por botoeira 12. Acesso pela interface web 13. Desistência de entrada (*exclusivo para iDBlock*) 14. Sem resposta (nenhuma ação é tomada) 15. Acesso pela interfonia (*exclusivo para iDFace*)   Valores exclusivos dos **equipamentos da linha iDAccess**:  - 16: Acesso via OSDP (a partir da versão V5.9.4) - 17: Acesso negado por intertravamento (a partir da versão V5.16.0) - 18: Liberação pelo lado oposto (a partir da versão V5.20.0) |
+| **event** NEW! | *int* | Tipo do evento, pode ser:  1. Equipamento inválido 2. Parâmetros de identificação inválidos 3. Não identificado 4. Identificação pendente 5. Tempo de identificação esgotado 6. Acesso negado 7. Acesso concedido 8. Acesso pendente (usado quando o acesso depende de mais de uma pessoa) 9. Usuário não é administrador (usado quando um usuário tenta acessar o menu mas não é administrador) 10. Acesso não identificado (quando o portal é aberto através da API e o motivo não é informado) 11. Acesso por botoeira 12. Acesso pela interface web 13. Desistência de entrada (*exclusivo para iDBlock*) 14. Sem resposta (nenhuma ação é tomada) 15. Acesso pela interfonia (*exclusivo para iDFace*)   Valores exclusivos dos **equipamentos da linha iDAccess**:  - 16: Acesso via OSDP (a partir da versão V5.9.4) - 17: Acesso negado por intertravamento (a partir da versão V5.16.0) - 18: Liberação pelo lado oposto (a partir da versão V5.20.0) |
 | **user_id** | *int* | ID do usuário, em caso de identificação. |
 | **user_name** | *string* | Nome do usuário, em caso de identificação. |
 | **user_image** | *bool* | Usuário identificado possui ou não foto. |
