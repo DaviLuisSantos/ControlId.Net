@@ -374,7 +374,7 @@ Tudo aqui é comportamento do pacote; o que foi observado em equipamento fica na
 
 - **`device_is_alive.fcgi` e `session_is_valid.fcgi` no modo online:** o equipamento chama os dois em **POST** (firmware observado) e a documentação mostra **GET**. As rotas aceitam os dois métodos e aplicam a mesma regra de token (#51).
 - **Limites de foto:** não há tabela por modelo; os valores são opções de `ControlIdDeviceOptions` e valem para qualquer modelo: lado maior 1920 px (`MaxImageLongSide`), lado menor 1080 px (`MaxImageShortSide`), 2 MiB por foto (`MaxImageBytes`), 1 MiB de base64 e 100 fotos por lote de `user_set_image_list` (`MaxImageBatchBytes`, `MaxImagesPerBatch`). A foto fora do limite falha com `ControlIdImageRejectedException` antes da requisição; `ValidateImages = false` desliga a checagem para quem sabe que o modelo aceita mais (#56, #35).
-- **Fallback do upsert:** `CreateOrModifyObjectsAsync` usa `create_or_modify_objects`; quando o equipamento responde "Invalid command" ou 404, o comando fica marcado como não suportado e o pacote faz `modify_objects` por `id` e `create_objects` só para quem não foi alterado. O fallback não é atômico (veja o XML doc). Lotes de até `MaxObjectsPerRequest` (200) objetos (#33, #35).
+- **Fallback do upsert:** `CreateOrModifyObjectsAsync` usa `create_or_modify_objects`; quando o equipamento responde "Invalid command" ou 404, o comando fica marcado como não suportado e o pacote separa quem já existe com um `load_objects` (filtro `IN` por `id`, confirmado no 6.9.12), faz `modify_objects` por `id` só desses e `create_objects` em lote para os novos. Se o equipamento recusar o filtro, volta ao `modify_objects` de cada item. O fallback não é atômico (veja o XML doc). Lotes de até `MaxObjectsPerRequest` (200) objetos (#33, #35).
 - **Fallback do Push:** quando o equipamento recusa o lote em `transactions` (o 6.9.12 responde "Invalid member 'endpoint'"), o `PushServer` lembra isso por equipamento e reenfileira os comandos como envios individuais; `PushServerOptions.UseTransactions` força o modo (`null` = automático) (#35).
 - **Matriz em código:** a matriz de comandos não suportados por firmware (`GetCapabilitiesAsync`, `DeviceCapabilities`) espelha as listas das seções "Observado num iDFace real"; o teste `CapabilityMatrixDocsTests` falha se o código e este documento divergirem. Ao observar um comando novo, atualize as duas pontas (#34).
 - **Hora dos eventos:** `time` dos logs e eventos é a hora local do relógio do equipamento, não UTC; use as propriedades `Local*` (#50).
@@ -382,7 +382,8 @@ Tudo aqui é comportamento do pacote; o que foi observado em equipamento fica na
 ## Observado num iDFace real (firmware 6.9.12)
 
 Testado em 2026-10-13 com o pacote chamando o equipamento e com o `ControlId.Net.AspNetCore` recebendo Monitor, Push e
-modo online. As correções que isso gerou estão no CHANGELOG.
+modo online, e de novo em dezembro de 2026 (leituras e escritas reversíveis; a rodada de escritas ficou incompleta, e o
+que não foi executado continua sem validação). As correções que isso gerou estão no CHANGELOG.
 
 | Assunto | Comportamento |
 | --- | --- |
@@ -401,21 +402,47 @@ modo online. As correções que isso gerou estão no CHANGELOG.
 | `remote_enroll` | Face e cartão síncronos funcionam, e o próprio equipamento desiste em ~60 s (`TIMEOUT`); PIN responde `UNKNOWN` em segundos |
 | `remote_enroll` assíncrono | Com `save: false` a tela de cadastro não abre; com `save: true` a face é gravada, mas nenhuma notificação chega pelo Monitor |
 | Modo online | `new_user_identified` e `device_is_alive` chegam ao servidor e a resposta libera o acesso |
+| `users.registration` | `create_objects` recusa usuário sem o campo (`NOT NULL constraint failed: users.registration`); `""` serve. `users.name` também é obrigatório. A biblioteca completa a matrícula só na criação |
+| `execute_actions` | A ação `door` é aceita e **não abre nada** (iDFace tem SecBox; `doors_state` devolve `sec_boxes`); a ação `sec_box` (id 65793) abre. A resposta vem vazia, sem `actions[].status`. `OpenDoorAsync` escolhe a ação pelo `doors_state` |
 | Requisições simultâneas | Atendidas uma por vez (~100 ms cada): o tempo de 32 chamadas é o mesmo com 1, 4 ou 8 simultâneas. `MaxConcurrentRequests` é respeitado, chamadas simultâneas num cliente novo fazem um único login, e a sessão expirada é refeita uma vez só |
+| Usuários e objetos | Criar, ler, alterar e apagar usuário, cartão, QR Code, PIN, grupo, horário, faixa, regra, área e feriado (apagar conferido só em objetos de teste). `LinkAsync`/`UnlinkAsync` em `user_groups`, `user_access_rules`, `group_access_rules`, `area_access_rules`, `access_rule_time_zones` e `contingency_card_access_rules`. Vínculos com portal, zona de alarme e liberação programada não foram testados |
+| Upsert (fallback) | `load_objects`, `modify_objects` dos existentes e `create_objects` dos novos; `SyncUserAsync` e `SyncUsersAsync` (sem `RemoveMissing`) também funcionaram |
+| Carga | 10 mil usuários com cartão criados em 24 s |
+| Faces | Num cadastro de 3.000 faces, 13 foram recusadas com "Too many face templates" |
+| Fotos | `user_set_image`, `user_set_image_list` e `user_destroy_image` em usuários de teste. Apagar fotos em massa foi seguido de reinício do equipamento |
+| Rajadas com prazo curto | Com prazo de 0,45 s: 0, 12 e 86 falhas com 1, 4 e 8 requisições simultâneas |
+| Configuração (mesmo valor) | Regravar o valor lido funcionou nas seções que o aparelho devolve, menos `pjsip` ("Intercom is only available with Pro license"); `hid_reader` não foi gravada. `general` e `mifare` têm parâmetros que não voltam na leitura e ficaram de fora |
+| Cadastro facial | Durante o cadastro, `enroller_state` fica em `ENROLL_FACE_STATE` com `biometry_sate` = `NOT_ENROLLING`; `EnrollAndWaitAsync` espera o `NORMAL_STATE`, lança `ControlIdTimeoutException` no prazo e cancela o cadastro (testado sem ninguém diante do aparelho) |
+| `remote_user_authorization` | Negar e conceder sem ações foram aceitos, sem mudança nas portas; a tela não foi conferida |
+| Tela e buzzer | `message_to_screen` e `buzzer_buzz` aceitos (tela e som não conferidos); `led_rgb_refresh` responde "Could not refresh led_rgb" |
+| Digital | Criar `templates` com dado fictício falha (falta o módulo `bio_id` na configuração); não validado |
+| SIP e áudio | `get_sip_status` responde "Unable to obtain SIP status"; `get_audio_access_message` de evento sem áudio responde "Unable to open audio file" |
+| `save_screenshot` | Câmera (RGB e infravermelho) e tela funcionam; `display` responde "Invalid parameters for message" |
+| Callbacks no servidor online | `device_is_alive` chega por POST; o equipamento também chama `master_password.fcgi` no servidor, que o pacote não mapeia (404) |
 
 Não existem neste modelo e firmware (respondem "Invalid command" ou "Invalid table"):
 
 - Endpoints: `remote_led_control`, `create_or_modify_objects`, `face_template_extract_list`,
   `face_template_enroll`, `face_template_destroy`, `template_sync_init`, `template_sync_end`, `is_valid_biometry`,
   `connection_test`, `ping_test`, `nslookup_test`, `set_network_interlock`, `send_video`, `set_custom_video`,
-  `remove_custom_video`, `set_osdp_installation_mode`, `upgrade_*_face_templates` acima de 10 mil e `idflex_upgrade_enterprise`.
+  `remove_custom_video`, `set_osdp_installation_mode`, `upgrade_*_face_templates` acima de 10 mil, `idflex_upgrade_enterprise`,
+  `export_custom_tables_metadata`, `io_state`, `is_identifying`, `get_catra_info`, `get_last_snapshot`,
+  `get_hid_last_card`, `get_wiegand_card_read`, `camera_calibration_status`, `get_ntp_server`,
+  `get_ntp_server_status`, `check_ip_conflict`, `get_vpn_ip`, `get_ssl_certificate`, `get_802_1X_status`,
+  `get_openvpn_log`, `get_wpa_log`, `get_wpasupplicant_log`, `get_wifi_data`, `recovery_password`,
+  `get_slideshow_images_list`, `get_kiosk_icons_list`, `get_phone_icon`, `get_streaming_logo`,
+  `get_osdp_installation_mode`, `osdp_scbk`, `osdp_get_connection_status`, `osdp_get_output_capabilities`,
+  `device_has_secbox`, `secbox_is_active`, `secbox_serial_number`, `update_secbox_firmware_version`,
+  `update_secbox_firmware_status`, `get_dual_sided_status`.
 - Objetos: `uhf_tags`, `access_events`, `timed_alarms`, `scheduled_unlocks`, `network_interlocking_rules`.
 - Seções de configuração inteiras: `barras`, `bio_id`, `card_reader1`, `catra`, `energy`, `enroller`, `gpio`, `ntp`,
-  `opening_times`, `osdp`, `sec_box`, `snmp_agent`, `video_player`, `video_stream`, `w_out0`.
+  `opening_times`, `osdp`, `snmp_agent`, `video_player`, `video_stream`, `w_out0`.
 - `door_state`, a seção `hid` e a seção `sec_boxs` também falharam, mas eram nomes errados da biblioteca (corrigidos para
-  `doors_state`, `hid_reader` e `sec_box`, e confirmados no iDFace 6.13.1, abaixo).
+  `doors_state`, `hid_reader` e `sec_box`, confirmados no iDFace 6.13.1, abaixo, e também neste firmware).
 
-Não testados no equipamento: reset de fábrica, `delete_admins`, rede, SSL, VPN, 802.1X e `reboot_recovery` (destrutivos).
+Não testados no equipamento: reset de fábrica, `delete_admins`, escrita de rede, hora, NTP, SSL, VPN, 802.1X, Wi-Fi, OSDP e
+SecBox, `reboot_recovery`, licenças, remoções em massa, schema customizado, `export_audit_logs` nesta última rodada,
+acionamento de catraca, chamadas SIP, calibração e escrita de logotipo e mídia.
 
 ## Observado num iDFace real (firmware 6.13.1)
 

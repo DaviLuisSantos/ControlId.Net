@@ -405,7 +405,18 @@ public partial interface IAccessClient : IControlIdClient
     /// <summary><c>execute_actions.fcgi</c> com ações arbitrárias. Devolve o JSON bruto (vazio sem intertravamento).</summary>
     Task<JsonElement?> ExecuteActionsAsync(IEnumerable<DeviceAction> actions, CancellationToken cancellationToken = default);
 
-    /// <summary>Aciona o relé da porta (<c>door=N</c>).</summary>
+    /// <summary>
+    /// Abre a porta. Em equipamento com relé (iDAccess, iDFit, iDBox) envia a ação <c>door</c> (<c>door=N</c>). Em equipamento com
+    /// SecBox (iDFace, iDFlex, iDAccess Pro e Nano), onde a ação <c>door</c> é aceita e não abre nada, envia
+    /// <c>sec_box</c> com o id 65793 (só a porta 1; para outra SecBox use <see cref="OpenSecBoxAsync"/>).
+    /// </summary>
+    /// <remarks>
+    /// O tipo do equipamento é descoberto uma vez por cliente, com <c>doors_state</c>; se o equipamento responder sem dizer
+    /// o tipo, vale a ação <c>door</c>. Um timeout ou uma queda de conexão nessa consulta sobem como
+    /// <see cref="ControlIdTimeoutException"/> ou <see cref="ControlIdConnectionException"/> e <b>nenhuma escrita saiu</b>:
+    /// repetir é seguro. Só um timeout depois do envio da ação vira <see cref="ControlIdOutcomeUnknownException"/>.
+    /// </remarks>
+    /// <exception cref="System.ArgumentOutOfRangeException">SecBox com <paramref name="door"/> diferente de 1.</exception>
     Task OpenDoorAsync(int door = 1, CancellationToken cancellationToken = default);
 
     /// <summary>Aciona a SecBox (<c>sec_box</c>).</summary>
@@ -421,9 +432,12 @@ public partial interface IAccessClient : IControlIdClient
     /// </summary>
     /// <remarks>
     /// Se o equipamento não tem o comando (firmware 6.9.12, "Invalid command" ou 404, ou
-    /// <see cref="GetCapabilitiesAsync"/> já o marcou), o cliente cai para um fallback: <c>modify_objects</c> filtrando
-    /// pelo <c>id</c> de cada item e <c>create_objects</c> só para os que não alteraram nenhum registro. Cada item precisa
-    /// do campo <c>id</c>; sem ele, lança <see cref="System.ArgumentException"/> antes de enviar qualquer pedido do fallback.
+    /// <see cref="GetCapabilitiesAsync"/> já o marcou), o cliente cai para um fallback: um <c>load_objects</c> por lote
+    /// separa quem já existe, <c>modify_objects</c> pelo <c>id</c> só desses e <c>create_objects</c> em lote para os novos
+    /// (1.000 pessoas novas custam 5 consultas e 5 criações). Se o equipamento recusar o filtro de ids, o cliente tenta o
+    /// <c>modify_objects</c> de cada item, como antes. Cada item precisa do campo <c>id</c>; sem ele, lança
+    /// <see cref="System.ArgumentException"/> antes de enviar qualquer pedido do fallback. Ao criar usuário sem
+    /// <c>registration</c>, o cliente envia <c>""</c>, porque o equipamento recusa o campo ausente.
     /// <para>
     /// O fallback <b>não é atômico</b>: são vários pedidos, e uma falha no meio deixa o equipamento num estado parcial. Se a
     /// falha for de transporte, o pedido que falhou pode ter sido executado (a resposta é que não chegou): antes de repetir,

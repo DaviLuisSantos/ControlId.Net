@@ -40,6 +40,15 @@ public class UpsertFallbackTests
 
         public Dictionary<long, string> Rows { get; } = new();
 
+        /// <summary>Simula um firmware que recusa o filtro IN no load_objects.</summary>
+        public bool RefuseIn { get; set; }
+
+        /// <summary>Quantos ids vieram em cada load_objects.</summary>
+        public List<int> LookupSizes { get; } = new();
+
+        /// <summary>Roda depois que o load_objects respondeu (para simular outro cliente apagando o item).</summary>
+        public Action? OnLookup { get; set; }
+
         public List<(string Endpoint, string Body)> Calls { get; } = new();
 
         public int Count(string endpoint) => Calls.Count(c => c.Endpoint == endpoint);
@@ -58,6 +67,8 @@ public class UpsertFallbackTests
                     return Json("{\"version\":\"" + _firmware + "\",\"model\":\"iDFace\"}");
                 case "create_or_modify_objects.fcgi":
                     return UpsertNative(body);
+                case "load_objects.fcgi":
+                    return Load(body);
                 case "modify_objects.fcgi":
                     return Modify(body);
                 case "create_objects.fcgi":
@@ -88,6 +99,22 @@ public class UpsertFallbackTests
             }
 
             return Json("{\"changes\":" + changes + "}");
+        }
+
+        private HttpResponseMessage Load(string body)
+        {
+            if (RefuseIn)
+            {
+                return Json("""{"error":"Invalid where clause","code":1}""", HttpStatusCode.BadRequest);
+            }
+
+            using var doc = JsonDocument.Parse(body);
+            var ids = doc.RootElement.GetProperty("where").GetProperty("users").GetProperty("id").GetProperty("IN")
+                .EnumerateArray().Select(e => e.GetInt64()).ToList();
+            LookupSizes.Add(ids.Count);
+            var rows = string.Join(",", ids.Where(Rows.ContainsKey).Select(id => "{\"id\":" + id + "}"));
+            OnLookup?.Invoke();
+            return Json("{\"users\":[" + rows + "]}");
         }
 
         private HttpResponseMessage Modify(string body)
@@ -148,7 +175,8 @@ public class UpsertFallbackTests
 
         Assert.Equal(3, changes);
         Assert.Equal(1, device.Count("create_or_modify_objects.fcgi"));
-        Assert.Equal(3, device.Count("modify_objects.fcgi"));
+        Assert.Equal(1, device.Count("load_objects.fcgi"));
+        Assert.Equal(1, device.Count("modify_objects.fcgi")); // só o id 2, que já existia
         Assert.Equal(1, device.Count("create_objects.fcgi"));
         Assert.Equal(new Dictionary<long, string> { [1] = "a", [2] = "b", [3] = "c" }, device.Rows);
     }
@@ -182,7 +210,8 @@ public class UpsertFallbackTests
 
         Assert.Equal(2, changes);
         Assert.Equal(0, device.Count("create_or_modify_objects.fcgi"));
-        Assert.Equal(2, device.Count("modify_objects.fcgi"));
+        Assert.Equal(0, device.Count("modify_objects.fcgi"));
+        Assert.Equal(1, device.Count("load_objects.fcgi"));
         Assert.Equal(1, device.Count("create_objects.fcgi"));
         Assert.Equal(2, device.Rows.Count);
     }
@@ -196,9 +225,68 @@ public class UpsertFallbackTests
         var changes = await client.CreateOrModifyObjectsAsync("users", Enumerable.Range(1, 5).Select(i => Item(i, "n" + i)).ToList());
 
         Assert.Equal(5, changes);
-        Assert.Equal(5, device.Count("modify_objects.fcgi"));
+        Assert.Equal(0, device.Count("modify_objects.fcgi"));
+        Assert.Equal(3, device.Count("load_objects.fcgi"));
         Assert.Equal(3, device.Count("create_objects.fcgi"));
         Assert.Equal(5, device.Rows.Count);
+    }
+
+    [Fact]
+    public async Task Fallback_for_new_items_costs_one_lookup_and_one_create_per_batch_and_no_modify()
+    {
+        var device = new StatefulDevice(UpsertMode.InvalidCommand);
+        using var client = new AccessClient(Options(maxObjects: 1000), new HttpClient(device));
+
+        var changes = await client.CreateOrModifyObjectsAsync("users", Enumerable.Range(1, 2000).Select(i => Item(i, "n" + i)).ToList());
+
+        Assert.Equal(2000, changes);
+        Assert.Equal(0, device.Count("modify_objects.fcgi"));
+        Assert.Equal(2, device.Count("create_objects.fcgi"));
+        Assert.Equal(2000, device.Rows.Count);
+        Assert.All(device.LookupSizes, size => Assert.True(size <= 900, "o equipamento recusa mais de 999 ids no where"));
+        Assert.Equal(2000, device.LookupSizes.Sum());
+    }
+
+    [Fact]
+    public async Task Fallback_modifies_each_item_when_the_device_refuses_the_IN_filter()
+    {
+        var device = new StatefulDevice(UpsertMode.InvalidCommand) { RefuseIn = true };
+        device.Rows[2] = "antigo";
+        using var client = new AccessClient(Options(), new HttpClient(device));
+
+        var changes = await client.CreateOrModifyObjectsAsync("users", new[] { Item(1, "a"), Item(2, "b"), Item(3, "c") });
+
+        Assert.Equal(3, changes);
+        Assert.Equal(3, device.Count("modify_objects.fcgi"));
+        Assert.Equal(1, device.Count("create_objects.fcgi"));
+        Assert.Equal(new Dictionary<long, string> { [1] = "a", [2] = "b", [3] = "c" }, device.Rows);
+    }
+
+    [Fact]
+    public async Task Fallback_creates_an_item_that_disappeared_between_the_lookup_and_the_modify()
+    {
+        var device = new StatefulDevice(UpsertMode.InvalidCommand);
+        device.Rows[1] = "x";
+        using var client = new AccessClient(Options(), new HttpClient(device));
+        device.OnLookup = () => device.Rows.Remove(1);
+
+        var changes = await client.CreateOrModifyObjectsAsync("users", new[] { Item(1, "a") });
+
+        Assert.Equal(1, changes);
+        Assert.Equal("a", device.Rows[1]);
+        Assert.Equal(1, device.Count("create_objects.fcgi"));
+    }
+
+    [Fact]
+    public async Task Fallback_creating_users_sends_an_empty_registration()
+    {
+        var device = new StatefulDevice(UpsertMode.InvalidCommand);
+        using var client = new AccessClient(Options(), new HttpClient(device));
+
+        await client.CreateOrModifyObjectsAsync("users", new[] { Item(1, "a") });
+
+        using var doc = JsonDocument.Parse(device.Calls.Single(c => c.Endpoint == "create_objects.fcgi").Body);
+        Assert.Equal(string.Empty, doc.RootElement.GetProperty("values")[0].GetProperty("registration").GetString());
     }
 
     [Fact]

@@ -153,6 +153,7 @@ public class AccessClientTests
     {
         var device = new FakeDeviceHandler()
             .OnJson("login.fcgi", """{"session":"s"}""")
+            .OnJson("doors_state.fcgi", """{"doors":[{"id":1,"open":false},{"id":2,"open":false}]}""")
             .OnJson("execute_actions.fcgi", "");
 
         using var client = new AccessClient(Options, device.CreateClient());

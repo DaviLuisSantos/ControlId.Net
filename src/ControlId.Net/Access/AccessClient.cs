@@ -6,6 +6,7 @@ using System.Linq;
 using System.Net.Http;
 using System.Runtime.CompilerServices;
 using System.Text.Json;
+using System.Text.Json.Nodes;
 using System.Text.Json.Serialization;
 using System.Text.RegularExpressions;
 using System.Threading;
@@ -161,7 +162,7 @@ public sealed partial class AccessClient : IAccessClient, IControlIdClientDiagno
 
     private async Task<IReadOnlyList<long>> CreateObjectsBatchAsync<T>(string @object, List<T> values, CancellationToken cancellationToken)
     {
-        var body = new Dictionary<string, object?> { ["object"] = @object, ["values"] = values };
+        var body = new Dictionary<string, object?> { ["object"] = @object, ["values"] = CreateDefaults.ForCreate(@object, values) };
         var response = await _transport.PostAsync<IdsResponse>("create_objects.fcgi", body, cancellationToken).ConfigureAwait(false);
         return response.Ids ?? new List<long>();
     }
@@ -957,8 +958,71 @@ public sealed partial class AccessClient : IAccessClient, IControlIdClientDiagno
     }
 
     /// <inheritdoc/>
-    public Task OpenDoorAsync(int door = 1, CancellationToken cancellationToken = default) =>
-        ExecuteActionsAsync(new[] { DeviceAction.OpenDoor(door) }, cancellationToken);
+    public async Task OpenDoorAsync(int door = 1, CancellationToken cancellationToken = default)
+    {
+        if (await IsSecBoxDeviceAsync(cancellationToken).ConfigureAwait(false))
+        {
+            // iDFace, iDFlex, iDAccess Pro e Nano: a ação "door" é aceita e não faz nada; quem abre é "sec_box".
+            if (door != 1)
+            {
+                throw new ArgumentOutOfRangeException(
+                    nameof(door), door, "Este equipamento usa SecBox: só há a porta 1. Para outra SecBox use OpenSecBoxAsync(id).");
+            }
+
+            await OpenSecBoxAsync(cancellationToken: cancellationToken).ConfigureAwait(false);
+            return;
+        }
+
+        await ExecuteActionsAsync(new[] { DeviceAction.OpenDoor(door) }, cancellationToken).ConfigureAwait(false);
+    }
+
+    // 0 = ainda não se sabe, 1 = relé (ação "door"), 2 = SecBox (ação "sec_box"). Descoberto uma vez por cliente.
+    private int _doorKind;
+
+    private async Task<bool> IsSecBoxDeviceAsync(CancellationToken cancellationToken)
+    {
+        var known = Volatile.Read(ref _doorKind);
+        if (known != 0)
+        {
+            return known == 2;
+        }
+
+        int kind;
+        try
+        {
+            var state = await GetDoorStatesAsync(cancellationToken).ConfigureAwait(false);
+            if (state.SecBoxes.Count > 0 && state.Doors.Count == 0)
+            {
+                kind = 2;
+            }
+            else if (state.Doors.Count > 0)
+            {
+                kind = 1;
+            }
+            else
+            {
+                return false;
+            }
+        }
+        catch (ControlIdDeviceErrorException ex) when (ex is not ControlIdNotSupportedException && IsSecBoxCountError(ex))
+        {
+            // "Sec Box count message parameter is invalid": SecBox sem relé conectado (iDFace 6.13.1).
+            kind = 2;
+        }
+        catch (ControlIdDeviceErrorException) when (!cancellationToken.IsCancellationRequested)
+        {
+            // O equipamento respondeu, mas sem dizer o tipo (comando ausente ou outro erro): segue com a ação "door"
+            // (comportamento anterior) e tenta de novo na próxima chamada. Timeout, queda de conexão e circuito aberto
+            // sobem como estão: nesses casos nenhuma escrita saiu, e repetir é seguro.
+            return false;
+        }
+
+        Volatile.Write(ref _doorKind, kind);
+        return kind == 2;
+    }
+
+    private static bool IsSecBoxCountError(ControlIdDeviceErrorException ex) =>
+        (ex.DeviceMessage ?? ex.Message).IndexOf("Sec Box", StringComparison.OrdinalIgnoreCase) >= 0;
 
     /// <inheritdoc/>
     public Task OpenSecBoxAsync(long secBoxId = 65793, int reason = 3, CancellationToken cancellationToken = default) =>
@@ -1003,7 +1067,13 @@ public sealed partial class AccessClient : IAccessClient, IControlIdClientDiagno
 
     private const string CreateOrModifyCommand = "create_or_modify_objects";
 
-    // Fallback do upsert: modify_objects por id e create_objects só para quem não existia. Não é atômico (ver o XML doc).
+    // O equipamento recusa listas de ids com mais de 999 itens no where.
+    private const int MaxIdsPerLookup = 900;
+
+    private static readonly string[] IdOnlyFields = { "id" };
+
+    // Fallback do upsert: um load_objects por lote separa quem já existe; modify_objects por id só para esses, e create_objects
+    // em lote para os novos. Não é atômico (ver o XML doc).
     private async Task<int> UpsertByIdAsync<T>(string @object, List<T> values, int batchSize, CancellationToken cancellationToken)
     {
         var ids = new List<long>(values.Count);
@@ -1012,10 +1082,18 @@ public sealed partial class AccessClient : IAccessClient, IControlIdClientDiagno
             ids.Add(ReadObjectId(value));
         }
 
+        var existing = await FindExistingIdsAsync(@object, ids, Math.Min(batchSize, MaxIdsPerLookup), cancellationToken).ConfigureAwait(false);
+
         var total = 0;
         var missing = new List<T>();
         for (var i = 0; i < values.Count; i++)
         {
+            if (existing is not null && !existing.Contains(ids[i]))
+            {
+                missing.Add(values[i]);
+                continue;
+            }
+
             var changes = await ModifyObjectsAsync(@object, values[i]!, Where.Equal(@object, "id", ids[i]), cancellationToken).ConfigureAwait(false);
             if (changes == 0)
             {
@@ -1035,6 +1113,35 @@ public sealed partial class AccessClient : IAccessClient, IControlIdClientDiagno
         }
 
         return total;
+    }
+
+    // Ids que já existem. Devolve null quando o equipamento recusa o filtro IN: o chamador então tenta o modify de cada item.
+    private async Task<HashSet<long>?> FindExistingIdsAsync(string @object, List<long> ids, int chunkSize, CancellationToken cancellationToken)
+    {
+        var found = new HashSet<long>();
+        for (var offset = 0; offset < ids.Count; offset += chunkSize)
+        {
+            var chunk = ids.GetRange(offset, Math.Min(chunkSize, ids.Count - offset));
+            try
+            {
+                var rows = await LoadObjectsAsync<JsonElement>(
+                    new LoadObjectsRequest(@object) { Where = Where.In(@object, "id", chunk), Fields = IdOnlyFields },
+                    cancellationToken).ConfigureAwait(false);
+                foreach (var row in rows)
+                {
+                    if (row.ValueKind == JsonValueKind.Object && row.TryGetProperty("id", out var id) && id.TryGetInt64(out var number))
+                    {
+                        found.Add(number);
+                    }
+                }
+            }
+            catch (ControlIdDeviceErrorException)
+            {
+                return null;
+            }
+        }
+
+        return found;
     }
 
     private static long ReadObjectId<T>(T value)

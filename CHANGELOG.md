@@ -4,7 +4,14 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 
 ## [Unreleased]
 
+### Fixed
+- **`EnrollAndWaitAsync` voltava antes do fim do cadastro facial** (#69): no iDFace 6.9.12 o `enroller_state` fica em `ENROLL_FACE_STATE` com `biometry_sate` = `NOT_ENROLLING`, e só o segundo era olhado. `EnrollerState.IsEnrolling` agora considera os dois, e a espera vai até o `NORMAL_STATE` ou o prazo.
+- **Criar usuário sem `Registration`** (#69): o iDFace 6.9.12 recusa o campo ausente (`NOT NULL constraint failed: users.registration`), o que derrubava `CreateUserAsync`, `CreateObjectsAsync("users", ...)`, o upsert, `PushCommand.CreateObjects` e `SyncUsersAsync` com pessoa sem matrícula. A criação envia `""` quando o campo falta; um modify nunca envia matrícula que o chamador não informou. O simulador passou a recusar do mesmo jeito.
+- **`OpenDoorAsync` não abria a porta no iDFace** (#69): a ação `door` é aceita e não faz nada em equipamento com SecBox. O cliente descobre o tipo uma vez por cliente (`doors_state`) e usa `sec_box` (id 65793, só a porta 1) nesses equipamentos; nos de relé nada muda.
+- **Upsert sem `create_or_modify_objects` era lento** (#69): fazia um `modify_objects` por pessoa, inclusive para as novas. Agora um `load_objects` por lote separa quem já existe e os novos vão em `create_objects` em lote: 1.000 pessoas novas levam 1 s no iDFace 6.9.12 (antes, ~105 s). Quem já existe continua com um `modify_objects` por pessoa.
+
 ### Changed
+- **Mais comandos ausentes no iDFace 6.9.12** (#69): a matriz de capacidades inclui os que responderam "Invalid command" em campo (I/O, NTP, SecBox, OSDP, ícones, logs de VPN e Wi-Fi, entre outros; lista na [cobertura](docs/COBERTURA.md)). Com o firmware conhecido, eles lançam `ControlIdNotSupportedException` sem requisição.
 - **`SyncUserAsync` com uma assinatura só** (#69): `SyncUserAsync(desired, options = null, cancellationToken = default)`. **Migração:** quem passava o token como segundo argumento escreve `cancellationToken: token` ([guia](docs/migrando-para-0.12.md)).
 - **Coleções das respostas somente leitura** (#69): `DoorsState`, `IoState`, `ObjectMetadata`, `FaceImageResult`, `RemoteEnrollResult`, `WifiData`, `DaoNotification`, `RepUserPage` e `RepCsvImportResult` expõem `IReadOnlyList<T>` e `IReadOnlyDictionary<,>`. **Migração:** copie com `ToList()` quando precisar alterar.
 
