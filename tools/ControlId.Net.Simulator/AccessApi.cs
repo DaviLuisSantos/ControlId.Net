@@ -301,6 +301,18 @@ public static class AccessApi
         var values = json["values"] as JsonArray ?? throw new DeviceException("Missing 'values'");
         var rows = values.Select(v => v as JsonObject ?? throw new DeviceException("Invalid value")).ToList();
 
+        if (table == "users")
+        {
+            // Como o iDFace 6.9.12 real: o banco recusa usuário sem nome ou sem matrícula (a matrícula pode ser "").
+            foreach (var column in new[] { "name", "registration" })
+            {
+                if (rows.Any(row => row[column] is null))
+                {
+                    throw new DeviceException($"constraint failed: NOT NULL constraint failed: users.{column}");
+                }
+            }
+        }
+
         List<long> ids;
         List<JsonObject> inserted;
         lock (r.State.Lock)

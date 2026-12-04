@@ -177,6 +177,8 @@ if (!resultado.Success)
 ```
 
 - Se o `timeout` vencer, o cadastro é cancelado no equipamento (`TryCancelRemoteEnrollAsync`) e a chamada lança `ControlIdTimeoutException`. Se o `CancellationToken` for cancelado, o cadastro também é cancelado e a `OperationCanceledException` segue.
+- No cadastro facial do iDFace 6.9.12, o `enroller_state` fica em `ENROLL_FACE_STATE` enquanto `biometry_sate` continua
+  `NOT_ENROLLING`; a espera considera os dois (`EnrollerState.IsEnrolling`) e só termina no `NORMAL_STATE` ou no prazo.
 - Limitações do iDFace 6.9.12: com `Save = false` a tela de cadastro não abre (use `Save = true` e `UserId`), e o estado final não traz o valor capturado, só sucesso, erro e `UserId`. Para o PIN o equipamento costuma devolver o erro `UNKNOWN` mesmo quando grava: confira o usuário depois de terminar.
 
 ### Grupos, horários e regras de acesso
@@ -580,8 +582,10 @@ var instante = new DateTimeOffset(primeiro.LocalTime, fuso.GetUtcOffset(primeiro
 ### Upsert e lotes (#33, #35)
 
 `CreateOrModifyObjectsAsync` usa `create_or_modify_objects.fcgi`. Em firmware sem esse comando (`Invalid command` ou 404),
-ele cai sozinho para `modify_objects` filtrando por `id` e `create_objects` só para quem não existia; por isso cada valor
-precisa de `id` (sem ele, `ArgumentException`). O fallback **não é atômico**: se parar no meio, o que já foi gravado
+ele cai sozinho para um `load_objects` que separa quem já existe, `modify_objects` filtrando por `id` só desses e
+`create_objects` em lote para os novos (1.000 pessoas novas: 1 s, 5 consultas e 5 criações no iDFace 6.9.12); por isso cada
+valor precisa de `id` (sem ele, `ArgumentException`). Quem já existe continua custando um `modify_objects` por pessoa
+(200 pessoas: ~21 s). Ao criar usuário sem `Registration`, a biblioteca envia `""`: o iDFace recusa o campo ausente. O fallback **não é atômico**: se parar no meio, o que já foi gravado
 fica, e repetir a chamada termina o trabalho sem alterar o estado. `CreateObjectsAsync` e o caminho nativo do upsert
 enviam lotes de `MaxObjectsPerRequest` (200): 450 objetos viram 3 requisições, com ids e contagens juntados.
 
@@ -1384,8 +1388,9 @@ As exceções do cliente derivam de `ControlIdException`, então `catch (Control
 
 ### Escrita sem resposta: o exemplo da porta (#32)
 
-Em uma escrita, "não sei se aconteceu" é diferente de "não aconteceu". Um `OpenDoorAsync` que dá timeout pode ter aberto a
-porta. Em vez de repetir às cegas, confira o estado (`doors_state`):
+Em uma escrita, "não sei se aconteceu" é diferente de "não aconteceu". Um `OpenDoorAsync` que dá timeout depois de enviar
+a ação pode ter aberto a porta (se o timeout for na consulta do tipo de equipamento, antes do envio, vem como
+`ControlIdTimeoutException` e nada foi escrito). Em vez de repetir às cegas, confira o estado (`doors_state`):
 
 ```csharp
 try

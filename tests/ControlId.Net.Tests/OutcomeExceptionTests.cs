@@ -66,7 +66,7 @@ public class OutcomeExceptionTests
         var device = new ScriptedDevice(_ => throw TimedOut());
         using var client = new AccessClient(Options(), new HttpClient(device));
 
-        var error = await Assert.ThrowsAsync<ControlIdOutcomeUnknownException>(() => client.OpenDoorAsync(1));
+        var error = await Assert.ThrowsAsync<ControlIdOutcomeUnknownException>(() => client.ExecuteActionsAsync(new[] { DeviceAction.OpenDoor(1) }));
 
         Assert.True(error.TimedOut);
         Assert.Equal("execute_actions", error.Command);
@@ -79,7 +79,7 @@ public class OutcomeExceptionTests
         var device = new ScriptedDevice(_ => throw Dropped());
         using var client = new AccessClient(Options(), new HttpClient(device));
 
-        var error = await Assert.ThrowsAsync<ControlIdOutcomeUnknownException>(() => client.OpenDoorAsync(1));
+        var error = await Assert.ThrowsAsync<ControlIdOutcomeUnknownException>(() => client.ExecuteActionsAsync(new[] { DeviceAction.OpenDoor(1) }));
 
         Assert.False(error.TimedOut);
         Assert.Equal("execute_actions", error.Command);
@@ -93,7 +93,7 @@ public class OutcomeExceptionTests
         var device = new ScriptedDevice(_ => throw Refused());
         using var client = new AccessClient(Options(), new HttpClient(device));
 
-        await Assert.ThrowsAsync<ControlIdConnectionException>(() => client.OpenDoorAsync(1));
+        await Assert.ThrowsAsync<ControlIdConnectionException>(() => client.ExecuteActionsAsync(new[] { DeviceAction.OpenDoor(1) }));
     }
 
     [Fact]
@@ -103,7 +103,7 @@ public class OutcomeExceptionTests
         using var client = new AccessClient(Options(), new HttpClient(device));
 
         var read = await Record.ExceptionAsync(() => client.GetUsersAsync());
-        var write = await Record.ExceptionAsync(() => client.OpenDoorAsync(1));
+        var write = await Record.ExceptionAsync(() => client.ExecuteActionsAsync(new[] { DeviceAction.OpenDoor(1) }));
 
         Assert.IsType<ControlIdTimeoutException>(read);
         Assert.IsType<ControlIdOutcomeUnknownException>(write);
@@ -164,7 +164,8 @@ public class OutcomeExceptionTests
         var device = new ScriptedDevice(_ => throw TimedOut());
         using var client = new AccessClient(Options(readRetries: 3), new HttpClient(device));
 
-        await Assert.ThrowsAsync<ControlIdOutcomeUnknownException>(() => client.OpenDoorAsync(1));
+        await Assert.ThrowsAsync<ControlIdOutcomeUnknownException>(
+            () => client.ExecuteActionsAsync(new[] { DeviceAction.OpenDoor(1) }));
 
         Assert.Equal(1, device.Commands);
     }

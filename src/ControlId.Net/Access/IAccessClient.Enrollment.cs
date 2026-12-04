@@ -8,7 +8,8 @@ public partial interface IAccessClient
 {
     /// <summary>
     /// Inicia o cadastro remoto assíncrono (<c>remote_enroll.fcgi</c> sem <c>sync</c>) e acompanha o equipamento por
-    /// <c>enroller_state.fcgi</c> até ele sair do estado de cadastro. O resultado é montado de
+    /// <c>enroller_state.fcgi</c> até ele sair do estado de cadastro (<see cref="EnrollerState.IsEnrolling"/>, que considera
+    /// tanto <c>enroller_state</c> quanto o estado da captura biométrica). O resultado é montado de
     /// <see cref="EnrollerState.LastEnrollSucceeded"/> e <see cref="EnrollerState.LastEnrollError"/>; não depende do Monitor.
     /// <para>
     /// Se <paramref name="timeout"/> vencer, o cadastro é cancelado no equipamento e a chamada lança

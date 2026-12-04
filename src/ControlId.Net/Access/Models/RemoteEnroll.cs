@@ -280,9 +280,15 @@ public sealed class EnrollerState
     [JsonPropertyName("last_enroll_error")]
     public string? LastEnrollError { get; set; }
 
-    /// <summary><c>true</c> enquanto o equipamento está na tela de cadastro.</summary>
+    /// <summary>
+    /// <c>true</c> enquanto o equipamento está na tela de cadastro: <see cref="State"/> informado e diferente de
+    /// <c>NORMAL_STATE</c>, ou <see cref="BiometryState"/> informado e diferente de <c>NOT_ENROLLING</c>. No cadastro facial
+    /// só o <see cref="State"/> muda (ex.: <c>ENROLL_FACE_STATE</c>).
+    /// </summary>
     [JsonIgnore]
-    public bool IsEnrolling => BiometryState is { Length: > 0 } state && state != "NOT_ENROLLING";
+    public bool IsEnrolling =>
+        (State is not null && State != "NORMAL_STATE")
+        || (BiometryState is { Length: > 0 } && BiometryState != "NOT_ENROLLING");
 
     // Grafia do firmware (iDFace 6.13.1 e o SDK oficial): biometry_sate.
     [JsonPropertyName("biometry_sate"), JsonInclude]

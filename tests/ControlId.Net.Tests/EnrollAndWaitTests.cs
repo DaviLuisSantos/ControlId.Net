@@ -53,6 +53,46 @@ public class EnrollAndWaitTests
     }
 
     [Fact]
+    public async Task Face_enroll_waits_for_normal_state_even_with_biometry_not_enrolling()
+    {
+        const string capturing = """{"enroller_state":"ENROLL_FACE_STATE","biometry_sate":"NOT_ENROLLING","last_enroll":0}""";
+        var device = LoggedDevice();
+        // Mais consultas que a tolerância de abertura da tela.
+        for (var i = 0; i < 5; i++)
+        {
+            device.OnJson("enroller_state.fcgi", capturing);
+        }
+
+        device.OnJson("enroller_state.fcgi", """{"enroller_state":"NORMAL_STATE","biometry_sate":"NOT_ENROLLING","last_enroll":1,"last_enroll_error":"UNKNOWN"}""");
+        using var client = new AccessClient(Options, device.CreateClient());
+
+        var result = await client.EnrollAndWaitAsync(FaceRequest(), pollInterval: Fast);
+
+        Assert.True(result.Success);
+        Assert.Equal(6, device.RequestsTo("enroller_state.fcgi").Count());
+        Assert.Empty(device.RequestsTo("cancel_remote_enroll.fcgi"));
+    }
+
+    [Theory]
+    [InlineData("""{"enroller_state":"ENROLL_FACE_STATE","biometry_sate":"NOT_ENROLLING"}""", true)]
+    [InlineData("""{"enroller_state":"NORMAL_STATE","biometry_sate":"NOT_ENROLLING"}""", false)]
+    [InlineData("""{"biometry_sate":"NOT_ENROLLING"}""", false)]
+    [InlineData("""{"biometry_state":"ENROLLING_FACE"}""", true)]
+    [InlineData("""{"enroller_state":"WAITING_CARD","biometry_sate":"NOT_ENROLLING"}""", true)]
+    [InlineData("""{"enroller_state":"NORMAL_STATE","biometry_state":"WAITING_FACE"}""", true)]
+    [InlineData("""{"biometry_state":"WAITING_FINGER"}""", true)]
+    [InlineData("{}", false)]
+    public async Task IsEnrolling_considers_both_states(string json, bool expected)
+    {
+        var device = LoggedDevice().OnJson("enroller_state.fcgi", json);
+        using var client = new AccessClient(Options, device.CreateClient());
+
+        var state = await client.GetEnrollerStateAsync();
+
+        Assert.Equal(expected, state.IsEnrolling);
+    }
+
+    [Fact]
     public async Task Times_out_and_cancels_the_enroll_on_the_device()
     {
         var device = LoggedDevice()

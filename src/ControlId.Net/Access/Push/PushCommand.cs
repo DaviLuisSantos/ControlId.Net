@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using System.Text.Json.Serialization;
+using ControlId.Internal;
 
 namespace ControlId.Access.Push;
 
@@ -50,7 +51,7 @@ public sealed class PushCommand
 
     /// <summary><c>create_objects</c>.</summary>
     public static PushCommand CreateObjects<T>(string @object, IEnumerable<T> values) =>
-        new("create_objects", new Dictionary<string, object?> { ["object"] = @object, ["values"] = values.ToList() });
+        new("create_objects", new Dictionary<string, object?> { ["object"] = @object, ["values"] = CreateDefaults.ForCreate(@object, values.ToList()) });
 
     /// <summary><c>modify_objects</c>.</summary>
     public static PushCommand ModifyObjects(string @object, object values, object where) =>

@@ -14,7 +14,7 @@ public sealed class UpsertPartialFailureEndToEndTests
     public async Task CreateOrModifyObjectsAsync_fails_midway_through_the_modifies_and_repeating_converges()
     {
         await using var sim = await RunningSimulator.StartAsync(o => o.DisabledCommands.Add("create_or_modify_objects"));
-        using var http = new HttpClient(new FailNthCommandHandler("modify_objects", failAt: 3)) { Timeout = TimeSpan.FromSeconds(10) };
+        using var http = new HttpClient(new FailNthCommandHandler("modify_objects", failAt: 2)) { Timeout = TimeSpan.FromSeconds(10) };
         using var device = new AccessClient(Options(sim), http);
         var values = new[]
         {
@@ -31,21 +31,22 @@ public sealed class UpsertPartialFailureEndToEndTests
         Assert.Equal("modify_objects", failure.Command);
         Assert.False(failure.TimedOut);
 
-        // Os dois modifies anteriores foram gravados; o terceiro (o primeiro item novo) e todos os creates não foram.
+        // Só os itens que já existem são modificados (os novos não passam pelo modify): o primeiro foi gravado, o segundo
+        // caiu, e nenhum create saiu.
         var partial = await device.GetUsersAsync();
         Assert.Equal(3, partial.Count);
         Assert.Equal("Ana Atualizada", partial.Single(u => u.Id == 1).Name);
-        Assert.Equal("Bruno Atualizado", partial.Single(u => u.Id == 2).Name);
+        Assert.Equal("Bruno Lima", partial.Single(u => u.Id == 2).Name);
         Assert.Equal("Carla Dias", partial.Single(u => u.Id == 3).Name);
         Assert.DoesNotContain(partial, u => u.Id == 100);
         Assert.DoesNotContain(partial, u => u.Id == 101);
-        Assert.Equal(2, await sim.RequestCountAsync("modify_objects"));
+        Assert.Equal(1, await sim.RequestCountAsync("modify_objects"));
         Assert.Equal(0, await sim.RequestCountAsync("create_objects"));
         Assert.Equal(1, await sim.RequestCountAsync("create_or_modify_objects"));
 
         var changes = await device.CreateOrModifyObjectsAsync("users", values);
 
-        // Os dois itens já gravados foram alterados de novo e os dois novos criados, sem repetir o comando nativo.
+        // Os dois itens que existem foram alterados e os dois novos criados, sem repetir o comando nativo.
         Assert.Equal(4, changes);
         var converged = await device.GetUsersAsync();
         Assert.Equal(5, converged.Count);
@@ -55,7 +56,7 @@ public sealed class UpsertPartialFailureEndToEndTests
         Assert.Equal("Outra Nova", converged.Single(u => u.Id == 101).Name);
         Assert.Equal(1, converged.Count(u => u.Id == 100));
         Assert.Equal(1, converged.Count(u => u.Id == 101));
-        Assert.Equal(6, await sim.RequestCountAsync("modify_objects"));
+        Assert.Equal(3, await sim.RequestCountAsync("modify_objects"));
         Assert.Equal(1, await sim.RequestCountAsync("create_objects"));
         Assert.Equal(1, await sim.RequestCountAsync("create_or_modify_objects"));
     }
@@ -88,7 +89,7 @@ public sealed class UpsertPartialFailureEndToEndTests
         Assert.Equal("Bruno Lima", partial.Single(u => u.Id == 2).Name);
         Assert.Equal("Pessoa Nova", partial.Single(u => u.Id == 100).Name);
         Assert.DoesNotContain(partial, u => u.Id == 101);
-        Assert.Equal(3, await sim.RequestCountAsync("modify_objects"));
+        Assert.Equal(1, await sim.RequestCountAsync("modify_objects"));
         Assert.Equal(1, await sim.RequestCountAsync("create_objects"));
         Assert.Equal(1, await sim.RequestCountAsync("create_or_modify_objects"));
 
@@ -103,7 +104,7 @@ public sealed class UpsertPartialFailureEndToEndTests
         Assert.Equal("Outra Nova", converged.Single(u => u.Id == 101).Name);
         Assert.Equal(1, converged.Count(u => u.Id == 100));
         Assert.Equal(1, converged.Count(u => u.Id == 101));
-        Assert.Equal(6, await sim.RequestCountAsync("modify_objects"));
+        Assert.Equal(3, await sim.RequestCountAsync("modify_objects"));
         Assert.Equal(2, await sim.RequestCountAsync("create_objects"));
         Assert.Equal(1, await sim.RequestCountAsync("create_or_modify_objects"));
     }
@@ -112,7 +113,7 @@ public sealed class UpsertPartialFailureEndToEndTests
     public async Task SyncUsersAsync_reports_outcome_unknown_when_a_modify_fails_midway_and_repeating_converges()
     {
         await using var sim = await RunningSimulator.StartAsync(o => o.DisabledCommands.Add("create_or_modify_objects"));
-        using var http = new HttpClient(new FailNthCommandHandler("modify_objects", failAt: 3)) { Timeout = TimeSpan.FromSeconds(10) };
+        using var http = new HttpClient(new FailNthCommandHandler("modify_objects", failAt: 2)) { Timeout = TimeSpan.FromSeconds(10) };
         using var device = new AccessClient(Options(sim), http);
         var people = new[]
         {
@@ -133,20 +134,20 @@ public sealed class UpsertPartialFailureEndToEndTests
         var partial = await device.GetUsersAsync();
         Assert.Equal(3, partial.Count);
         Assert.Equal("Ana Sincronizada", partial.Single(u => u.Id == 1).Name);
-        Assert.Equal("Bruno Sincronizado", partial.Single(u => u.Id == 2).Name);
+        Assert.Equal("Bruno Lima", partial.Single(u => u.Id == 2).Name);
         Assert.Equal("Carla Dias", partial.Single(u => u.Id == 3).Name);
         Assert.DoesNotContain(partial, u => u.Id == 100);
         Assert.DoesNotContain(partial, u => u.Id == 101);
-        Assert.Equal(2, await sim.RequestCountAsync("modify_objects"));
+        Assert.Equal(1, await sim.RequestCountAsync("modify_objects"));
         Assert.Equal(0, await sim.RequestCountAsync("create_objects"));
         Assert.Equal(1, await sim.RequestCountAsync("create_or_modify_objects"));
 
         var retry = await device.SyncUsersAsync(people);
         var byId = retry.ToDictionary(r => r.UserId);
 
-        // Na nova tentativa, quem já estava correto não é escrito e quem faltava é criado.
+        // Na nova tentativa, quem já estava correto não é escrito, quem não chegou a ser alterado é alterado e quem faltava é criado.
         Assert.Equal(UserSyncStatus.Unchanged, byId[1].Status);
-        Assert.Equal(UserSyncStatus.Unchanged, byId[2].Status);
+        Assert.Equal(UserSyncStatus.Changed, byId[2].Status);
         Assert.Equal(UserSyncStatus.Created, byId[100].Status);
         Assert.Equal(UserSyncStatus.Created, byId[101].Status);
         var converged = await device.GetUsersAsync();
@@ -157,7 +158,7 @@ public sealed class UpsertPartialFailureEndToEndTests
         Assert.Equal("Outra Nova", converged.Single(u => u.Id == 101).Name);
         Assert.Equal(1, converged.Count(u => u.Id == 100));
         Assert.Equal(1, converged.Count(u => u.Id == 101));
-        Assert.Equal(4, await sim.RequestCountAsync("modify_objects"));
+        Assert.Equal(2, await sim.RequestCountAsync("modify_objects"));
         Assert.Equal(1, await sim.RequestCountAsync("create_objects"));
         Assert.Equal(1, await sim.RequestCountAsync("create_or_modify_objects"));
     }
@@ -186,7 +187,7 @@ public sealed class UpsertPartialFailureEndToEndTests
         Assert.Equal(4, partial.Count);
         Assert.Equal("Pessoa Nova", partial.Single(u => u.Id == 100).Name);
         Assert.DoesNotContain(partial, u => u.Id == 101);
-        Assert.Equal(2, await sim.RequestCountAsync("modify_objects"));
+        Assert.Equal(0, await sim.RequestCountAsync("modify_objects"));
         Assert.Equal(1, await sim.RequestCountAsync("create_objects"));
         Assert.Equal(1, await sim.RequestCountAsync("create_or_modify_objects"));
 
@@ -201,7 +202,7 @@ public sealed class UpsertPartialFailureEndToEndTests
         Assert.Equal("Outra Nova", converged.Single(u => u.Id == 101).Name);
         Assert.Equal(1, converged.Count(u => u.Id == 100));
         Assert.Equal(1, converged.Count(u => u.Id == 101));
-        Assert.Equal(3, await sim.RequestCountAsync("modify_objects"));
+        Assert.Equal(0, await sim.RequestCountAsync("modify_objects"));
         Assert.Equal(2, await sim.RequestCountAsync("create_objects"));
         Assert.Equal(1, await sim.RequestCountAsync("create_or_modify_objects"));
     }
