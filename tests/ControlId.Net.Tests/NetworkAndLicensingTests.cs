@@ -37,7 +37,7 @@ public class NetworkAndLicensingTests
         var device = LoggedDevice().OnJson("set_network_interlock.fcgi", "{}");
         using var client = new AccessClient(Options, device.CreateClient());
 
-        await client.SetNetworkInterlockAsync(enabled: true, bypassForApi: true, bypassForExitButton: false);
+        await client.SetNetworkInterlockAsync(new NetworkInterlockSettings { Enabled = true, BypassForApi = true });
 
         Assert.Equal(
             """{"interlock_enabled":1,"api_bypass_enabled":1,"rex_bypass_enabled":0}""",

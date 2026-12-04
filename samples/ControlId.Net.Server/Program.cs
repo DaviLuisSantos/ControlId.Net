@@ -134,7 +134,7 @@ builder.Services.AddRateLimiter(o =>
         _ => new FixedWindowRateLimiterOptions { PermitLimit = 300, Window = TimeSpan.FromMinutes(1), QueueLimit = 0 }));
 });
 
-// Push: um comando sem resposta do equipamento em 30 s falha com TimeoutException e sai da fila; pendente com mais de
+// Push: um comando sem resposta do equipamento em 30 s falha com ControlIdOutcomeUnknownException e sai da fila; pendente com mais de
 // 1 hora não é mais entregue (o equipamento ficou offline e a ordem perdeu o sentido).
 builder.Services.AddControlIdPush(o =>
 {
@@ -270,9 +270,9 @@ static async Task<IResult> RunAsync(CancellationToken requestAborted, Func<Cance
     {
         return await action(requestAborted);
     }
-    catch (TimeoutException)
+    catch (ControlIdOutcomeUnknownException)
     {
-        return Results.Problem("O equipamento não buscou o comando a tempo (offline?).", statusCode: StatusCodes.Status504GatewayTimeout);
+        return Results.Problem("O equipamento não devolveu o resultado a tempo (offline?); confira o estado antes de repetir.", statusCode: StatusCodes.Status504GatewayTimeout);
     }
     catch (OperationCanceledException) when (!requestAborted.IsCancellationRequested)
     {

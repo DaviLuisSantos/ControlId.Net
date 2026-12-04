@@ -106,7 +106,7 @@ acrescente-o ao teste.
 | --- | --- | --- |
 | `get_configuration.fcgi` | POST | `GetConfigurationSectionAsync<GeneralSettings>()` |
 | `set_configuration.fcgi` | POST | `SetConfigurationSectionAsync(new GeneralSettings { BeepEnabled = true })` |
-| `set_network_interlock.fcgi` | POST | `SetNetworkInterlockAsync(true, false, false)` |
+| `set_network_interlock.fcgi` | POST | `SetNetworkInterlockAsync(new NetworkInterlockSettings { Enabled = true })` |
 | `connection_test.fcgi` | GET | `TestInternetConnectionAsync()` |
 | `ping_test.fcgi` | POST | `PingAsync("x")` |
 | `nslookup_test.fcgi` | POST | `NsLookupAsync("x", "8.8.8.8")` |

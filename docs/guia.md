@@ -39,6 +39,18 @@ await device.ModifyObjectsAsync("users", new { name = "Maria Silva" }, Where.Equ
 await device.DestroyObjectsAsync("cards", Where.In("cards", "id", new[] { 1L, 2L }));
 ```
 
+**Qual método usar para gravar pessoas:**
+
+| Situação | Método |
+| --- | --- |
+| Manter o equipamento igual ao seu cadastro (pessoa, cartões, grupos e foto numa chamada, aplicando só a diferença) | `SyncUserAsync` / `SyncUsersAsync` ([seção própria](#sincronizar-pessoas-pelo-estado-desejado-54-66)) |
+| Carga em lote, idempotente, de qualquer tabela | `CreateOrModifyObjectsAsync` ([upsert](#upsert-e-lotes-33-35)) |
+| Um cadastro avulso, campo a campo | `CreateUserAsync`, depois `CreateCardAsync` e `SetUserImageAsync` |
+| Outra tabela, tipada | `CreateObjectAsync<T>` / `UpdateObjectAsync<T>` / `DeleteObjectAsync<T>` ([qualquer objeto](#qualquer-objeto-tipado)) |
+| Filtro livre, sem modelo | `ModifyObjectsAsync` / `DestroyObjectsAsync` com `Where` |
+
+Numa integração com um sistema de RH ou de condomínio, comece pelo `SyncUsersAsync`.
+
 ### Cartões, digitais e fotos
 
 ```csharp
@@ -414,7 +426,7 @@ var resultados = await push.Device(deviceId).SendBatchAsync(new[]
 
 Qualquer endpoint da API pode ir via Push com `new PushCommand("endpoint", body)`.
 Se o equipamento estiver offline, o comando fica na fila até ele aparecer, mas a tarefa não espera para sempre: sem
-resposta em 5 minutos (`CommandTimeout`), o envio sai da fila e a chamada falha com `TimeoutException`. Um prazo menor
+resposta em 5 minutos (`CommandTimeout`), o envio sai da fila e a chamada falha com `ControlIdOutcomeUnknownException` (`TimedOut` = `true`): o equipamento pode ter buscado o comando antes do prazo, então confira o estado antes de repetir. Um prazo menor
 no `CancellationToken` vale também; o que vencer primeiro.
 `push.GetLastSeen(deviceId)` informa a última consulta de cada equipamento.
 
@@ -429,7 +441,7 @@ O sample `samples/ControlId.Net.Server` tem um servidor completo.
 ```csharp
 builder.Services.AddControlIdPush(o =>
 {
-    o.CommandTimeout = TimeSpan.FromSeconds(30);   // SendAsync sem resposta: TimeoutException e sai da fila (padrão 5 min)
+    o.CommandTimeout = TimeSpan.FromSeconds(30);   // SendAsync sem resposta: ControlIdOutcomeUnknownException e sai da fila (padrão 5 min)
     o.CommandTtl = TimeSpan.FromHours(1);          // pendente mais velho não é entregue (padrão 24 h)
 });
 
@@ -1079,6 +1091,8 @@ Um `LoggerFactory` explícito nas options vale mais que o do container ([ADR 001
 | 1011 | Information | Circuito fechado manualmente (`ResetCircuit`) |
 | 1012 | Debug | Logout não confirmado (rede ou timeout); a sessão local foi descartada |
 | 1013 | Warning | `AcceptAnyServerCertificate` ligado sem impressão digital |
+| 1014 | Warning | Cliente com o login e a senha de fábrica (`admin`/`admin`); uma vez por equipamento no processo |
+| 1015 | Warning | `OpenDoorAsync` não descobriu se a porta é relé ou SecBox e seguiu com a ação `door` |
 
 O `PushServer` usa a mesma categoria, com o `LoggerFactory` de `PushServerOptions` (no ASP.NET Core, o do container). O
 corpo dos comandos e dos resultados nunca é registrado:
@@ -1374,16 +1388,15 @@ Dá para implementar o seu `IPushCommandStore` para outro banco (e `IPushCommand
 | `ControlIdAuthenticationException` | Usuário ou senha recusados no `login.fcgi` |
 | `ControlIdConnectionException` | Não conectou (conexão recusada, endereço sem resposta, prazo de conexão vencido): o comando **não saiu**, é seguro repetir |
 | `ControlIdTimeoutException` | Leitura sem resposta no `Timeout` |
-| `ControlIdOutcomeUnknownException` | Escrita enviada sem resposta (timeout ou conexão caída): o equipamento pode ter aplicado ou não (`Command`, `TimedOut`) |
+| `ControlIdOutcomeUnknownException` | Escrita enviada sem resposta (timeout ou conexão caída), ou comando do Push sem resultado no `CommandTimeout`: o equipamento pode ter aplicado ou não (`Command`, `TimedOut`) |
 | `ControlIdDeviceErrorException` | O equipamento respondeu com erro (`StatusCode`, `DeviceErrorCode`, `DeviceMessage`) |
 | `ControlIdNotSupportedException` | `Invalid command`, `Invalid table` ou 404 num `.fcgi` (`Command`, `Firmware`); deriva da anterior |
 | `ControlIdImageRejectedException` | Foto recusada antes do envio (`Reason`, `Width`, `Height`, `ByteCount`, `UserId`) |
 | `ControlIdException` | Base de todas as anteriores; falhas de rede restantes, inclusive certificado TLS recusado |
 | `ControlIdCircuitOpenException` | Circuit breaker aberto (`RetryAfter`) |
 | `PushQueueFullException` | Fila de Push do equipamento cheia (`DeviceId`, `Limit`) |
-| `TimeoutException` | `SendAsync`/`SendBatchAsync` do Push sem resposta no `CommandTimeout` |
 
-As exceções do cliente derivam de `ControlIdException`, então `catch (ControlIdException)` continua pegando tudo
+Todas as exceções do pacote derivam de `ControlIdException`, então `catch (ControlIdException)` continua pegando tudo
 ([ADR 0026](adr/0026-excecoes-por-desfecho.md)); capture os tipos específicos antes dele para decidir por desfecho.
 
 ### Escrita sem resposta: o exemplo da porta (#32)

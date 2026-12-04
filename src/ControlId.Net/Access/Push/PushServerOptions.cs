@@ -16,7 +16,8 @@ public sealed class PushServerOptions
     /// <summary>
     /// Prazo de <see cref="PushServer.SendAsync"/> e <see cref="PushServer.SendBatchAsync"/> (padrão: 5 minutos), contado a
     /// partir do enfileiramento. Ao vencer, o envio sai da fila (pendente ou em andamento) e a tarefa falha com
-    /// <see cref="TimeoutException"/>. Vale junto com o <see cref="CancellationToken"/> do chamador: o que vencer primeiro.
+    /// <see cref="ControlIdOutcomeUnknownException"/> (<see cref="ControlIdOutcomeUnknownException.TimedOut"/> <c>true</c>), porque o
+    /// equipamento pode ter buscado o comando antes do prazo. Vale junto com o <see cref="CancellationToken"/> do chamador: o que vencer primeiro.
     /// <c>null</c> desliga o prazo (a tarefa só termina com o resultado, um órfão, a varredura ou o cancelamento).
     /// Não se aplica a <see cref="PushServer.EnqueueAsync"/>.
     /// </summary>

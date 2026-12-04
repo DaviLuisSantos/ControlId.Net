@@ -836,8 +836,8 @@ public sealed partial class AccessClient : IAccessClient, IControlIdClientDiagno
 
     /// <inheritdoc/>
     public Task<string> ExportAfdAsync(
-        long? initialNsr = null, DateTime? initialDate = null, bool portaria671 = true, CancellationToken cancellationToken = default) =>
-        ExportAfdAsync(new AfdExportOptions { InitialNsr = initialNsr, InitialDate = initialDate, Portaria671 = portaria671 }, cancellationToken);
+        long? initialNsr = null, DateTime? initialDate = null, Rep.Afd.AfdLayout layout = Rep.Afd.AfdLayout.Portaria671, CancellationToken cancellationToken = default) =>
+        ExportAfdAsync(new AfdExportOptions { InitialNsr = initialNsr, InitialDate = initialDate, Layout = layout }, cancellationToken);
 
     /// <inheritdoc/>
     public async Task<string> ExportAfdAsync(AfdExportOptions options, CancellationToken cancellationToken = default)
@@ -874,14 +874,14 @@ public sealed partial class AccessClient : IAccessClient, IControlIdClientDiagno
         }
 
         var (content, charSet) = await _transport.PostForBytesAsync(
-            "export_afd.fcgi", body, cancellationToken, options.Portaria671 ? "mode=671" : null).ConfigureAwait(false);
+            "export_afd.fcgi", body, cancellationToken, options.Layout == Rep.Afd.AfdLayout.Portaria671 ? "mode=671" : null).ConfigureAwait(false);
         return TextDecoding.Decode(content, charSet);
     }
 
     /// <inheritdoc/>
     public async Task<Rep.Afd.AfdFile> ExportAfdFileAsync(
-        long? initialNsr = null, DateTime? initialDate = null, bool portaria671 = true, CancellationToken cancellationToken = default) =>
-        Rep.Afd.AfdParser.Parse(await ExportAfdAsync(initialNsr, initialDate, portaria671, cancellationToken).ConfigureAwait(false));
+        long? initialNsr = null, DateTime? initialDate = null, Rep.Afd.AfdLayout layout = Rep.Afd.AfdLayout.Portaria671, CancellationToken cancellationToken = default) =>
+        Rep.Afd.AfdParser.Parse(await ExportAfdAsync(initialNsr, initialDate, layout, cancellationToken).ConfigureAwait(false));
 
     /// <inheritdoc/>
     public async Task<string> ExportAuditLogsAsync(AuditLogCategories categories = AuditLogCategories.All, CancellationToken cancellationToken = default)
@@ -1009,11 +1009,12 @@ public sealed partial class AccessClient : IAccessClient, IControlIdClientDiagno
             // "Sec Box count message parameter is invalid": SecBox sem relé conectado (iDFace 6.13.1).
             kind = 2;
         }
-        catch (ControlIdDeviceErrorException) when (!cancellationToken.IsCancellationRequested)
+        catch (ControlIdDeviceErrorException ex) when (!cancellationToken.IsCancellationRequested)
         {
             // O equipamento respondeu, mas sem dizer o tipo (comando ausente ou outro erro): segue com a ação "door"
-            // (comportamento anterior) e tenta de novo na próxima chamada. Timeout, queda de conexão e circuito aberto
-            // sobem como estão: nesses casos nenhuma escrita saiu, e repetir é seguro.
+            // (comportamento anterior), avisa no log 1015 e tenta de novo na próxima chamada. Timeout, queda de conexão e
+            // circuito aberto sobem como estão: nesses casos nenhuma escrita saiu, e repetir é seguro.
+            Log.DoorKindUnknown(_transport.Logger, _transport.Device, "execute_actions", ex);
             return false;
         }
 
@@ -1469,16 +1470,23 @@ public sealed partial class AccessClient : IAccessClient, IControlIdClientDiagno
             cancellationToken).ConfigureAwait(false)).Output ?? string.Empty;
 
     /// <inheritdoc/>
-    public Task SetNetworkInterlockAsync(bool enabled, bool bypassForApi, bool bypassForExitButton, CancellationToken cancellationToken = default) =>
-        _transport.PostRawAsync(
+    public Task SetNetworkInterlockAsync(NetworkInterlockSettings settings, CancellationToken cancellationToken = default)
+    {
+        if (settings is null)
+        {
+            throw new ArgumentNullException(nameof(settings));
+        }
+
+        return _transport.PostRawAsync(
             "set_network_interlock.fcgi",
             new Dictionary<string, object>
             {
-                ["interlock_enabled"] = enabled ? 1 : 0,
-                ["api_bypass_enabled"] = bypassForApi ? 1 : 0,
-                ["rex_bypass_enabled"] = bypassForExitButton ? 1 : 0,
+                ["interlock_enabled"] = settings.Enabled ? 1 : 0,
+                ["api_bypass_enabled"] = settings.BypassForApi ? 1 : 0,
+                ["rex_bypass_enabled"] = settings.BypassForExitButton ? 1 : 0,
             },
             cancellationToken);
+    }
 
     /// <inheritdoc/>
     public async Task<bool> IsValidBiometryAsync(string template, CancellationToken cancellationToken = default) =>

@@ -129,7 +129,7 @@ public sealed class PushServer
 
     /// <summary>
     /// Enfileira o comando e espera o equipamento executá-lo. A espera termina com o resultado, com
-    /// <see cref="PushServerOptions.CommandTimeout"/> (<see cref="TimeoutException"/>) ou com <paramref name="cancellationToken"/>;
+    /// <see cref="PushServerOptions.CommandTimeout"/> (<see cref="ControlIdOutcomeUnknownException"/>, com <see cref="ControlIdOutcomeUnknownException.TimedOut"/> <c>true</c>: o equipamento pode ter buscado o comando) ou com <paramref name="cancellationToken"/>;
     /// nos dois últimos casos o comando sai da fila. Lança <see cref="PushQueueFullException"/> se a fila do equipamento
     /// estiver cheia (<see cref="PushServerOptions.MaxPendingPerDevice"/>).
     /// </summary>
@@ -707,8 +707,10 @@ public sealed class PushServer
                 deviceId,
                 id,
                 PushOutcome.Timeout,
-                () => waiter.TrySetException(new TimeoutException(
-                    $"O equipamento {deviceId} não devolveu o resultado de '{Describe(commands, batch)}' em {_commandTimeout!.Value.TotalSeconds.ToString("0.###", CultureInfo.InvariantCulture)} s (CommandTimeout); o comando saiu da fila."))));
+                () => waiter.TrySetException(new ControlIdOutcomeUnknownException(
+                    $"O equipamento {deviceId} não devolveu o resultado de '{Describe(commands, batch)}' em {_commandTimeout!.Value.TotalSeconds.ToString("0.###", CultureInfo.InvariantCulture)} s (CommandTimeout); o comando saiu da fila, mas o equipamento pode tê-lo buscado antes. Confira o estado antes de repetir.",
+                    Describe(commands, batch),
+                    timedOut: true))));
         using var cancelRegistration = cancellationToken.Register(() => Abandon(
             deviceId,
             id,

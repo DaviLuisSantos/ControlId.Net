@@ -48,6 +48,9 @@ internal sealed class ControlIdTransport : IDisposable
 
     private volatile string? _firmware;
 
+    // Equipamentos já avisados do login de fábrica (log 1014), para não repetir a cada cliente criado.
+    private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, byte> FactoryCredentialsWarned = new(StringComparer.OrdinalIgnoreCase);
+
     public ControlIdTransport(ControlIdDeviceOptions options, HttpClient? httpClient = null, ILoggerFactory? fallbackLoggerFactory = null)
     {
         _options = options ?? throw new ArgumentNullException(nameof(options));
@@ -67,6 +70,12 @@ internal sealed class ControlIdTransport : IDisposable
         if (options.AcceptAnyServerCertificate && CertificatePinning.Normalize(options.ServerCertificateSha256) is null)
         {
             Log.AcceptingAnyCertificate(_logger, _device);
+        }
+
+        // Uma vez por equipamento no processo: com IHttpClientFactory o cliente é recriado a cada uso.
+        if (options.Login == "admin" && options.Password == "admin" && FactoryCredentialsWarned.TryAdd(_device, 0))
+        {
+            Log.FactoryDefaultCredentials(_logger, _device);
         }
 
         if (httpClient is null)

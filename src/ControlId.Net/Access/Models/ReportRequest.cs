@@ -181,8 +181,11 @@ public sealed class AfdExportOptions
     /// <summary>Data inicial (não combina com <see cref="InitialNsr"/>).</summary>
     public DateTime? InitialDate { get; set; }
 
-    /// <summary><c>true</c> pede o leiaute da Portaria 671 (<c>mode=671</c>); <c>false</c>, o anterior (595/1510).</summary>
-    public bool Portaria671 { get; set; } = true;
+    /// <summary>
+    /// Leiaute pedido: <see cref="Rep.Afd.AfdLayout.Portaria671"/> (padrão, <c>mode=671</c>) ou
+    /// <see cref="Rep.Afd.AfdLayout.Portaria1510"/>, o anterior (595/1510).
+    /// </summary>
+    public Rep.Afd.AfdLayout Layout { get; set; } = Rep.Afd.AfdLayout.Portaria671;
 
     /// <summary>Máximo de registros (padrão do equipamento: 1500). A paginação só vale com <c>Limit</c> ou <see cref="Offset"/>.</summary>
     public int? Limit { get; set; }
