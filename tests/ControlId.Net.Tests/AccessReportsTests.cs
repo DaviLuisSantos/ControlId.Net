@@ -2,6 +2,7 @@ using System.Text;
 using System.Text.Json;
 using ControlId.Access;
 using ControlId.Access.Monitoring;
+using ControlId.Rep.Afd;
 
 namespace ControlId.Tests;
 
@@ -158,7 +159,7 @@ public class AccessReportsTests
         var device = LoggedDevice().OnJson("export_afd.fcgi", afdLine + "\r\n");
         using var client = new AccessClient(Options, device.CreateClient());
 
-        var afd = await client.ExportAfdFileAsync(initialDate: new DateTime(2022, 7, 11), portaria671: false);
+        var afd = await client.ExportAfdFileAsync(initialDate: new DateTime(2022, 7, 11), layout: AfdLayout.Portaria1510);
         await client.ExportAfdAsync(initialNsr: 1);
 
         Assert.Equal("12345678901", Assert.Single(afd.Punches).EmployeeId);

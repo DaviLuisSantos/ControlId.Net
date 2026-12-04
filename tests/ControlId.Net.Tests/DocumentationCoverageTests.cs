@@ -90,7 +90,7 @@ public class DocumentationCoverageTests
         // Configurações
         ("get_configuration.fcgi", "POST", c => c.GetConfigurationSectionAsync<GeneralSettings>()),
         ("set_configuration.fcgi", "POST", c => c.SetConfigurationSectionAsync(new GeneralSettings { BeepEnabled = true })),
-        ("set_network_interlock.fcgi", "POST", c => c.SetNetworkInterlockAsync(true, false, false)),
+        ("set_network_interlock.fcgi", "POST", c => c.SetNetworkInterlockAsync(new NetworkInterlockSettings { Enabled = true })),
         ("connection_test.fcgi", "GET", c => c.TestInternetConnectionAsync()),
         ("ping_test.fcgi", "POST", c => c.PingAsync("x")),
         ("nslookup_test.fcgi", "POST", c => c.NsLookupAsync("x", "8.8.8.8")),

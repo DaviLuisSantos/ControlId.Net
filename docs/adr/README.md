@@ -36,3 +36,4 @@ muda; ela ganha o status "Substituída" (ou "Complementada", quando a nova só a
 | [0029](0029-compatibilidade-e-criterios-para-a-1-0.md) | Compatibilidade e critérios para a 1.0 | Aceita |
 | [0030](0030-versoes-minimas-das-dependencias.md) | Versões mínimas das dependências no netstandard2.0 | Aceita; complementa a 0010 |
 | [0031](0031-sem-camada-result.md) | Sem camada `Result<T>`/`CommandOutcome`; manter as exceções por desfecho | Aceita; complementa a 0026 |
+| [0032](0032-revisao-da-api-para-a-1-0.md) | Revisão da API pública para a 1.0: o que muda e o que fica | Aceita; complementa a 0029 |

@@ -1,4 +1,5 @@
 using ControlId.Access;
+using ControlId.Rep.Afd;
 
 namespace ControlId.Tests;
 
@@ -96,7 +97,7 @@ public class CommandOptionsTests
         using var client = new AccessClient(Options, device.CreateClient());
 
         await client.ExportAfdAsync(new AfdExportOptions { InitialNsr = 5, Limit = 100, Offset = 200 });
-        await client.ExportAfdAsync(new AfdExportOptions { InitialDate = new DateTime(2022, 7, 11), Portaria671 = false });
+        await client.ExportAfdAsync(new AfdExportOptions { InitialDate = new DateTime(2022, 7, 11), Layout = AfdLayout.Portaria1510 });
         await client.ExportAfdAsync(initialNsr: 1);
 
         var requests = device.RequestsTo("export_afd.fcgi").ToArray();

@@ -1,7 +1,8 @@
 # Migrando para a 0.12
 
 A `0.12` remove as APIs que estavam `[Obsolete]`, como prevê a [política de compatibilidade](adr/0029-compatibilidade-e-criterios-para-a-1-0.md),
-e ajusta duas partes da API antes da 1.0: `SyncUserAsync` e as coleções das respostas (seções 4 e 5). Recompile o que foi
+e ajusta partes da API antes da 1.0: `SyncUserAsync`, as coleções das respostas, o timeout do Push, a exportação de AFD e o
+intertravamento via rede (seções 4 a 8; o porquê está na [ADR 0032](adr/0032-revisao-da-api-para-a-1-0.md)). Recompile o que foi
 compilado contra a versão anterior.
 
 ## 1. Operações destrutivas: passe `DataLossConfirmation.Confirmed`
@@ -74,3 +75,41 @@ Leitura por índice, `Count`, `foreach` e LINQ continuam iguais. Mudam três uso
   `new FaceImageResult { Errors = new[] { erro } }`.
 
 As requisições (como `LoadObjectsRequest` e `ReportRequest`) continuam alteráveis.
+
+## 6. Push: timeout é `ControlIdOutcomeUnknownException`
+
+`PushServer.SendAsync` e `SendBatchAsync` lançavam `System.TimeoutException` ao vencer o `CommandTimeout`. Agora lançam
+`ControlIdOutcomeUnknownException`, com `TimedOut = true` e o comando em `Command`: o equipamento pode ter buscado o comando
+antes do prazo, então confira o estado antes de repetir.
+
+```csharp
+// Antes
+catch (TimeoutException) { ... }
+
+// Depois
+catch (ControlIdOutcomeUnknownException ex) when (ex.TimedOut) { ... }
+```
+
+Com isso, todas as exceções do pacote derivam de `ControlIdException`.
+
+## 7. AFD do equipamento de acesso: `AfdLayout` no lugar de `bool`
+
+| Antes | Depois |
+| --- | --- |
+| `ExportAfdAsync(initialNsr, initialDate, portaria671: false)` | `ExportAfdAsync(initialNsr, initialDate, AfdLayout.Portaria1510)` |
+| `ExportAfdFileAsync(..., portaria671: false)` | `ExportAfdFileAsync(..., AfdLayout.Portaria1510)` |
+| `new AfdExportOptions { Portaria671 = false }` | `new AfdExportOptions { Layout = AfdLayout.Portaria1510 }` |
+
+O padrão continua sendo a Portaria 671. `AfdLayout` fica em `ControlId.Rep.Afd`.
+
+## 8. Intertravamento via rede: `NetworkInterlockSettings`
+
+```csharp
+// Antes
+await device.SetNetworkInterlockAsync(true, false, true);
+
+// Depois
+await device.SetNetworkInterlockAsync(new NetworkInterlockSettings { Enabled = true, BypassForExitButton = true });
+```
+
+Quem implementa `IAccessClient` (mocks, decoradores) ajusta as assinaturas das seções 7 e 8.

@@ -2,6 +2,19 @@ using System.Text.Json.Serialization;
 
 namespace ControlId.Access;
 
+/// <summary>Intertravamento via rede (<c>set_network_interlock.fcgi</c>). A API exige as três opções juntas.</summary>
+public sealed class NetworkInterlockSettings
+{
+    /// <summary>Intertravamento ligado (<c>interlock_enabled</c>).</summary>
+    public bool Enabled { get; set; }
+
+    /// <summary>Abertura pela API ignora o intertravamento (<c>api_bypass_enabled</c>).</summary>
+    public bool BypassForApi { get; set; }
+
+    /// <summary>Abertura pela botoeira ignora o intertravamento (<c>rex_bypass_enabled</c>).</summary>
+    public bool BypassForExitButton { get; set; }
+}
+
 /// <summary>Configuração do OpenVPN (<c>set_vpn_information.fcgi</c>).</summary>
 public sealed class VpnSettings
 {

@@ -205,6 +205,51 @@ public class LoggingTests
         Assert.Equal(2, logs.Entries.Count(e => e.EventId == 1013));
     }
 
+    [Fact]
+    public void Factory_default_credentials_warn_once_per_device()
+    {
+        var logs = new MemoryLoggerFactory();
+        var options = Options(logs);
+        options.BaseAddress = new Uri("http://10.0.0.77");
+        options.Login = "admin";
+        options.Password = "admin";
+
+        // Com IHttpClientFactory o cliente é recriado a cada uso: o aviso não se repete para o mesmo equipamento.
+        using (new AccessClient(options, new HttpClient(new ThrowingHandler())))
+        using (new AccessClient(options, new HttpClient(new ThrowingHandler())))
+        {
+        }
+
+        var entry = Assert.Single(logs.Entries, e => e.EventId == 1014);
+        Assert.Equal(LogLevel.Warning, entry.Level);
+        Assert.Contains("10.0.0.77", entry.Message);
+
+        // Credenciais próprias não avisam.
+        var other = new MemoryLoggerFactory();
+        using (new AccessClient(Options(other), new HttpClient(new ThrowingHandler())))
+        {
+        }
+
+        Assert.DoesNotContain(other.Entries, e => e.EventId == 1014);
+    }
+
+    [Fact]
+    public async Task OpenDoor_warns_when_it_cannot_tell_relay_from_SecBox()
+    {
+        var logs = new MemoryLoggerFactory();
+        var device = Device()
+            .On("doors_state.fcgi", HttpStatusCode.BadRequest, """{"error":"alguma outra falha","code":1}""")
+            .OnJson("execute_actions.fcgi", "");
+        using var client = new AccessClient(Options(logs), device.CreateClient());
+
+        await client.OpenDoorAsync();
+
+        var entry = Assert.Single(logs.Entries, e => e.EventId == 1015);
+        Assert.Equal(LogLevel.Warning, entry.Level);
+        Assert.Contains("SecBox", entry.Message);
+        Assert.IsType<ControlIdDeviceErrorException>(entry.Exception);
+    }
+
     [Theory]
     [InlineData(false, null)]
     [InlineData(true, "ABCDEF0123456789ABCDEF0123456789ABCDEF0123456789ABCDEF0123456789")]

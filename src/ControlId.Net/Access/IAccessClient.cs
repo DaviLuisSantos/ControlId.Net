@@ -366,17 +366,18 @@ public partial interface IAccessClient : IControlIdClient
 
     /// <summary>
     /// <c>export_afd.fcgi</c>: AFD gerado pelo equipamento de acesso (ex.: iDFlex Attendance), a partir de um NSR ou de
-    /// uma data (ou completo). Com <paramref name="portaria671"/> <c>false</c>, vem no leiaute anterior (Portaria 595/1510).
+    /// uma data (ou completo), no <paramref name="layout"/> pedido (padrão: Portaria 671; <see cref="Rep.Afd.AfdLayout.Portaria1510"/>
+    /// pede o leiaute anterior, da Portaria 595/1510).
     /// </summary>
-    Task<string> ExportAfdAsync(long? initialNsr = null, DateTime? initialDate = null, bool portaria671 = true, CancellationToken cancellationToken = default);
+    Task<string> ExportAfdAsync(long? initialNsr = null, DateTime? initialDate = null, Rep.Afd.AfdLayout layout = Rep.Afd.AfdLayout.Portaria671, CancellationToken cancellationToken = default);
 
     /// <summary>
     /// <c>export_afd.fcgi</c> com todos os filtros (NSR ou data inicial, <c>limit</c> e <c>offset</c> para paginar).
     /// </summary>
     Task<string> ExportAfdAsync(AfdExportOptions options, CancellationToken cancellationToken = default);
 
-    /// <summary><see cref="ExportAfdAsync(long?, DateTime?, bool, CancellationToken)"/> já interpretado pelo <see cref="Rep.Afd.AfdParser"/>.</summary>
-    Task<Rep.Afd.AfdFile> ExportAfdFileAsync(long? initialNsr = null, DateTime? initialDate = null, bool portaria671 = true, CancellationToken cancellationToken = default);
+    /// <summary><see cref="ExportAfdAsync(long?, DateTime?, Rep.Afd.AfdLayout, CancellationToken)"/> já interpretado pelo <see cref="Rep.Afd.AfdParser"/>.</summary>
+    Task<Rep.Afd.AfdFile> ExportAfdFileAsync(long? initialNsr = null, DateTime? initialDate = null, Rep.Afd.AfdLayout layout = Rep.Afd.AfdLayout.Portaria671, CancellationToken cancellationToken = default);
 
     /// <summary>
     /// <c>export_audit_logs.fcgi</c>: até os últimos 25 mil logs de auditoria das categorias escolhidas (em inglês).
@@ -620,7 +621,7 @@ public partial interface IAccessClient : IControlIdClient
     /// <c>set_network_interlock.fcgi</c>: liga o intertravamento via rede e as exceções para abertura pela API e pela
     /// botoeira (a API exige as três opções juntas). Os equipamentos remotos são <see cref="NetworkInterlockingRule"/>.
     /// </summary>
-    Task SetNetworkInterlockAsync(bool enabled, bool bypassForApi, bool bypassForExitButton, CancellationToken cancellationToken = default);
+    Task SetNetworkInterlockAsync(NetworkInterlockSettings settings, CancellationToken cancellationToken = default);
 
     /// <summary><c>is_valid_biometry.fcgi</c>: o template de digital é válido.</summary>
     Task<bool> IsValidBiometryAsync(string template, CancellationToken cancellationToken = default);

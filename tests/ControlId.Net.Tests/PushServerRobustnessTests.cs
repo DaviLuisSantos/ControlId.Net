@@ -143,15 +143,17 @@ public class PushServerRobustnessTests
     // ---- CommandTimeout ----
 
     [Fact]
-    public async Task CommandTimeout_throws_TimeoutException_and_removes_the_pending_command()
+    public async Task CommandTimeout_throws_OutcomeUnknown_and_removes_the_pending_command()
     {
         var store = new InMemoryPushCommandStore();
         var server = new PushServer(store, new PushServerOptions { CommandTimeout = Short });
 
         var task = server.SendAsync(1, new PushCommand("x"));
 
-        var ex = await Assert.ThrowsAsync<TimeoutException>(() => task.WaitAsync(Timeout));
+        var ex = await Assert.ThrowsAsync<ControlIdOutcomeUnknownException>(() => task.WaitAsync(Timeout));
         Assert.Contains("x", ex.Message);
+        Assert.True(ex.TimedOut);
+        Assert.Equal("x", ex.Command);
         Assert.Equal(0, await store.CountAsync(1, CancellationToken.None));
         Assert.Equal(string.Empty, await server.HandlePushAsync(1, "u"));
         Assert.Equal(0, server.WaiterCount);
@@ -183,7 +185,7 @@ public class PushServerRobustnessTests
 
         deadline.Source.Cancel();
 
-        await Assert.ThrowsAsync<TimeoutException>(() => task.WaitAsync(Timeout));
+        await Assert.ThrowsAsync<ControlIdOutcomeUnknownException>(() => task.WaitAsync(Timeout));
         Assert.Equal(0, await store.CountAsync(1, CancellationToken.None));
         Assert.False(await server.HandleResultAsync(1, "u", "{}"));
         Assert.Empty(handler.Completions);
@@ -787,7 +789,7 @@ public class PushServerRobustnessTests
 
         // timeout
         var quick = new PushServer(new InMemoryPushCommandStore(), new PushServerOptions { CommandTimeout = Short });
-        await Assert.ThrowsAsync<TimeoutException>(() => quick.SendAsync(3, new PushCommand("slow")).WaitAsync(Timeout));
+        await Assert.ThrowsAsync<ControlIdOutcomeUnknownException>(() => quick.SendAsync(3, new PushCommand("slow")).WaitAsync(Timeout));
 
         Assert.Equal(8, metrics.Count("enqueued"));
         Assert.Equal(2, metrics.Count("delivered"));

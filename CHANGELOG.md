@@ -10,10 +10,16 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 - **`OpenDoorAsync` não abria a porta no iDFace** (#69): a ação `door` é aceita e não faz nada em equipamento com SecBox. O cliente descobre o tipo uma vez por cliente (`doors_state`) e usa `sec_box` (id 65793, só a porta 1) nesses equipamentos; nos de relé nada muda.
 - **Upsert sem `create_or_modify_objects` era lento** (#69): fazia um `modify_objects` por pessoa, inclusive para as novas. Agora um `load_objects` por lote separa quem já existe e os novos vão em `create_objects` em lote: 1.000 pessoas novas levam 1 s no iDFace 6.9.12 (antes, ~105 s). Quem já existe continua com um `modify_objects` por pessoa.
 
+### Added
+- **Avisos no log** ([ADR 0032](docs/adr/0032-revisao-da-api-para-a-1-0.md)): 1014 quando o cliente usa o login e a senha de fábrica (`admin`/`admin`), uma vez por equipamento no processo; 1015 quando `OpenDoorAsync` não descobre se a porta é relé ou SecBox e segue com a ação `door`, que não abre nada num equipamento com SecBox.
+
 ### Changed
 - **Mais comandos ausentes no iDFace 6.9.12** (#69): a matriz de capacidades inclui os que responderam "Invalid command" em campo (I/O, NTP, SecBox, OSDP, ícones, logs de VPN e Wi-Fi, entre outros; lista na [cobertura](docs/COBERTURA.md)). Com o firmware conhecido, eles lançam `ControlIdNotSupportedException` sem requisição.
 - **`SyncUserAsync` com uma assinatura só** (#69): `SyncUserAsync(desired, options = null, cancellationToken = default)`. **Migração:** quem passava o token como segundo argumento escreve `cancellationToken: token` ([guia](docs/migrando-para-0.12.md)).
 - **Coleções das respostas somente leitura** (#69): `DoorsState`, `IoState`, `ObjectMetadata`, `FaceImageResult`, `RemoteEnrollResult`, `WifiData`, `DaoNotification`, `RepUserPage` e `RepCsvImportResult` expõem `IReadOnlyList<T>` e `IReadOnlyDictionary<,>`. **Migração:** copie com `ToList()` quando precisar alterar.
+- **Timeout do Push lança `ControlIdOutcomeUnknownException`** (#69, [ADR 0032](docs/adr/0032-revisao-da-api-para-a-1-0.md)): `PushServer.SendAsync` e `SendBatchAsync` lançavam `System.TimeoutException` no `CommandTimeout`; agora lançam `ControlIdOutcomeUnknownException` com `TimedOut = true`, porque o equipamento pode ter buscado o comando antes do prazo. Todas as exceções do pacote passam a derivar de `ControlIdException`. **Migração:** troque `catch (TimeoutException)` ([guia](docs/migrando-para-0.12.md)).
+- **`AfdLayout` no lugar de `bool portaria671`** (#69): `ExportAfdAsync`, `ExportAfdFileAsync` e `AfdExportOptions.Layout` (antes `Portaria671`). O padrão continua a Portaria 671.
+- **`SetNetworkInterlockAsync(NetworkInterlockSettings)`** (#69): substitui a assinatura com três `bool`.
 
 ### Removed
 - **APIs obsoletas** (#69), com [guia de migração](docs/migrando-para-0.12.md): as sobrecargas sem `DataLossConfirmation` de `DeleteAllUserImagesAsync`, `DeleteAllFaceTemplatesAsync`, `DeleteAllAdministratorsAsync` e `ResetToFactoryDefaultAsync`; as propriedades `*Utc` de `AccessDeviceEvent`, `AlarmLog`, `ChangeLog`, `ExitButtonLog` e `OnlineIdentificationEvent` (use as `Local*`); e `SecBoxsSettings` (use `SecBoxSettings`).

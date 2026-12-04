@@ -48,4 +48,10 @@ internal static partial class Log
 
     [LoggerMessage(EventId = 1013, Level = LogLevel.Warning, Message = "{Device}: AcceptAnyServerCertificate ligado sem impressão digital; qualquer certificado TLS é aceito e login e senha ficam expostos a interceptação. Fixe ServerCertificateSha256 (obtenha com ControlIdCertificates.GetServerCertificateSha256Async).")]
     public static partial void AcceptingAnyCertificate(ILogger logger, string device);
+
+    [LoggerMessage(EventId = 1014, Level = LogLevel.Warning, Message = "{Device}: cliente com o login e a senha de fábrica (admin/admin). Troque a senha do equipamento (ChangeLoginAsync) e informe Login e Password nas opções.")]
+    public static partial void FactoryDefaultCredentials(ILogger logger, string device);
+
+    [LoggerMessage(EventId = 1015, Level = LogLevel.Warning, Message = "{Device}: não foi possível descobrir se a porta é relé ou SecBox (doors_state); '{Command}' segue com a ação door, que não abre nada num equipamento com SecBox.")]
+    public static partial void DoorKindUnknown(ILogger logger, string device, string command, Exception exception);
 }
