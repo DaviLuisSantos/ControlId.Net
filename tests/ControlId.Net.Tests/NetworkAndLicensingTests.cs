@@ -4,7 +4,7 @@ using ControlId.Access.Push;
 
 namespace ControlId.Tests;
 
-public class NetworkPhase5Tests
+public class NetworkAndLicensingTests
 {
     private static readonly ControlIdDeviceOptions Options = new() { BaseAddress = new Uri("http://10.0.0.5") };
 

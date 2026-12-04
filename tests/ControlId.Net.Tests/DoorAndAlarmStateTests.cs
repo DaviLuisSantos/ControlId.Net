@@ -4,7 +4,7 @@ using ControlId.Access.Online;
 
 namespace ControlId.Tests;
 
-public class DeviceStatePhase2Tests
+public class DoorAndAlarmStateTests
 {
     private static readonly ControlIdDeviceOptions Options = new() { BaseAddress = new Uri("http://10.0.0.5") };
 

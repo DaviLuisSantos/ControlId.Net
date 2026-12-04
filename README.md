@@ -18,9 +18,13 @@ dependency-injection-friendly library, verified against real devices.
 > Independent project, not affiliated with Control iD. "Control iD", "iDAccess", "iDFlex", "iDFace" and "iDClass" are
 > trademarks of Control iD.
 
+![Real-time dashboard: opening a door and identifying users against the simulator](docs/images/dashboard.gif)
+
+*The [real-time dashboard sample](samples/ControlId.Net.Dashboard) against the [device simulator](tools/ControlId.Net.Simulator/README.md): no hardware needed.*
+
 ## Highlights
 
-- **Complete API coverage, enforced by tests.** All 180 documented endpoints, 37 objects and 34 configuration
+- **Complete API coverage, enforced by tests.** All 169 documented endpoints, 37 objects and 34 configuration
   sections of the access API, plus all 47 commands of the iDClass API. A test fails if any documented endpoint lacks a typed method
   ([coverage matrix](docs/COBERTURA.md)).
 - **Verified on real hardware.** Discrepancies between the docs and the firmware (wrong endpoint names, typos in JSON
@@ -139,9 +143,7 @@ and trigger a person at the device with `POST /simulator/identify`. It also simu
 
 `docker compose -f samples/docker-compose.yml up --build` also starts the
 [real-time dashboard](samples/ControlId.Net.Dashboard) at `http://localhost:8081`, which configures the device Monitor on
-its own and updates live:
-
-![Real-time dashboard: opening a door and identifying users against the simulator](docs/images/dashboard.gif)
+its own and updates live (the demo at the top of this page).
 
 ## Packages
 
@@ -157,8 +159,8 @@ its own and updates live:
 
 | Practice | How |
 | --- | --- |
-| Tests | 799 unit tests on .NET 8, 832 on .NET 10, 721 on .NET Framework 4.8, 42 integration tests; end-to-end tests over real HTTP against the [device simulator](tools/ControlId.Net.Simulator/README.md) |
-| Mutation testing | Stryker.NET: 68.08% mutation score on `src/ControlId.Net` (1,216 killed, 23 timeout, 425 survived) |
+| Tests | 1,371 unit tests on .NET 8, 1,404 on .NET 10, 1,241 on .NET Framework 4.8, 93 integration tests; end-to-end tests over real HTTP against the [device simulator](tools/ControlId.Net.Simulator/README.md) |
+| Mutation testing | Stryker.NET: 68.08% mutation score on `src/ControlId.Net` (1,216 killed, 23 timeout, 425 survived, 156 without coverage), from a manual run of `mutation.yml` |
 | Docs site | [API reference and guide](https://daviluissantos.github.io/ControlId.Net/), published by the `docs.yml` workflow (DocFX) |
 | CI | Every push and pull request: warning-free build, three target frameworks on Linux and Windows, coverage summary |
 | API governance | Public API tracked in `PublicAPI.*.txt`; `dotnet pack` fails on undeclared breaking changes against the last release |
@@ -184,6 +186,10 @@ its own and updates live:
 - [x] Native AOT evaluation ([ADR 0015](docs/adr/0015-native-aot.md))
 - [ ] Native AOT and trimming support (source-generated JSON, typed request bodies)
 - [x] Real-time dashboard sample (Blazor Server, [samples/ControlId.Net.Dashboard](samples/ControlId.Net.Dashboard), `http://localhost:8081` in the compose file)
+
+## Changelog
+
+Every release, with migration notes for breaking changes: [CHANGELOG.md](CHANGELOG.md) (in Portuguese).
 
 ## Contributing
 

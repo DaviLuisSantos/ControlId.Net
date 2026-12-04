@@ -3,7 +3,7 @@ using ControlId.Access;
 
 namespace ControlId.Tests;
 
-public class AccessObjectsPhase1Tests
+public class TypedObjectCrudTests
 {
     private static readonly ControlIdDeviceOptions Options = new() { BaseAddress = new Uri("http://10.0.0.5") };
 

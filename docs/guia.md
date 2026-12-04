@@ -6,7 +6,7 @@ decisões de arquitetura, em [adr/](adr/README.md).
 
 ## Linha de acesso
 
-O pacote cobre **toda a documentação pública da API de acesso**: os 85 endpoints, os 37 objetos, os eventos do Monitor,
+O pacote cobre **toda a documentação pública da API de acesso**: os 169 endpoints, os 37 objetos, os eventos do Monitor,
 do Push e do modo online e as 34 seções de configuração têm métodos, modelos ou rotas tipados. A matriz completa, com
 as divergências da documentação e como foram tratadas, está em [COBERTURA.md](COBERTURA.md). O que já foi validado em
 equipamento real (modelo × firmware × operação) — e o que ainda não foi — está em [matriz-validacao.md](matriz-validacao.md).

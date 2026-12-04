@@ -3,7 +3,7 @@ using ControlId.Access;
 
 namespace ControlId.Tests;
 
-public class FacePhase3Tests
+public class FaceAndUserImageTests
 {
     private static readonly ControlIdDeviceOptions Options = new() { BaseAddress = new Uri("http://10.0.0.5"), ValidateImages = false };
 

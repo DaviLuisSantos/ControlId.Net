@@ -3,7 +3,7 @@ using ControlId.Access;
 namespace ControlId.Net.IntegrationTests;
 
 /// <summary>O <see cref="IAccessProvisioningClient"/> (chaves do leitor HID e código OEM, ADR 0024) contra o simulador.</summary>
-public sealed class CoverageRound3EndToEndTests
+public sealed class ProvisioningClientEndToEndTests
 {
     private const string Kek = "1111111111111111111111111111111111111111111111111111111111111111";
 

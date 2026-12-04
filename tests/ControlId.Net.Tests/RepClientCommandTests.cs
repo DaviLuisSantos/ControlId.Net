@@ -6,7 +6,7 @@ using ControlId.Rep.Afd;
 namespace ControlId.Tests;
 
 /// <summary>Regras da documentação da API do REP iDClass (v4.0.1) para os comandos além de usuários básicos e AFD.</summary>
-public class RepClientPhase2Tests
+public class RepClientCommandTests
 {
     private static ControlIdDeviceOptions Options(int maxConcurrentRequests = 4) => new()
     {
