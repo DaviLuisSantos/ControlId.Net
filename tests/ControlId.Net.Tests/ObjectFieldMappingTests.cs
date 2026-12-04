@@ -4,7 +4,7 @@ using ControlId.Access.Configuration;
 
 namespace ControlId.Tests;
 
-public class CoverageWave03Tests
+public class ObjectFieldMappingTests
 {
     private static readonly ControlIdDeviceOptions Options = new() { BaseAddress = new Uri("http://10.0.0.5") };
 

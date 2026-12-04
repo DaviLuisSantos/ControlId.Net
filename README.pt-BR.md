@@ -18,9 +18,13 @@ API numa biblioteca tipada, assíncrona e pronta para injeção de dependência,
 > Projeto independente, sem vínculo com a Control iD. "Control iD", "iDAccess", "iDFlex", "iDFace" e "iDClass" são marcas
 > da Control iD.
 
+![Dashboard em tempo real: abrindo a porta e identificando usuários no simulador](docs/images/dashboard.gif)
+
+*O [dashboard de exemplo](samples/ControlId.Net.Dashboard) contra o [simulador de equipamento](tools/ControlId.Net.Simulator/README.md): sem hardware.*
+
 ## Destaques
 
-- **Cobertura completa da API, garantida por testes.** Os 85 endpoints, 37 objetos e 34 seções de configuração da API de
+- **Cobertura completa da API, garantida por testes.** Os 169 endpoints documentados, 37 objetos e 34 seções de configuração da API de
   acesso, e os 47 comandos da API do iDClass. Um teste falha se algum endpoint documentado ficar sem método tipado
   ([matriz de cobertura](docs/COBERTURA.md)).
 - **Conferido em equipamento real.** Divergências entre a documentação e o firmware (nomes de endpoint errados, erros de
@@ -140,9 +144,7 @@ as notificações do Monitor, reproduzindo as divergências do firmware que o SD
 
 `docker compose -f samples/docker-compose.yml up --build` sobe também o
 [dashboard em tempo real](samples/ControlId.Net.Dashboard) em `http://localhost:8081`, que configura o Monitor do
-equipamento sozinho e atualiza ao vivo:
-
-![Dashboard em tempo real: abrindo a porta e identificando usuários no simulador](docs/images/dashboard.gif)
+equipamento sozinho e atualiza ao vivo (a demonstração no topo desta página).
 
 ## Pacotes
 
@@ -158,8 +160,8 @@ equipamento sozinho e atualiza ao vivo:
 
 | Prática | Como |
 | --- | --- |
-| Testes | 799 testes unitários no .NET 8, 832 no .NET 10, 721 no .NET Framework 4.8 e 42 de integração; testes de ponta a ponta com HTTP de verdade contra o [simulador de equipamento](tools/ControlId.Net.Simulator/README.md) |
-| Teste de mutação | Stryker.NET: nota de mutação de 68,08% em `src/ControlId.Net` (1.216 mortos, 23 timeout, 425 sobreviventes) |
+| Testes | 1.371 testes unitários no .NET 8, 1.404 no .NET 10, 1.241 no .NET Framework 4.8 e 93 de integração; testes de ponta a ponta com HTTP de verdade contra o [simulador de equipamento](tools/ControlId.Net.Simulator/README.md) |
+| Teste de mutação | Stryker.NET: nota de mutação de 68,08% em `src/ControlId.Net` (1.216 mortos, 23 timeout, 425 sobreviventes, 156 sem cobertura), de uma execução manual do `mutation.yml` |
 | Site de documentação | [Referência da API e guia](https://daviluissantos.github.io/ControlId.Net/), publicado pelo workflow `docs.yml` (DocFX) |
 | CI | A cada push e pull request: build sem avisos, três alvos no Linux e no Windows, resumo de cobertura |
 | Governança da API | API pública registrada em `PublicAPI.*.txt`; o `dotnet pack` falha numa quebra não declarada em relação à última versão |
@@ -185,6 +187,10 @@ equipamento sozinho e atualiza ao vivo:
 - [x] Avaliação de Native AOT ([ADR 0015](docs/adr/0015-native-aot.md))
 - [ ] Suporte a Native AOT e trimming (JSON com source generation, corpos tipados)
 - [x] Sample de dashboard em tempo real (Blazor Server, [samples/ControlId.Net.Dashboard](samples/ControlId.Net.Dashboard), `http://localhost:8081` no compose)
+
+## Changelog
+
+Cada versão, com notas de migração para as quebras: [CHANGELOG.md](CHANGELOG.md).
 
 ## Contribuindo
 

@@ -2,8 +2,8 @@ using ControlId.Access;
 
 namespace ControlId.Net.IntegrationTests;
 
-/// <summary>Os métodos da rodada 2 de cobertura da Access API (Wi-Fi, mídia da tela, SecBox, OSDP, calibração e provisionamento) contra o simulador.</summary>
-public sealed class CoverageRound2EndToEndTests
+/// <summary>A Access API (Wi-Fi, mídia da tela, SecBox, OSDP, calibração e provisionamento) contra o simulador.</summary>
+public sealed class PeripheralsAndMediaEndToEndTests
 {
     private static readonly byte[] Jpeg = { 0xFF, 0xD8, 0xFF, 0xE0, 0x01, 0x02 };
 

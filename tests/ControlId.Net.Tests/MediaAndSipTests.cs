@@ -3,7 +3,7 @@ using ControlId.Access;
 
 namespace ControlId.Tests;
 
-public class MediaPhase4Tests
+public class MediaAndSipTests
 {
     private const int MB = 1024 * 1024;
 

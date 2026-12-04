@@ -16,6 +16,10 @@ BenchmarkDotNet.Artifacts/
 # Configuração pessoal do Claude Code
 .claude/settings.local.json
 
+# Planos de trabalho locais (não são documentação do projeto)
+.claude/plans/
+/PLAN.md
+
 # Stryker.NET e cobertura
 StrykerOutput/
 coverage/

@@ -2,7 +2,7 @@ using ControlId.Access;
 
 namespace ControlId.Tests;
 
-public class CoverageWave02Tests
+public class CommandOptionsTests
 {
     private static readonly ControlIdDeviceOptions Options = new() { BaseAddress = new Uri("http://10.0.0.5"), ValidateImages = false };
 

@@ -89,7 +89,7 @@ Cobertura completa da [documentação da Access API](docs/controlid-api/README.m
 
 ## [0.9.0-alpha.1] - 2026-11-19
 
-Correções da [auditoria de 2026-11-19](docs/auditoria-2026-11-19.md): callbacks fechados por padrão, TLS do REP validado, fila de Push com prazos e limites, store EF com claim atômico, validação das opções na partida e núcleo endurecido. Tem mudanças que quebram: leia a seção abaixo antes de atualizar.
+Correções da [auditoria de 2026-11-19](https://github.com/DaviLuisSantos/ControlId.Net/blob/v0.9.0-alpha.1/docs/auditoria-2026-11-19.md): callbacks fechados por padrão, TLS do REP validado, fila de Push com prazos e limites, store EF com claim atômico, validação das opções na partida e núcleo endurecido. Tem mudanças que quebram: leia a seção abaixo antes de atualizar.
 
 ### Mudanças que quebram
 

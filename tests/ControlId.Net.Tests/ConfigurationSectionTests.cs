@@ -6,7 +6,7 @@ using ControlId.Access.Configuration;
 
 namespace ControlId.Tests;
 
-public class ConfigurationPhase6Tests
+public class ConfigurationSectionTests
 {
     private static readonly ControlIdDeviceOptions Options = new() { BaseAddress = new Uri("http://10.0.0.5") };
 

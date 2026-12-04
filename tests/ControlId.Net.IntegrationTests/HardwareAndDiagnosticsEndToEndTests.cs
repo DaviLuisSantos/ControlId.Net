@@ -3,8 +3,8 @@ using ControlId.Access;
 
 namespace ControlId.Net.IntegrationTests;
 
-/// <summary>Os métodos de cobertura da Access API (hardware, tabelas customizadas, diagnóstico e senhas) contra o simulador.</summary>
-public sealed class CoverageEndToEndTests
+/// <summary>A Access API (hardware, tabelas customizadas, diagnóstico e senhas) contra o simulador.</summary>
+public sealed class HardwareAndDiagnosticsEndToEndTests
 {
     [Fact]
     public async Task Hardware_reads_answer_in_the_documented_shape()
