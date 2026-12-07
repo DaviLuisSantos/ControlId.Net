@@ -1,0 +1,174 @@
+{
+  "entries": [
+    {
+      "method": "POST",
+      "path": "/login.fcgi",
+      "requestBody": "{\u0022login\u0022:\u0022***\u0022,\u0022password\u0022:\u0022***\u0022}",
+      "requestBodyIsBase64": false,
+      "statusCode": 200,
+      "responseContentType": "application/json; charset=utf-8",
+      "responseBody": "{\u0022session\u0022:\u0022***\u0022}",
+      "responseBodyIsBase64": false
+    },
+    {
+      "method": "POST",
+      "path": "/create_objects.fcgi?session=***",
+      "requestBody": "{\u0022object\u0022:\u0022groups\u0022,\u0022values\u0022:[{\u0022id\u0022:9000700,\u0022name\u0022:\u0022Cassete grupo\u0022}]}",
+      "requestBodyIsBase64": false,
+      "statusCode": 200,
+      "responseContentType": "application/json; charset=utf-8",
+      "responseBody": "{\u0022ids\u0022:[9000700]}",
+      "responseBodyIsBase64": false
+    },
+    {
+      "method": "POST",
+      "path": "/create_objects.fcgi?session=***",
+      "requestBody": "{\u0022object\u0022:\u0022time_zones\u0022,\u0022values\u0022:[{\u0022id\u0022:9000700,\u0022name\u0022:\u0022Cassete horario\u0022}]}",
+      "requestBodyIsBase64": false,
+      "statusCode": 200,
+      "responseContentType": "application/json; charset=utf-8",
+      "responseBody": "{\u0022ids\u0022:[9000700]}",
+      "responseBodyIsBase64": false
+    },
+    {
+      "method": "POST",
+      "path": "/create_objects.fcgi?session=***",
+      "requestBody": "{\u0022object\u0022:\u0022time_spans\u0022,\u0022values\u0022:[{\u0022id\u0022:9000700,\u0022time_zone_id\u0022:9000700,\u0022start\u0022:28800,\u0022end\u0022:64800,\u0022sun\u0022:0,\u0022mon\u0022:1,\u0022tue\u0022:1,\u0022wed\u0022:1,\u0022thu\u0022:1,\u0022fri\u0022:1,\u0022sat\u0022:0,\u0022hol1\u0022:0,\u0022hol2\u0022:0,\u0022hol3\u0022:0}]}",
+      "requestBodyIsBase64": false,
+      "statusCode": 200,
+      "responseContentType": "application/json; charset=utf-8",
+      "responseBody": "{\u0022ids\u0022:[9000700]}",
+      "responseBodyIsBase64": false
+    },
+    {
+      "method": "POST",
+      "path": "/create_objects.fcgi?session=***",
+      "requestBody": "{\u0022object\u0022:\u0022access_rules\u0022,\u0022values\u0022:[{\u0022id\u0022:9000700,\u0022name\u0022:\u0022Cassete regra\u0022,\u0022type\u0022:1,\u0022priority\u0022:0}]}",
+      "requestBodyIsBase64": false,
+      "statusCode": 200,
+      "responseContentType": "application/json; charset=utf-8",
+      "responseBody": "{\u0022ids\u0022:[9000700]}",
+      "responseBodyIsBase64": false
+    },
+    {
+      "method": "POST",
+      "path": "/create_objects.fcgi?session=***",
+      "requestBody": "{\u0022object\u0022:\u0022group_access_rules\u0022,\u0022values\u0022:[{\u0022group_id\u0022:9000700,\u0022access_rule_id\u0022:9000700}]}",
+      "requestBodyIsBase64": false,
+      "statusCode": 200,
+      "responseContentType": "application/json; charset=utf-8",
+      "responseBody": "{\u0022ids\u0022:[2]}",
+      "responseBodyIsBase64": false
+    },
+    {
+      "method": "POST",
+      "path": "/create_objects.fcgi?session=***",
+      "requestBody": "{\u0022object\u0022:\u0022access_rule_time_zones\u0022,\u0022values\u0022:[{\u0022access_rule_id\u0022:9000700,\u0022time_zone_id\u0022:9000700}]}",
+      "requestBodyIsBase64": false,
+      "statusCode": 200,
+      "responseContentType": "application/json; charset=utf-8",
+      "responseBody": "{\u0022ids\u0022:[5]}",
+      "responseBodyIsBase64": false
+    },
+    {
+      "method": "POST",
+      "path": "/load_objects.fcgi?session=***",
+      "requestBody": "{\u0022object\u0022:\u0022groups\u0022,\u0022where\u0022:{\u0022groups\u0022:{\u0022id\u0022:9000700}}}",
+      "requestBodyIsBase64": false,
+      "statusCode": 200,
+      "responseContentType": "application/json; charset=utf-8",
+      "responseBody": "{\u0022groups\u0022:[{\u0022id\u0022:9000700,\u0022name\u0022:\u0022Cassete grupo\u0022}]}",
+      "responseBodyIsBase64": false
+    },
+    {
+      "method": "POST",
+      "path": "/load_objects.fcgi?session=***",
+      "requestBody": "{\u0022object\u0022:\u0022time_zones\u0022,\u0022where\u0022:{\u0022time_zones\u0022:{\u0022id\u0022:9000700}}}",
+      "requestBodyIsBase64": false,
+      "statusCode": 200,
+      "responseContentType": "application/json; charset=utf-8",
+      "responseBody": "{\u0022time_zones\u0022:[{\u0022id\u0022:9000700,\u0022name\u0022:\u0022Cassete horario\u0022}]}",
+      "responseBodyIsBase64": false
+    },
+    {
+      "method": "POST",
+      "path": "/load_objects.fcgi?session=***",
+      "requestBody": "{\u0022object\u0022:\u0022time_spans\u0022,\u0022where\u0022:{\u0022time_spans\u0022:{\u0022time_zone_id\u0022:9000700}}}",
+      "requestBodyIsBase64": false,
+      "statusCode": 200,
+      "responseContentType": "application/json; charset=utf-8",
+      "responseBody": "{\u0022time_spans\u0022:[{\u0022id\u0022:9000700,\u0022time_zone_id\u0022:9000700,\u0022start\u0022:28800,\u0022end\u0022:64800,\u0022sun\u0022:0,\u0022mon\u0022:1,\u0022tue\u0022:1,\u0022wed\u0022:1,\u0022thu\u0022:1,\u0022fri\u0022:1,\u0022sat\u0022:0,\u0022hol1\u0022:0,\u0022hol2\u0022:0,\u0022hol3\u0022:0}]}",
+      "responseBodyIsBase64": false
+    },
+    {
+      "method": "POST",
+      "path": "/load_objects.fcgi?session=***",
+      "requestBody": "{\u0022object\u0022:\u0022access_rules\u0022,\u0022where\u0022:{\u0022access_rules\u0022:{\u0022id\u0022:9000700}}}",
+      "requestBodyIsBase64": false,
+      "statusCode": 200,
+      "responseContentType": "application/json; charset=utf-8",
+      "responseBody": "{\u0022access_rules\u0022:[{\u0022id\u0022:9000700,\u0022name\u0022:\u0022Cassete regra\u0022,\u0022type\u0022:1,\u0022priority\u0022:0}]}",
+      "responseBodyIsBase64": false
+    },
+    {
+      "method": "POST",
+      "path": "/destroy_objects.fcgi?session=***",
+      "requestBody": "{\u0022object\u0022:\u0022access_rule_time_zones\u0022,\u0022where\u0022:{\u0022access_rule_time_zones\u0022:{\u0022access_rule_id\u0022:9000700,\u0022time_zone_id\u0022:9000700}},\u0022limit\u0022:200}",
+      "requestBodyIsBase64": false,
+      "statusCode": 200,
+      "responseContentType": "application/json; charset=utf-8",
+      "responseBody": "{\u0022changes\u0022:1}",
+      "responseBodyIsBase64": false
+    },
+    {
+      "method": "POST",
+      "path": "/destroy_objects.fcgi?session=***",
+      "requestBody": "{\u0022object\u0022:\u0022group_access_rules\u0022,\u0022where\u0022:{\u0022group_access_rules\u0022:{\u0022group_id\u0022:9000700,\u0022access_rule_id\u0022:9000700}},\u0022limit\u0022:200}",
+      "requestBodyIsBase64": false,
+      "statusCode": 200,
+      "responseContentType": "application/json; charset=utf-8",
+      "responseBody": "{\u0022changes\u0022:1}",
+      "responseBodyIsBase64": false
+    },
+    {
+      "method": "POST",
+      "path": "/destroy_objects.fcgi?session=***",
+      "requestBody": "{\u0022object\u0022:\u0022access_rules\u0022,\u0022where\u0022:{\u0022access_rules\u0022:{\u0022id\u0022:9000700}},\u0022limit\u0022:200}",
+      "requestBodyIsBase64": false,
+      "statusCode": 200,
+      "responseContentType": "application/json; charset=utf-8",
+      "responseBody": "{\u0022changes\u0022:1}",
+      "responseBodyIsBase64": false
+    },
+    {
+      "method": "POST",
+      "path": "/destroy_objects.fcgi?session=***",
+      "requestBody": "{\u0022object\u0022:\u0022time_spans\u0022,\u0022where\u0022:{\u0022time_spans\u0022:{\u0022id\u0022:9000700}},\u0022limit\u0022:200}",
+      "requestBodyIsBase64": false,
+      "statusCode": 200,
+      "responseContentType": "application/json; charset=utf-8",
+      "responseBody": "{\u0022changes\u0022:1}",
+      "responseBodyIsBase64": false
+    },
+    {
+      "method": "POST",
+      "path": "/destroy_objects.fcgi?session=***",
+      "requestBody": "{\u0022object\u0022:\u0022time_zones\u0022,\u0022where\u0022:{\u0022time_zones\u0022:{\u0022id\u0022:9000700}},\u0022limit\u0022:200}",
+      "requestBodyIsBase64": false,
+      "statusCode": 200,
+      "responseContentType": "application/json; charset=utf-8",
+      "responseBody": "{\u0022changes\u0022:1}",
+      "responseBodyIsBase64": false
+    },
+    {
+      "method": "POST",
+      "path": "/destroy_objects.fcgi?session=***",
+      "requestBody": "{\u0022object\u0022:\u0022groups\u0022,\u0022where\u0022:{\u0022groups\u0022:{\u0022id\u0022:9000700}},\u0022limit\u0022:200}",
+      "requestBodyIsBase64": false,
+      "statusCode": 200,
+      "responseContentType": "application/json; charset=utf-8",
+      "responseBody": "{\u0022changes\u0022:1}",
+      "responseBodyIsBase64": false
+    }
+  ]
+}

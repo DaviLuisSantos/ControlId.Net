@@ -1,0 +1,104 @@
+{
+  "entries": [
+    {
+      "method": "POST",
+      "path": "/login.fcgi",
+      "requestBody": "{\u0022login\u0022:\u0022***\u0022,\u0022password\u0022:\u0022***\u0022}",
+      "requestBodyIsBase64": false,
+      "statusCode": 200,
+      "responseContentType": "application/json; charset=utf-8",
+      "responseBody": "{\u0022session\u0022:\u0022***\u0022}",
+      "responseBodyIsBase64": false
+    },
+    {
+      "method": "POST",
+      "path": "/create_objects.fcgi?session=***",
+      "requestBody": "{\u0022object\u0022:\u0022users\u0022,\u0022values\u0022:[{\u0022id\u0022:9000702,\u0022name\u0022:\u0022Cassete A\u0022,\u0022registration\u0022:\u0022K702\u0022}]}",
+      "requestBodyIsBase64": false,
+      "statusCode": 200,
+      "responseContentType": "application/json; charset=utf-8",
+      "responseBody": "{\u0022ids\u0022:[9000702]}",
+      "responseBodyIsBase64": false
+    },
+    {
+      "method": "POST",
+      "path": "/create_or_modify_objects.fcgi?session=***",
+      "requestBody": "{\u0022object\u0022:\u0022users\u0022,\u0022values\u0022:[{\u0022id\u0022:9000702,\u0022name\u0022:\u0022Cassete A alterado\u0022},{\u0022id\u0022:9000703,\u0022name\u0022:\u0022Cassete B\u0022}]}",
+      "requestBodyIsBase64": false,
+      "statusCode": 400,
+      "responseContentType": "application/json; charset=utf-8",
+      "responseBody": "{\u0022error\u0022:\u0022Invalid command: create_or_modify_objects\u0022,\u0022code\u0022:1}",
+      "responseBodyIsBase64": false
+    },
+    {
+      "method": "POST",
+      "path": "/load_objects.fcgi?session=***",
+      "requestBody": "{\u0022object\u0022:\u0022users\u0022,\u0022fields\u0022:[\u0022id\u0022],\u0022where\u0022:{\u0022users\u0022:{\u0022id\u0022:{\u0022IN\u0022:[9000702,9000703]}}}}",
+      "requestBodyIsBase64": false,
+      "statusCode": 200,
+      "responseContentType": "application/json; charset=utf-8",
+      "responseBody": "{\u0022users\u0022:[{\u0022id\u0022:9000702}]}",
+      "responseBodyIsBase64": false
+    },
+    {
+      "method": "POST",
+      "path": "/modify_objects.fcgi?session=***",
+      "requestBody": "{\u0022object\u0022:\u0022users\u0022,\u0022values\u0022:{\u0022id\u0022:9000702,\u0022name\u0022:\u0022Cassete A alterado\u0022},\u0022where\u0022:{\u0022users\u0022:{\u0022id\u0022:9000702}}}",
+      "requestBodyIsBase64": false,
+      "statusCode": 200,
+      "responseContentType": "application/json; charset=utf-8",
+      "responseBody": "{\u0022changes\u0022:1}",
+      "responseBodyIsBase64": false
+    },
+    {
+      "method": "POST",
+      "path": "/create_objects.fcgi?session=***",
+      "requestBody": "{\u0022object\u0022:\u0022users\u0022,\u0022values\u0022:[{\u0022id\u0022:9000703,\u0022name\u0022:\u0022Cassete B\u0022,\u0022registration\u0022:\u0022\u0022}]}",
+      "requestBodyIsBase64": false,
+      "statusCode": 200,
+      "responseContentType": "application/json; charset=utf-8",
+      "responseBody": "{\u0022ids\u0022:[9000703]}",
+      "responseBodyIsBase64": false
+    },
+    {
+      "method": "POST",
+      "path": "/load_objects.fcgi?session=***",
+      "requestBody": "{\u0022object\u0022:\u0022users\u0022,\u0022fields\u0022:[\u0022id\u0022],\u0022where\u0022:{\u0022users\u0022:{\u0022id\u0022:{\u0022IN\u0022:[9000703]}}}}",
+      "requestBodyIsBase64": false,
+      "statusCode": 200,
+      "responseContentType": "application/json; charset=utf-8",
+      "responseBody": "{\u0022users\u0022:[{\u0022id\u0022:9000703}]}",
+      "responseBodyIsBase64": false
+    },
+    {
+      "method": "POST",
+      "path": "/modify_objects.fcgi?session=***",
+      "requestBody": "{\u0022object\u0022:\u0022users\u0022,\u0022values\u0022:{\u0022id\u0022:9000703,\u0022name\u0022:\u0022Cassete B alterado\u0022},\u0022where\u0022:{\u0022users\u0022:{\u0022id\u0022:9000703}}}",
+      "requestBodyIsBase64": false,
+      "statusCode": 200,
+      "responseContentType": "application/json; charset=utf-8",
+      "responseBody": "{\u0022changes\u0022:1}",
+      "responseBodyIsBase64": false
+    },
+    {
+      "method": "POST",
+      "path": "/load_objects.fcgi?session=***",
+      "requestBody": "{\u0022object\u0022:\u0022users\u0022,\u0022fields\u0022:[\u0022id\u0022,\u0022name\u0022,\u0022registration\u0022],\u0022where\u0022:{\u0022users\u0022:{\u0022id\u0022:{\u0022IN\u0022:[9000702,9000703]}}}}",
+      "requestBodyIsBase64": false,
+      "statusCode": 200,
+      "responseContentType": "application/json; charset=utf-8",
+      "responseBody": "{\u0022users\u0022:[{\u0022id\u0022:9000702,\u0022name\u0022:\u0022Cassete A alterado\u0022,\u0022registration\u0022:\u0022K702\u0022},{\u0022id\u0022:9000703,\u0022name\u0022:\u0022Cassete B alterado\u0022,\u0022registration\u0022:\u0022\u0022}]}",
+      "responseBodyIsBase64": false
+    },
+    {
+      "method": "POST",
+      "path": "/destroy_objects.fcgi?session=***",
+      "requestBody": "{\u0022object\u0022:\u0022users\u0022,\u0022where\u0022:{\u0022users\u0022:{\u0022id\u0022:{\u0022IN\u0022:[9000702,9000703]}}},\u0022limit\u0022:200}",
+      "requestBodyIsBase64": false,
+      "statusCode": 200,
+      "responseContentType": "application/json; charset=utf-8",
+      "responseBody": "{\u0022changes\u0022:2}",
+      "responseBodyIsBase64": false
+    }
+  ]
+}
