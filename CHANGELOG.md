@@ -11,6 +11,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 - **Upsert sem `create_or_modify_objects` era lento** (#69): fazia um `modify_objects` por pessoa, inclusive para as novas. Agora um `load_objects` por lote separa quem já existe e os novos vão em `create_objects` em lote: 1.000 pessoas novas levam 1 s no iDFace 6.9.12 (antes, ~105 s). Quem já existe continua com um `modify_objects` por pessoa.
 
 ### Added
+- **Cassetes gravados num iDFace real** (#67, #31): firmware 6.9.12, só com dados fictícios, cobrindo objetos de acesso, cartão, upsert pelo fallback e regravação de configuração; o `CassetteRegressionTests` reproduz os quatro.
 - **Avisos no log** ([ADR 0032](docs/adr/0032-revisao-da-api-para-a-1-0.md)): 1014 quando o cliente usa o login e a senha de fábrica (`admin`/`admin`), uma vez por equipamento no processo; 1015 quando `OpenDoorAsync` não descobre se a porta é relé ou SecBox e segue com a ação `door`, que não abre nada num equipamento com SecBox.
 
 ### Changed

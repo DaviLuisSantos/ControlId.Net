@@ -1,6 +1,6 @@
 # 0015. Avaliar Native AOT sem declarar compatibilidade
 
-Status: Aceita (2026-11-13)
+Status: Aceita (2026-11-13); complementada pela [0033](0033-plano-native-aot-e-trimming.md)
 
 ## Contexto
 

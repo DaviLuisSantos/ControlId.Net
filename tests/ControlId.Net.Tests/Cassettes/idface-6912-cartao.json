@@ -1,0 +1,64 @@
+{
+  "entries": [
+    {
+      "method": "POST",
+      "path": "/login.fcgi",
+      "requestBody": "{\u0022login\u0022:\u0022***\u0022,\u0022password\u0022:\u0022***\u0022}",
+      "requestBodyIsBase64": false,
+      "statusCode": 200,
+      "responseContentType": "application/json; charset=utf-8",
+      "responseBody": "{\u0022session\u0022:\u0022***\u0022}",
+      "responseBodyIsBase64": false
+    },
+    {
+      "method": "POST",
+      "path": "/create_objects.fcgi?session=***",
+      "requestBody": "{\u0022object\u0022:\u0022users\u0022,\u0022values\u0022:[{\u0022id\u0022:9000701,\u0022registration\u0022:\u0022K701\u0022,\u0022name\u0022:\u0022Cassete cartao\u0022}]}",
+      "requestBodyIsBase64": false,
+      "statusCode": 200,
+      "responseContentType": "application/json; charset=utf-8",
+      "responseBody": "{\u0022ids\u0022:[9000701]}",
+      "responseBodyIsBase64": false
+    },
+    {
+      "method": "POST",
+      "path": "/create_objects.fcgi?session=***",
+      "requestBody": "{\u0022object\u0022:\u0022cards\u0022,\u0022values\u0022:[{\u0022id\u0022:9000701,\u0022value\u0022:1073741884701,\u0022user_id\u0022:9000701}]}",
+      "requestBodyIsBase64": false,
+      "statusCode": 200,
+      "responseContentType": "application/json; charset=utf-8",
+      "responseBody": "{\u0022ids\u0022:[9000701]}",
+      "responseBodyIsBase64": false
+    },
+    {
+      "method": "POST",
+      "path": "/load_objects.fcgi?session=***",
+      "requestBody": "{\u0022object\u0022:\u0022cards\u0022,\u0022where\u0022:{\u0022cards\u0022:{\u0022user_id\u0022:9000701}}}",
+      "requestBodyIsBase64": false,
+      "statusCode": 200,
+      "responseContentType": "application/json; charset=utf-8",
+      "responseBody": "{\u0022cards\u0022:[{\u0022id\u0022:9000701,\u0022value\u0022:1073741884701,\u0022user_id\u0022:9000701,\u0022secret\u0022:\u0022\u0022}]}",
+      "responseBodyIsBase64": false
+    },
+    {
+      "method": "POST",
+      "path": "/destroy_objects.fcgi?session=***",
+      "requestBody": "{\u0022object\u0022:\u0022cards\u0022,\u0022where\u0022:{\u0022cards\u0022:{\u0022id\u0022:9000701}},\u0022limit\u0022:200}",
+      "requestBodyIsBase64": false,
+      "statusCode": 200,
+      "responseContentType": "application/json; charset=utf-8",
+      "responseBody": "{\u0022changes\u0022:1}",
+      "responseBodyIsBase64": false
+    },
+    {
+      "method": "POST",
+      "path": "/destroy_objects.fcgi?session=***",
+      "requestBody": "{\u0022object\u0022:\u0022users\u0022,\u0022where\u0022:{\u0022users\u0022:{\u0022id\u0022:9000701}},\u0022limit\u0022:200}",
+      "requestBodyIsBase64": false,
+      "statusCode": 200,
+      "responseContentType": "application/json; charset=utf-8",
+      "responseBody": "{\u0022changes\u0022:1}",
+      "responseBodyIsBase64": false
+    }
+  ]
+}

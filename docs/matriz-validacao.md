@@ -16,7 +16,9 @@ documento não acrescenta observações: onde o COBERTURA.md não registra o tes
 - As datas dos registros são **2026-10-13** e **dezembro de 2026** (firmware 6.9.12; **2026-12-03** nas operações
   repetidas nesse dia) e **2026-10-30** (firmware 6.13.1). Um traço (`—`) significa "sem registro", não uma data desconhecida a preencher.
 - O cassete sintético de `tests/ControlId.Net.Tests/Cassettes/` **não** entra nesta matriz como validação: ele é escrito
-  à mão, sem equipamento, e só prova o formato e o fluxo login + `system_information` do cliente.
+  à mão, sem equipamento, e só prova o formato e o fluxo login + `system_information` do cliente. Os cassetes
+  `idface-6912-*` foram gravados num iDFace 6.9.12 em 2026-12-07 (objetos de acesso, cartão, upsert pelo fallback e
+  regravação de configuração).
 
 ## Resumo
 

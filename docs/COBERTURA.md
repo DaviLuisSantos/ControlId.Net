@@ -382,8 +382,9 @@ Tudo aqui é comportamento do pacote; o que foi observado em equipamento fica na
 ## Observado num iDFace real (firmware 6.9.12)
 
 Testado em 2026-10-13 com o pacote chamando o equipamento e com o `ControlId.Net.AspNetCore` recebendo Monitor, Push e
-modo online, e de novo em dezembro de 2026 (leituras e escritas reversíveis; a rodada de escritas ficou incompleta, e o
-que não foi executado continua sem validação). As correções que isso gerou estão no CHANGELOG.
+modo online, e de novo em dezembro de 2026 (leituras e escritas reversíveis; o que ficou de fora está listado abaixo e
+continua sem validação). Em 2026-12-07 foram gravados os cassetes `idface-6912-*` de `tests/ControlId.Net.Tests/Cassettes/`.
+As correções que isso gerou estão no CHANGELOG.
 
 | Assunto | Comportamento |
 | --- | --- |

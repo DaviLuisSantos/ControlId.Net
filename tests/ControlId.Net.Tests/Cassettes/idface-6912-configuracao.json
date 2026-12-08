@@ -1,0 +1,84 @@
+{
+  "entries": [
+    {
+      "method": "POST",
+      "path": "/login.fcgi",
+      "requestBody": "{\u0022login\u0022:\u0022***\u0022,\u0022password\u0022:\u0022***\u0022}",
+      "requestBodyIsBase64": false,
+      "statusCode": 200,
+      "responseContentType": "application/json; charset=utf-8",
+      "responseBody": "{\u0022session\u0022:\u0022***\u0022}",
+      "responseBodyIsBase64": false
+    },
+    {
+      "method": "POST",
+      "path": "/get_configuration.fcgi?session=***",
+      "requestBody": "{\u0022buzzer\u0022:[\u0022audio_message_authorized\u0022,\u0022audio_message_not_authorized\u0022,\u0022audio_message_not_identified\u0022,\u0022audio_message_use_mask\u0022,\u0022audio_message_volume_gain\u0022]}",
+      "requestBodyIsBase64": false,
+      "statusCode": 200,
+      "responseContentType": "application/json; charset=utf-8",
+      "responseBody": "{\u0022buzzer\u0022:{\u0022audio_message_authorized\u0022:\u0022default\u0022,\u0022audio_message_not_authorized\u0022:\u0022default\u0022,\u0022audio_message_not_identified\u0022:\u0022default\u0022,\u0022audio_message_use_mask\u0022:\u0022disabled\u0022,\u0022audio_message_volume_gain\u0022:\u00223\u0022}}",
+      "responseBodyIsBase64": false
+    },
+    {
+      "method": "POST",
+      "path": "/set_configuration.fcgi?session=***",
+      "requestBody": "{\u0022buzzer\u0022:{\u0022audio_message_authorized\u0022:\u0022default\u0022,\u0022audio_message_not_authorized\u0022:\u0022default\u0022,\u0022audio_message_not_identified\u0022:\u0022default\u0022,\u0022audio_message_use_mask\u0022:\u0022disabled\u0022,\u0022audio_message_volume_gain\u0022:\u00223\u0022}}",
+      "requestBodyIsBase64": false,
+      "statusCode": 200,
+      "responseContentType": "application/json; charset=utf-8",
+      "responseBody": "{}",
+      "responseBodyIsBase64": false
+    },
+    {
+      "method": "POST",
+      "path": "/get_configuration.fcgi?session=***",
+      "requestBody": "{\u0022buzzer\u0022:[\u0022audio_message_authorized\u0022,\u0022audio_message_not_authorized\u0022,\u0022audio_message_not_identified\u0022,\u0022audio_message_use_mask\u0022,\u0022audio_message_volume_gain\u0022]}",
+      "requestBodyIsBase64": false,
+      "statusCode": 200,
+      "responseContentType": "application/json; charset=utf-8",
+      "responseBody": "{\u0022buzzer\u0022:{\u0022audio_message_authorized\u0022:\u0022default\u0022,\u0022audio_message_not_authorized\u0022:\u0022default\u0022,\u0022audio_message_not_identified\u0022:\u0022default\u0022,\u0022audio_message_use_mask\u0022:\u0022disabled\u0022,\u0022audio_message_volume_gain\u0022:\u00223\u0022}}",
+      "responseBodyIsBase64": false
+    },
+    {
+      "method": "POST",
+      "path": "/get_configuration.fcgi?session=***",
+      "requestBody": "{\u0022led_white\u0022:[\u0022brightness\u0022]}",
+      "requestBodyIsBase64": false,
+      "statusCode": 200,
+      "responseContentType": "application/json; charset=utf-8",
+      "responseBody": "{\u0022led_white\u0022:{\u0022brightness\u0022:\u0022100\u0022}}",
+      "responseBodyIsBase64": false
+    },
+    {
+      "method": "POST",
+      "path": "/get_configuration.fcgi?session=***",
+      "requestBody": "{\u0022led_white\u0022:[\u0022brightness\u0022]}",
+      "requestBodyIsBase64": false,
+      "statusCode": 200,
+      "responseContentType": "application/json; charset=utf-8",
+      "responseBody": "{\u0022led_white\u0022:{\u0022brightness\u0022:\u0022100\u0022}}",
+      "responseBodyIsBase64": false
+    },
+    {
+      "method": "POST",
+      "path": "/set_configuration.fcgi?session=***",
+      "requestBody": "{\u0022led_white\u0022:{\u0022brightness\u0022:\u0022100\u0022}}",
+      "requestBodyIsBase64": false,
+      "statusCode": 200,
+      "responseContentType": "application/json; charset=utf-8",
+      "responseBody": "{}",
+      "responseBodyIsBase64": false
+    },
+    {
+      "method": "POST",
+      "path": "/get_configuration.fcgi?session=***",
+      "requestBody": "{\u0022led_white\u0022:[\u0022brightness\u0022]}",
+      "requestBodyIsBase64": false,
+      "statusCode": 200,
+      "responseContentType": "application/json; charset=utf-8",
+      "responseBody": "{\u0022led_white\u0022:{\u0022brightness\u0022:\u0022100\u0022}}",
+      "responseBodyIsBase64": false
+    }
+  ]
+}
