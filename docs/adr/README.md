@@ -19,7 +19,7 @@ muda; ela ganha o status "Substituída" (ou "Complementada", quando a nova só a
 | [0012](0012-telemetria-sem-dependencia-do-opentelemetry.md) | Telemetria pelas APIs do .NET, sem depender do OpenTelemetry | Aceita |
 | [0013](0013-novas-tentativas-so-em-leituras.md) | Novas tentativas só em comandos de leitura, desligadas por padrão | Aceita |
 | [0014](0014-manter-alvo-net8.md) | Manter o alvo net8.0 depois do fim do suporte ao .NET 8 | Aceita |
-| [0015](0015-native-aot.md) | Avaliar Native AOT sem declarar compatibilidade | Aceita |
+| [0015](0015-native-aot.md) | Avaliar Native AOT sem declarar compatibilidade | Aceita; complementada pela 0033 |
 | [0016](0016-logs-por-options.md) | Logs pelo ILoggerFactory, escolhido nas options ou no container | Aceita |
 | [0017](0017-circuit-breaker-proprio.md) | Circuit breaker próprio por equipamento | Aceita |
 | [0018](0018-health-check-por-equipamento.md) | Health check por equipamento, com último contato | Aceita |
@@ -37,3 +37,4 @@ muda; ela ganha o status "Substituída" (ou "Complementada", quando a nova só a
 | [0030](0030-versoes-minimas-das-dependencias.md) | Versões mínimas das dependências no netstandard2.0 | Aceita; complementa a 0010 |
 | [0031](0031-sem-camada-result.md) | Sem camada `Result<T>`/`CommandOutcome`; manter as exceções por desfecho | Aceita; complementa a 0026 |
 | [0032](0032-revisao-da-api-para-a-1-0.md) | Revisão da API pública para a 1.0: o que muda e o que fica | Aceita; complementa a 0029 |
+| [0033](0033-plano-native-aot-e-trimming.md) | Plano de Native AOT e trimming | Proposta |
