@@ -18,7 +18,18 @@ internal static class ControlIdJson
     };
 
     /// <summary>Leitura do Monitor: como <see cref="Options"/>, mas aceita <c>""</c> em campos numéricos.</summary>
-    public static readonly JsonSerializerOptions MonitorOptions = new(Options) { Converters = { new EmptyStringNumberConverter() } };
+    public static readonly JsonSerializerOptions MonitorOptions = new(Options)
+    {
+        Converters =
+        {
+            EmptyStringNumberConverter.Int32,
+            EmptyStringNumberConverter.NullableInt32,
+            EmptyStringNumberConverter.Int64,
+            EmptyStringNumberConverter.NullableInt64,
+            EmptyStringNumberConverter.Double,
+            EmptyStringNumberConverter.NullableDouble,
+        },
+    };
 
     public static string Serialize(object? value) =>
         value is null ? "{}" : JsonSerializer.Serialize(value, value.GetType(), Options);
