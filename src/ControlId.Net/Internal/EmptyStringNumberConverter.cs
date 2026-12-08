@@ -9,22 +9,14 @@ namespace ControlId.Internal;
 /// Para os valores do Monitor, que chegam como texto: <c>""</c> num campo numérico (o iDFace manda assim
 /// <c>user_id</c> de rosto não identificado e <c>confidence</c> de cartão) vira <c>null</c>, ou 0 se o campo não for anulável.
 /// </summary>
-internal sealed class EmptyStringNumberConverter : JsonConverterFactory
+internal static class EmptyStringNumberConverter
 {
-    public override bool CanConvert(Type typeToConvert)
-    {
-        var type = Nullable.GetUnderlyingType(typeToConvert) ?? typeToConvert;
-        return type == typeof(int) || type == typeof(long) || type == typeof(double);
-    }
-
-    public override JsonConverter CreateConverter(Type typeToConvert, JsonSerializerOptions options)
-    {
-        var nullable = Nullable.GetUnderlyingType(typeToConvert) is not null;
-        var type = Nullable.GetUnderlyingType(typeToConvert) ?? typeToConvert;
-        return type == typeof(int) ? (nullable ? new NullableInt32Converter() : new Int32Converter())
-            : type == typeof(long) ? (nullable ? new NullableInt64Converter() : new Int64Converter())
-            : nullable ? new NullableDoubleConverter() : new DoubleConverter();
-    }
+    public static JsonConverter<int> Int32 { get; } = new Int32Converter();
+    public static JsonConverter<int?> NullableInt32 { get; } = new NullableInt32Converter();
+    public static JsonConverter<long> Int64 { get; } = new Int64Converter();
+    public static JsonConverter<long?> NullableInt64 { get; } = new NullableInt64Converter();
+    public static JsonConverter<double> Double { get; } = new DoubleConverter();
+    public static JsonConverter<double?> NullableDouble { get; } = new NullableDoubleConverter();
 
     private static int? ReadInt32(Utf8JsonReader reader) => checked((int?)ReadInt64(reader));
 
