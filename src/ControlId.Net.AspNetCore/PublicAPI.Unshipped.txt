@@ -25,3 +25,15 @@ ControlId.AspNetCore.ControlIdOnlineOptions.ParseFormWithoutContentType.get -> b
 ControlId.AspNetCore.ControlIdOnlineOptions.ParseFormWithoutContentType.set -> void
 ControlId.AspNetCore.ControlIdOnlineOptions.UserImageNotFoundStatus.get -> int
 ControlId.AspNetCore.ControlIdOnlineOptions.UserImageNotFoundStatus.set -> void
+ControlId.AspNetCore.ControlIdMonitorOptions.ParseFormWithoutContentType.get -> bool
+ControlId.AspNetCore.ControlIdMonitorOptions.ParseFormWithoutContentType.set -> void
+ControlId.AspNetCore.ControlIdMonitorOptions.InvalidPayloadStatus.get -> int?
+ControlId.AspNetCore.ControlIdMonitorOptions.InvalidPayloadStatus.set -> void
+ControlId.AspNetCore.ControlIdMonitorOptions.MapSingularAlias.get -> bool
+ControlId.AspNetCore.ControlIdMonitorOptions.MapSingularAlias.set -> void
+ControlId.AspNetCore.ControlIdOnlineOptions.TreatInvalidUserImageRequestAsNotFound.get -> bool
+ControlId.AspNetCore.ControlIdOnlineOptions.TreatInvalidUserImageRequestAsNotFound.set -> void
+ControlId.AspNetCore.ControlIdOnlineOptions.EnabledRoutes.get -> System.Collections.Generic.IReadOnlyCollection<string!>?
+ControlId.AspNetCore.ControlIdOnlineOptions.EnabledRoutes.set -> void
+ControlId.AspNetCore.ControlIdOnlineOptions.IdentificationResponseCharset.get -> bool
+ControlId.AspNetCore.ControlIdOnlineOptions.IdentificationResponseCharset.set -> void

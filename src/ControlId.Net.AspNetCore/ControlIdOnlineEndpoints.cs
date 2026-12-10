@@ -60,32 +60,90 @@ public static class ControlIdOnlineEndpointRouteBuilderExtensions
             typeof(IOnlineAccessHandler),
             "Nenhum IOnlineAccessHandler registrado: chame services.AddControlIdOnline(...) antes de MapControlIdOnline().");
 
+        var mapOptions = endpoints.ServiceProvider.GetService<IOptions<ControlIdOnlineOptions>>()?.Value
+            ?? new ControlIdOnlineOptions();
+        var enabled = EnabledRouteSet(mapOptions.EnabledRoutes);
         var group = endpoints.MapGroup("/" + prefix.Trim('/'));
-        foreach (var endpoint in OnlineEvents.IdentificationEndpoints)
+        foreach (var endpoint in OnlineEvents.IdentificationEndpoints.Where(e => enabled is null || enabled.Contains(e)))
         {
             group.MapPost(endpoint + ".fcgi", Measure(context => HandleIdentificationAsync(context, null)));
         }
 
         // Rotas extras (ControlIdOnlineOptions.AdditionalIdentificationRoutes): mesmo tratamento, lidas como new_user_identified.
-        var extraRoutes = (endpoints.ServiceProvider.GetService<IOptions<ControlIdOnlineOptions>>()?.Value
-            ?? new ControlIdOnlineOptions()).AdditionalIdentificationRoutes;
+        var extraRoutes = mapOptions.AdditionalIdentificationRoutes;
         foreach (var route in extraRoutes.Where(r => !string.IsNullOrWhiteSpace(r)).Select(r => r.Trim().Trim('/')).Distinct(StringComparer.Ordinal))
         {
             group.MapPost(route, Measure(context => HandleIdentificationAsync(context, ExtraRouteEvent)));
         }
 
-        foreach (var endpoint in OnlineEvents.EnrollEndpoints)
+        foreach (var endpoint in OnlineEvents.EnrollEndpoints.Where(e => enabled is null || enabled.Contains(e)))
         {
             group.MapPost(endpoint + ".fcgi", Measure(HandleEnrollAsync));
         }
 
-        group.MapPost("new_rex_log.fcgi", Measure(HandleExitButtonAsync));
-        group.MapPost("new_user_enrolled.fcgi", Measure(HandleKioskEnrollmentAsync));
-        group.MapGet("user_get_image.fcgi", Measure(HandleUserImageAsync));
-        group.MapMethods("device_is_alive.fcgi", AliveMethods, Measure(HandleAliveAsync));
-        group.MapMethods("session_is_valid.fcgi", AliveMethods, Measure(HandleSessionValidAsync));
+        if (enabled is null || enabled.Contains("new_rex_log"))
+        {
+            group.MapPost("new_rex_log.fcgi", Measure(HandleExitButtonAsync));
+        }
+
+        if (enabled is null || enabled.Contains("new_user_enrolled"))
+        {
+            group.MapPost("new_user_enrolled.fcgi", Measure(HandleKioskEnrollmentAsync));
+        }
+
+        if (enabled is null || enabled.Contains("user_get_image"))
+        {
+            group.MapGet("user_get_image.fcgi", Measure(HandleUserImageAsync));
+        }
+
+        if (enabled is null || enabled.Contains("device_is_alive"))
+        {
+            group.MapMethods("device_is_alive.fcgi", AliveMethods, Measure(HandleAliveAsync));
+        }
+
+        if (enabled is null || enabled.Contains("session_is_valid"))
+        {
+            group.MapMethods("session_is_valid.fcgi", AliveMethods, Measure(HandleSessionValidAsync));
+        }
+
         CallbackGuard.AddRouteState(group);
         return group;
+    }
+
+    private static readonly string[] FixedRoutes =
+    {
+        "new_rex_log", "new_user_enrolled", "user_get_image", "device_is_alive", "session_is_valid",
+    };
+
+    /// <summary>Conjunto de <c>EnabledRoutes</c> normalizado (sem <c>.fcgi</c>, sem caixa); <see langword="null"/> = todas.</summary>
+    private static HashSet<string>? EnabledRouteSet(IReadOnlyCollection<string>? names)
+    {
+        if (names is null)
+        {
+            return null;
+        }
+
+        var known = new HashSet<string>(
+            OnlineEvents.IdentificationEndpoints.Concat(OnlineEvents.EnrollEndpoints).Concat(FixedRoutes), StringComparer.OrdinalIgnoreCase);
+        var set = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        foreach (var raw in names)
+        {
+            var name = (raw ?? string.Empty).Trim().Trim('/');
+            if (name.EndsWith(".fcgi", StringComparison.OrdinalIgnoreCase))
+            {
+                name = name.Substring(0, name.Length - ".fcgi".Length);
+            }
+
+            if (!known.Contains(name))
+            {
+                throw new InvalidOperationException(
+                    $"ControlIdOnlineOptions.EnabledRoutes: rota desconhecida '{raw}'. Nomes válidos: {string.Join(", ", known.OrderBy(n => n, StringComparer.Ordinal))}.");
+            }
+
+            set.Add(name);
+        }
+
+        return set;
     }
 
     // O firmware chama esses dois endpoints em GET ou POST; as duas formas seguem a mesma regra de token.
@@ -269,30 +327,6 @@ public static class ControlIdOnlineEndpointRouteBuilderExtensions
         }
     }
 
-    /// <summary>Texto ASCII imprimível com pelo menos um <c>campo=valor</c>: o que um formulário urlencoded parece.</summary>
-    private static bool LooksLikeForm(byte[] bytes)
-    {
-        if (bytes.Length == 0)
-        {
-            return false;
-        }
-
-        var hasPair = false;
-        foreach (var b in bytes)
-        {
-            if (b == (byte)'=')
-            {
-                hasPair = true;
-            }
-            else if ((b < 0x20 || b > 0x7E) && b != (byte)'\r' && b != (byte)'\n')
-            {
-                return false;
-            }
-        }
-
-        return hasPair;
-    }
-
     private static async Task<OnlineIdentificationEvent?> ParseIdentificationAsync(
         HttpContext context, string endpoint, byte[] bytes, ControlIdOnlineOptions options)
     {
@@ -300,7 +334,7 @@ public static class ControlIdOnlineEndpointRouteBuilderExtensions
         byte[]? body = null;
         if (options.ParseFormWithoutContentType
             && string.IsNullOrWhiteSpace(context.Request.ContentType)
-            && LooksLikeForm(bytes))
+            && MonitorForm.LooksLikeForm(bytes))
         {
             context.Request.ContentType = "application/x-www-form-urlencoded";
         }
@@ -389,7 +423,9 @@ public static class ControlIdOnlineEndpointRouteBuilderExtensions
     private static async Task WriteAuthorizationAsync(HttpContext context, OnlineAuthorization authorization)
     {
         context.Response.StatusCode = StatusCodes.Status200OK;
-        context.Response.ContentType = "application/json";
+        context.Response.ContentType = GetOnlineOptions(context).IdentificationResponseCharset
+            ? "application/json; charset=utf-8"
+            : "application/json";
         await context.Response.WriteAsync(authorization.ToResponseJson(), Encoding.UTF8, context.RequestAborted).ConfigureAwait(false);
     }
 
@@ -610,7 +646,9 @@ public static class ControlIdOnlineEndpointRouteBuilderExtensions
         Touch(context, deviceId);
         if (!long.TryParse(context.Request.Query["user_id"], NumberStyles.Integer, CultureInfo.InvariantCulture, out var userId))
         {
-            context.Response.StatusCode = StatusCodes.Status400BadRequest;
+            context.Response.StatusCode = GetOnlineOptions(context).TreatInvalidUserImageRequestAsNotFound
+                ? GetOnlineOptions(context).UserImageNotFoundStatus
+                : StatusCodes.Status400BadRequest;
             return;
         }
 

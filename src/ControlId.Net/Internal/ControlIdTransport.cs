@@ -189,7 +189,11 @@ internal sealed class ControlIdTransport : IDisposable
     public void UpdateCredentials(string login, string password) => _credentials = new Credentials(login, password);
 
     /// <summary>Envia um comando e desserializa a resposta JSON.</summary>
-    public async Task<T> PostAsync<T>(string endpoint, object? body, CancellationToken cancellationToken, string? extraQuery = null)
+    public async Task<T> PostAsync<T>(string endpoint, object? body, CancellationToken cancellationToken, string? extraQuery = null) =>
+        (await PostWithTextAsync<T>(endpoint, body, cancellationToken, extraQuery).ConfigureAwait(false)).Value;
+
+    /// <summary>Como <see cref="PostAsync{T}"/>, mas devolve também o texto recebido (para o chamador validar o formato).</summary>
+    public async Task<(T Value, string Text)> PostWithTextAsync<T>(string endpoint, object? body, CancellationToken cancellationToken, string? extraQuery = null)
     {
         var text = await PostRawAsync(endpoint, body, cancellationToken, extraQuery).ConfigureAwait(false);
         if (!IsJson(text))
@@ -203,7 +207,7 @@ internal sealed class ControlIdTransport : IDisposable
 
         try
         {
-            return ControlIdJson.Deserialize<T>(text);
+            return (ControlIdJson.Deserialize<T>(text), text);
         }
         catch (JsonException ex)
         {
@@ -211,11 +215,48 @@ internal sealed class ControlIdTransport : IDisposable
         }
     }
 
+    /// <summary>Corpo que vai para <see cref="ControlIdUnexpectedResponseException.ResponseBody"/>, conforme <see cref="ExceptionResponseBody"/>.</summary>
+    public string CaptureUnexpectedBody(string text) =>
+        _options.ExceptionResponseBody == ExceptionResponseBody.None ? string.Empty : text;
+
     /// <summary>Envia um comando e devolve o corpo da resposta como texto (ex.: AFD).</summary>
     public async Task<string> PostRawAsync(string endpoint, object? body, CancellationToken cancellationToken, string? extraQuery = null, bool requiresSession = true)
     {
         using var response = await SendCommandAsync(HttpMethod.Post, endpoint, () => JsonContent(body), extraQuery, requiresSession, cancellationToken).ConfigureAwait(false);
-        return await ReadAsStringAsync(response, cancellationToken).ConfigureAwait(false);
+        var text = await ReadAsStringAsync(response, cancellationToken).ConfigureAwait(false);
+        if (_options.ThrowOnErrorInSuccessBody)
+        {
+            ThrowIfErrorInSuccessBody(response, endpoint, text);
+        }
+
+        return text;
+    }
+
+    /// <summary>
+    /// 2xx com <c>{"error":"..."}</c> no corpo (<see cref="ControlIdDeviceOptions.ThrowOnErrorInSuccessBody"/>). Só objetos
+    /// JSON com <c>error</c> em texto não vazio; qualquer outro corpo (lista, texto, AFD) passa.
+    /// </summary>
+    private void ThrowIfErrorInSuccessBody(HttpResponseMessage response, string endpoint, string text)
+    {
+        if (text.IndexOf("\"error\"", StringComparison.Ordinal) < 0 || !text.TrimStart().StartsWith("{", StringComparison.Ordinal))
+        {
+            return;
+        }
+
+        var error = ParseDeviceError(text);
+        if (string.IsNullOrEmpty(error?.Error))
+        {
+            return;
+        }
+
+        var command = Telemetry.CommandName(endpoint);
+        Log.DeviceError(_logger, _device, command, (int)response.StatusCode, error!.Code, error.Error);
+        throw new ControlIdDeviceErrorException(
+            $"'{endpoint}' respondeu HTTP {(int)response.StatusCode} com erro no corpo: {error.Error}",
+            response.StatusCode,
+            error.Code,
+            error.Error,
+            Capture(text));
     }
 
     /// <summary>POST com corpo JSON; devolve a resposta em bytes e o charset declarado (se houver), para o chamador decodificar.</summary>

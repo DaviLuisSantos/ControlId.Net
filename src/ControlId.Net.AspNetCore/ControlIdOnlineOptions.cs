@@ -79,6 +79,30 @@ public sealed class ControlIdOnlineOptions
     }
 
     /// <summary>
+    /// Quando <see langword="true"/>, <c>GET user_get_image</c> com <c>user_id</c> ausente ou não numérico responde com o
+    /// <see cref="UserImageNotFoundStatus"/> (como se não houvesse foto) em vez de 400. Padrão: <see langword="false"/> (400).
+    /// </summary>
+    public bool TreatInvalidUserImageRequestAsNotFound { get; set; }
+
+    /// <summary>
+    /// Nomes das rotas que <c>MapControlIdOnline</c> mapeia, sem o <c>.fcgi</c> (ex.: <c>"new_user_identified"</c>,
+    /// <c>"new_card"</c>, <c>"new_rex_log"</c>, <c>"user_get_image"</c>, <c>"device_is_alive"</c>, <c>"session_is_valid"</c>;
+    /// também os de cadastro remoto, como <c>"card_create"</c>, e <c>"new_user_enrolled"</c>). Uma rota que não está na lista
+    /// não é mapeada e responde 404, para quem não atende a rota. <see langword="null"/> (padrão) mapeia todas. As
+    /// <see cref="AdditionalIdentificationRoutes"/> não dependem desta lista. Lida uma vez, na chamada de
+    /// <c>MapControlIdOnline</c>, que lança <see cref="InvalidOperationException"/> se um nome não existir.
+    /// </summary>
+    public IReadOnlyCollection<string>? EnabledRoutes { get; set; }
+
+    /// <summary>
+    /// Quando <see langword="true"/>, a resposta de identificação leva <c>Content-Type: application/json; charset=utf-8</c>
+    /// em vez de <c>application/json</c> (o mesmo que <c>Results.Content</c> do ASP.NET envia). Padrão:
+    /// <see langword="false"/>. As chaves do JSON saem sempre na ordem <c>event</c>, <c>user_id</c>, <c>user_name</c>,
+    /// <c>user_image</c>, <c>user_image_hash</c>, <c>portal_id</c>, <c>actions</c>, <c>duress</c>, <c>message</c>.
+    /// </summary>
+    public bool IdentificationResponseCharset { get; set; }
+
+    /// <summary>
     /// Quando não nulo, <c>GET device_is_alive</c> responde 200 com este texto (<c>text/plain</c>) em vez de um corpo vazio.
     /// O POST segue vazio. Padrão <see langword="null"/>.
     /// </summary>

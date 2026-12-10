@@ -77,7 +77,9 @@ public static class ControlIdEndpointRouteBuilderExtensions
         var group = endpoints.MapGroup("/");
         var handler = CallbackTelemetry.Measure(CallbackTelemetry.Monitor, HandleMonitorAsync);
         group.MapPost(trimmed + "/{endpoint}", handler);
-        if (trimmed.EndsWith("notifications", StringComparison.Ordinal))
+        var mapSingular = (endpoints.ServiceProvider.GetService<IOptions<ControlIdMonitorOptions>>()?.Value
+            ?? new ControlIdMonitorOptions()).MapSingularAlias;
+        if (mapSingular && trimmed.EndsWith("notifications", StringComparison.Ordinal))
         {
             group.MapPost(trimmed.Substring(0, trimmed.Length - 1) + "/{endpoint}", handler);
         }
@@ -191,7 +193,12 @@ public static class ControlIdEndpointRouteBuilderExtensions
         try
         {
             var text = CallbackBody.ToText(bytes);
-            if (monitorOptions.AcceptForm && MonitorForm.IsForm(context.Request.ContentType))
+            var contentType = context.Request.ContentType;
+            if (monitorOptions.AcceptForm
+                && (MonitorForm.IsForm(contentType)
+                    || (monitorOptions.ParseFormWithoutContentType
+                        && string.IsNullOrWhiteSpace(contentType)
+                        && MonitorForm.LooksLikeForm(bytes))))
             {
                 text = MonitorForm.ToJson(text);
             }
@@ -212,7 +219,15 @@ public static class ControlIdEndpointRouteBuilderExtensions
                 }
 
                 Log.InvalidMonitorNotification(GetLogger(context), ex, endpoint);
-                context.Response.StatusCode = StatusCodes.Status400BadRequest;
+                if (monitorOptions.InvalidPayloadStatus is { } invalidStatus)
+                {
+                    await NotifySinkFailureAsync(context, ex).ConfigureAwait(false);
+                    context.Response.StatusCode = invalidStatus;
+                }
+                else
+                {
+                    context.Response.StatusCode = StatusCodes.Status400BadRequest;
+                }
             }
 
             return;
