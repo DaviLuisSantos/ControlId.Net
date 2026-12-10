@@ -63,7 +63,15 @@ public static class ControlIdOnlineEndpointRouteBuilderExtensions
         var group = endpoints.MapGroup("/" + prefix.Trim('/'));
         foreach (var endpoint in OnlineEvents.IdentificationEndpoints)
         {
-            group.MapPost(endpoint + ".fcgi", Measure(HandleIdentificationAsync));
+            group.MapPost(endpoint + ".fcgi", Measure(context => HandleIdentificationAsync(context, null)));
+        }
+
+        // Rotas extras (ControlIdOnlineOptions.AdditionalIdentificationRoutes): mesmo tratamento, lidas como new_user_identified.
+        var extraRoutes = (endpoints.ServiceProvider.GetService<IOptions<ControlIdOnlineOptions>>()?.Value
+            ?? new ControlIdOnlineOptions()).AdditionalIdentificationRoutes;
+        foreach (var route in extraRoutes.Where(r => !string.IsNullOrWhiteSpace(r)).Select(r => r.Trim().Trim('/')).Distinct(StringComparer.Ordinal))
+        {
+            group.MapPost(route, Measure(context => HandleIdentificationAsync(context, ExtraRouteEvent)));
         }
 
         foreach (var endpoint in OnlineEvents.EnrollEndpoints)
@@ -83,18 +91,41 @@ public static class ControlIdOnlineEndpointRouteBuilderExtensions
     // O firmware chama esses dois endpoints em GET ou POST; as duas formas seguem a mesma regra de token.
     private static readonly string[] AliveMethods = { "GET", "POST" };
 
-    private static RequestDelegate Measure(RequestDelegate handler) => CallbackTelemetry.Measure(CallbackTelemetry.Online, handler);
+    // Nome com que as rotas extras são lidas (ControlIdOnlineOptions.AdditionalIdentificationRoutes).
+    private const string ExtraRouteEvent = "new_user_identified";
 
-    private static Task HandleAliveAsync(HttpContext context)
+    private static RequestDelegate Measure(RequestDelegate handler) =>
+        CallbackTelemetry.Measure(CallbackTelemetry.Online, context =>
+        {
+            if (GetOnlineOptions(context).NoCacheHeaders)
+            {
+                var headers = context.Response.Headers;
+                headers.CacheControl = "no-store";
+
+                // Connection é proibido em HTTP/2 e HTTP/3.
+                if (HttpProtocol.IsHttp10(context.Request.Protocol) || HttpProtocol.IsHttp11(context.Request.Protocol))
+                {
+                    headers.Connection = "close";
+                }
+            }
+
+            return handler(context);
+        });
+
+    private static async Task HandleAliveAsync(HttpContext context)
     {
         var deviceId = QueryDeviceId(context);
         if (CallbackGuard.Authorize(context, deviceId, LoggerCategory) && CallbackGuard.IsKnownDevice(context, deviceId, LoggerCategory))
         {
             Touch(context, deviceId);
             context.Response.StatusCode = StatusCodes.Status200OK;
+            var body = GetOnlineOptions(context).DeviceIsAliveGetBody;
+            if (body is not null && HttpMethods.IsGet(context.Request.Method))
+            {
+                context.Response.ContentType = "text/plain";
+                await context.Response.WriteAsync(body, context.RequestAborted).ConfigureAwait(false);
+            }
         }
-
-        return Task.CompletedTask;
     }
 
     private static async Task HandleSessionValidAsync(HttpContext context)
@@ -123,9 +154,9 @@ public static class ControlIdOnlineEndpointRouteBuilderExtensions
         }
     }
 
-    private static async Task HandleIdentificationAsync(HttpContext context)
+    private static async Task HandleIdentificationAsync(HttpContext context, string? parseAs)
     {
-        var endpoint = context.Request.Path.Value ?? string.Empty;
+        var endpoint = parseAs ?? context.Request.Path.Value ?? string.Empty;
         var queryDeviceId = QueryDeviceId(context);
 
         // Token único ou rota anônima/fechada: decide antes de ler o corpo. Token por equipamento: o device_id pode estar no formulário.
@@ -149,7 +180,7 @@ public static class ControlIdOnlineEndpointRouteBuilderExtensions
         Exception? parseError = null;
         try
         {
-            identification = await ParseIdentificationAsync(context, endpoint, bytes).ConfigureAwait(false);
+            identification = await ParseIdentificationAsync(context, endpoint, bytes, options).ConfigureAwait(false);
         }
         catch (Exception ex) when (ex is not OperationCanceledException)
         {
@@ -171,6 +202,7 @@ public static class ControlIdOnlineEndpointRouteBuilderExtensions
                 context, ControlIdCallbackKind.Online, queryDeviceId, bytes).ConfigureAwait(false);
 
             Touch(context, queryDeviceId);
+            await NotifyFailureAsync(context, parseError).ConfigureAwait(false);
             await WriteFallbackAsync(context, options, CallbackTelemetry.FallbackException, parseError, queryDeviceId).ConfigureAwait(false);
             return;
         }
@@ -196,6 +228,8 @@ public static class ControlIdOnlineEndpointRouteBuilderExtensions
         var (authorization, reason, error) = await DecideAsync(context, identification, options).ConfigureAwait(false);
         if (authorization is null)
         {
+            // Só a exceção do handler é falha; null e prazo vencido são fallback sem exceção.
+            await NotifyFailureAsync(context, reason == CallbackTelemetry.FallbackException ? error : null).ConfigureAwait(false);
             await WriteFallbackAsync(context, options, reason!, error, identification.DeviceId).ConfigureAwait(false);
             return;
         }
@@ -203,10 +237,74 @@ public static class ControlIdOnlineEndpointRouteBuilderExtensions
         await WriteAuthorizationAsync(context, authorization).ConfigureAwait(false);
     }
 
-    private static async Task<OnlineIdentificationEvent?> ParseIdentificationAsync(HttpContext context, string endpoint, byte[] bytes)
+    /// <summary>
+    /// Entrega ao <see cref="IControlIdRawCallbackSink"/> (se houver) uma falha que a rota tratou sozinha, pois não escapa
+    /// para o <c>RawCallbackMiddleware</c>, que só vê as exceções que escapam. Falha do próprio sink é só registrada.
+    /// </summary>
+    private static async Task NotifyFailureAsync(HttpContext context, Exception? error)
+    {
+        if (error is null)
+        {
+            return;
+        }
+
+        var sink = context.RequestServices.GetService<IControlIdRawCallbackSink>();
+        var request = RawCallbackMiddleware.GetRequest(context);
+        if (sink is null || request is null)
+        {
+            return;
+        }
+
+        try
+        {
+            await (sink.OnFailedAsync(request, error, context.RequestAborted) ?? Task.CompletedTask).ConfigureAwait(false);
+        }
+        catch (OperationCanceledException) when (context.RequestAborted.IsCancellationRequested)
+        {
+            throw;
+        }
+        catch (Exception sinkEx)
+        {
+            Log.RawCallbackSinkFailedOnHandledFailure(GetLogger(context), sinkEx, sink.GetType().FullName ?? sink.GetType().Name, request.Path);
+        }
+    }
+
+    /// <summary>Texto ASCII imprimível com pelo menos um <c>campo=valor</c>: o que um formulário urlencoded parece.</summary>
+    private static bool LooksLikeForm(byte[] bytes)
+    {
+        if (bytes.Length == 0)
+        {
+            return false;
+        }
+
+        var hasPair = false;
+        foreach (var b in bytes)
+        {
+            if (b == (byte)'=')
+            {
+                hasPair = true;
+            }
+            else if ((b < 0x20 || b > 0x7E) && b != (byte)'\r' && b != (byte)'\n')
+            {
+                return false;
+            }
+        }
+
+        return hasPair;
+    }
+
+    private static async Task<OnlineIdentificationEvent?> ParseIdentificationAsync(
+        HttpContext context, string endpoint, byte[] bytes, ControlIdOnlineOptions options)
     {
         var values = context.Request.Query.Select(q => new KeyValuePair<string, string>(q.Key, q.Value.ToString())).ToList();
         byte[]? body = null;
+        if (options.ParseFormWithoutContentType
+            && string.IsNullOrWhiteSpace(context.Request.ContentType)
+            && LooksLikeForm(bytes))
+        {
+            context.Request.ContentType = "application/x-www-form-urlencoded";
+        }
+
         if (context.Request.HasFormContentType)
         {
             // O corpo já foi lido com limite; o formulário é interpretado a partir da cópia em memória.
@@ -220,7 +318,7 @@ public static class ControlIdOnlineEndpointRouteBuilderExtensions
             body = bytes;
         }
 
-        return OnlineEvents.Parse(endpoint, values, body);
+        return OnlineEvents.Parse(endpoint, values, body, CallbackBody.ToText(bytes));
     }
 
     /// <summary>
@@ -521,7 +619,7 @@ public static class ControlIdOnlineEndpointRouteBuilderExtensions
             CallbackTelemetry.Online, () => handler.GetUserImageAsync(userId, context.RequestAborted)).ConfigureAwait(false);
         if (image is null || image.Length == 0)
         {
-            context.Response.StatusCode = StatusCodes.Status404NotFound;
+            context.Response.StatusCode = GetOnlineOptions(context).UserImageNotFoundStatus;
             return;
         }
 

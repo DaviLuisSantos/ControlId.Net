@@ -192,6 +192,15 @@ internal sealed class ControlIdTransport : IDisposable
     public async Task<T> PostAsync<T>(string endpoint, object? body, CancellationToken cancellationToken, string? extraQuery = null)
     {
         var text = await PostRawAsync(endpoint, body, cancellationToken, extraQuery).ConfigureAwait(false);
+        if (!IsJson(text))
+        {
+            // 2xx com HTML ou outro texto: quem respondeu não é um equipamento Control iD (ou não é a API dele).
+            throw new ControlIdUnexpectedResponseException(
+                $"'{endpoint}' respondeu com algo que não é JSON; o endereço pode não ser de um equipamento Control iD.",
+                HttpStatusCode.OK,
+                _options.ExceptionResponseBody == ExceptionResponseBody.None ? string.Empty : text);
+        }
+
         try
         {
             return ControlIdJson.Deserialize<T>(text);
@@ -321,7 +330,14 @@ internal sealed class ControlIdTransport : IDisposable
                 continue;
             }
 
-            if (response.StatusCode == HttpStatusCode.Unauthorized && requiresSession && !relogged)
+            // Sessão expirada avisada pelo corpo ({"error":"Invalid session"}, em 200 ou 400), não só pelo 401.
+            var sessionExpired = response.StatusCode == HttpStatusCode.Unauthorized;
+            if (!sessionExpired && requiresSession && !relogged)
+            {
+                sessionExpired = await BodyReportsInvalidSessionAsync(response, completion, cancellationToken).ConfigureAwait(false);
+            }
+
+            if (sessionExpired && requiresSession && !relogged)
             {
                 // Sessão expirou ou o equipamento reiniciou: descarta e tenta de novo com login novo.
                 Discard(response, completion);
@@ -354,6 +370,65 @@ internal sealed class ControlIdTransport : IDisposable
             }
 
             return response;
+        }
+    }
+
+    // Maior corpo (bytes) olhado em busca de {"error":"...session..."}; respostas maiores não são erro de sessão.
+    private const int SessionErrorBodyLimit = 4096;
+
+    /// <summary>
+    /// A resposta é um JSON de erro cujo <c>error</c> menciona "session" (ex.: <c>{"error":"Invalid session"}</c>)? Só olha
+    /// corpos pequenos que começam com <c>{</c>, então imagens, AFD e listas grandes não são lidos nem interpretados.
+    /// Em stream (<see cref="HttpCompletionOption.ResponseHeadersRead"/>) só olha respostas de erro: o corpo de um sucesso
+    /// vai para quem consome o stream.
+    /// </summary>
+    private static async Task<bool> BodyReportsInvalidSessionAsync(HttpResponseMessage response, HttpCompletionOption completion, CancellationToken cancellationToken)
+    {
+        if (completion == HttpCompletionOption.ResponseHeadersRead && response.IsSuccessStatusCode)
+        {
+            return false;
+        }
+
+        var content = response.Content;
+        if (content is null)
+        {
+            return false;
+        }
+
+        var length = content.Headers.ContentLength;
+        if (length is 0 or > SessionErrorBodyLimit)
+        {
+            return false;
+        }
+
+        var bytes = await ReadAsByteArrayAsync(response, cancellationToken).ConfigureAwait(false);
+        if (bytes.Length == 0 || bytes.Length > SessionErrorBodyLimit)
+        {
+            return false;
+        }
+
+        var first = 0;
+        while (first < bytes.Length && (bytes[first] is (byte)' ' or (byte)'\t' or (byte)'\r' or (byte)'\n'))
+        {
+            first++;
+        }
+
+        if (first >= bytes.Length || bytes[first] != (byte)'{')
+        {
+            return false;
+        }
+
+        try
+        {
+            using var document = JsonDocument.Parse(bytes);
+            return document.RootElement.ValueKind == JsonValueKind.Object
+                && document.RootElement.TryGetProperty("error", out var error)
+                && error.ValueKind == JsonValueKind.String
+                && Mentions(error.GetString(), "session");
+        }
+        catch (JsonException)
+        {
+            return false;
         }
     }
 
@@ -686,6 +761,25 @@ internal sealed class ControlIdTransport : IDisposable
         }
 
         throw new ControlIdDeviceErrorException(message, response.StatusCode, deviceCode, deviceMessage, Capture(body));
+    }
+
+    // Corpo vazio vale como "{}" (ControlIdJson.Deserialize); o resto precisa ser JSON bem formado.
+    private static bool IsJson(string text)
+    {
+        if (string.IsNullOrWhiteSpace(text))
+        {
+            return true;
+        }
+
+        try
+        {
+            using var document = JsonDocument.Parse(text);
+            return true;
+        }
+        catch (JsonException)
+        {
+            return false;
+        }
     }
 
     private static bool Mentions(string? text, string fragment) =>

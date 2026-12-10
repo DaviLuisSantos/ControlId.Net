@@ -44,6 +44,23 @@ public sealed class ControlIdOutcomeUnknownException : ControlIdException
     public bool TimedOut { get; }
 }
 
+/// <summary>
+/// O equipamento respondeu com sucesso (2xx), mas o corpo não é o JSON esperado (por exemplo, uma página HTML). Em geral o
+/// endereço não é de um equipamento Control iD (outro servidor, proxy ou portal) ou o firmware respondeu fora do contrato.
+/// </summary>
+public sealed class ControlIdUnexpectedResponseException : ControlIdException
+{
+    /// <summary>Cria a exceção.</summary>
+    public ControlIdUnexpectedResponseException(string message, HttpStatusCode? statusCode, string responseBody, Exception? innerException = null)
+        : base(message, statusCode, null, responseBody, innerException)
+    {
+        ResponseBody = responseBody ?? string.Empty;
+    }
+
+    /// <summary>Corpo recebido, como veio (vazio só com <see cref="ExceptionResponseBody.None"/>).</summary>
+    public new string ResponseBody { get; }
+}
+
 /// <summary>O equipamento respondeu com erro.</summary>
 public class ControlIdDeviceErrorException : ControlIdException
 {

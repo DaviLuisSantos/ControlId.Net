@@ -79,4 +79,22 @@ internal static partial class Log
         Level = LogLevel.Error,
         Message = "IControlIdCallbackObserver {ObserverType} passou do prazo {Timeout} na rota {Route}; a resposta segue.")]
     public static partial void CallbackObserverTimedOut(ILogger logger, string observerType, string route, TimeSpan timeout);
+
+    [LoggerMessage(
+        EventId = 2017,
+        Level = LogLevel.Error,
+        Message = "IControlIdRawCallbackSink {SinkType} falhou em OnReceivedAsync na rota {Path}; a resposta segue.")]
+    public static partial void RawCallbackSinkReceivedFailed(ILogger logger, Exception exception, string sinkType, string path);
+
+    [LoggerMessage(
+        EventId = 2018,
+        Level = LogLevel.Error,
+        Message = "IControlIdRawCallbackSink {SinkType} falhou em OnFailedAsync na rota {Path}; a exceção original segue.")]
+    public static partial void RawCallbackSinkFailedFailed(ILogger logger, Exception exception, string sinkType, string path);
+
+    [LoggerMessage(
+        EventId = 2030,
+        Level = LogLevel.Error,
+        Message = "IControlIdRawCallbackSink {SinkType} falhou em OnFailedAsync na rota {Path}; a resposta segue.")]
+    public static partial void RawCallbackSinkFailedOnHandledFailure(ILogger logger, Exception exception, string sinkType, string path);
 }

@@ -70,7 +70,7 @@ public class ResponseBodyOptionTests
     }
 
     [Theory]
-    [InlineData(ExceptionResponseBody.ErrorOnly, false)]
+    [InlineData(ExceptionResponseBody.ErrorOnly, true)]
     [InlineData(ExceptionResponseBody.Full, true)]
     [InlineData(ExceptionResponseBody.None, false)]
     public async Task Invalid_success_body(ExceptionResponseBody mode, bool kept)
@@ -78,10 +78,10 @@ public class ResponseBodyOptionTests
         var device = Device().OnJson("load_objects.fcgi", Html);
         using var transport = new ControlIdTransport(Options(mode), device.CreateClient());
 
-        var error = await Assert.ThrowsAsync<ControlIdException>(() => transport.PostAsync<JsonElement>("load_objects.fcgi", null, CancellationToken.None));
+        var error = await Assert.ThrowsAsync<ControlIdUnexpectedResponseException>(() => transport.PostAsync<JsonElement>("load_objects.fcgi", null, CancellationToken.None));
 
-        Assert.Equal(kept ? Html : null, error.ResponseBody);
-        Assert.IsAssignableFrom<JsonException>(error.InnerException);
+        // 2xx que não é JSON: o corpo é o diagnóstico (só None o omite) e nunca é null.
+        Assert.Equal(kept ? Html : string.Empty, error.ResponseBody);
     }
 
     [Theory]
