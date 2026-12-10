@@ -4,6 +4,8 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 
 ## [Unreleased]
 
+## [0.12.0-alpha.2] - 2026-12-10
+
 ### Fixed
 - **`EnrollAndWaitAsync` voltava antes do fim do cadastro facial** (#69): no iDFace 6.9.12 o `enroller_state` fica em `ENROLL_FACE_STATE` com `biometry_sate` = `NOT_ENROLLING`, e só o segundo era olhado. `EnrollerState.IsEnrolling` agora considera os dois, e a espera vai até o `NORMAL_STATE` ou o prazo.
 - **Criar usuário sem `Registration`** (#69): o iDFace 6.9.12 recusa o campo ausente (`NOT NULL constraint failed: users.registration`), o que derrubava `CreateUserAsync`, `CreateObjectsAsync("users", ...)`, o upsert, `PushCommand.CreateObjects` e `SyncUsersAsync` com pessoa sem matrícula. A criação envia `""` quando o campo falta; um modify nunca envia matrícula que o chamador não informou. O simulador passou a recusar do mesmo jeito.
@@ -362,7 +364,8 @@ Cobertura completa da documentação pública da API de acesso (veja [docs/COBER
 - `RepClient.GetAfdFileFromNsrAsync`/`GetAfdFileFromDateAsync`/`GetAfdFileAsync` devolvem o AFD interpretado.
 - `RepClient` (REP iDClass): about, informações do sistema, data/hora, usuários (PIS/CPF) e download de AFD (incluindo modo Portaria 671).
 
-[Unreleased]: https://github.com/DaviLuisSantos/ControlId.Net/compare/v0.11.0-alpha.1...HEAD
+[Unreleased]: https://github.com/DaviLuisSantos/ControlId.Net/compare/v0.12.0-alpha.2...HEAD
+[0.12.0-alpha.2]: https://github.com/DaviLuisSantos/ControlId.Net/compare/v0.11.0-alpha.1...v0.12.0-alpha.2
 [0.11.0-alpha.1]: https://github.com/DaviLuisSantos/ControlId.Net/compare/v0.10.0-alpha.1...v0.11.0-alpha.1
 [0.10.0-alpha.1]: https://github.com/DaviLuisSantos/ControlId.Net/compare/v0.9.0-alpha.1...v0.10.0-alpha.1
 [0.9.0-alpha.1]: https://github.com/DaviLuisSantos/ControlId.Net/compare/v0.8.0-alpha.1...v0.9.0-alpha.1
