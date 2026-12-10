@@ -4,6 +4,8 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 
 ## [Unreleased]
 
+## [0.12.0-alpha.2] - 2026-12-10
+
 ### Fixed
 - **`EnrollAndWaitAsync` voltava antes do fim do cadastro facial** (#69): no iDFace 6.9.12 o `enroller_state` fica em `ENROLL_FACE_STATE` com `biometry_sate` = `NOT_ENROLLING`, e só o segundo era olhado. `EnrollerState.IsEnrolling` agora considera os dois, e a espera vai até o `NORMAL_STATE` ou o prazo.
 - **Criar usuário sem `Registration`** (#69): o iDFace 6.9.12 recusa o campo ausente (`NOT NULL constraint failed: users.registration`), o que derrubava `CreateUserAsync`, `CreateObjectsAsync("users", ...)`, o upsert, `PushCommand.CreateObjects` e `SyncUsersAsync` com pessoa sem matrícula. A criação envia `""` quando o campo falta; um modify nunca envia matrícula que o chamador não informou. O simulador passou a recusar do mesmo jeito.
@@ -11,10 +13,22 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 - **Upsert sem `create_or_modify_objects` era lento** (#69): fazia um `modify_objects` por pessoa, inclusive para as novas. Agora um `load_objects` por lote separa quem já existe e os novos vão em `create_objects` em lote: 1.000 pessoas novas levam 1 s no iDFace 6.9.12 (antes, ~105 s). Quem já existe continua com um `modify_objects` por pessoa.
 
 ### Added
+- **Gancho do corpo bruto** (`IControlIdRawCallbackSink`, `ControlIdRawRequest`, `AddControlIdRawCallbackSink<T>()`): recebe todo callback das rotas do pacote (Push, Monitor, Online) antes da autenticação, do limite de tamanho e do `Parse`, com os bytes exatos do corpo (sem máscara). `OnFailedAsync` é chamado quando o pipeline lança exceção. Há um só sink; sem ele nada muda.
+- **Online** (`OnlineIdentificationEvent.RawBody`): o corpo bruto da identificação. `IControlIdRawCallbackSink.OnFailedAsync` também é chamado quando o handler lança exceção e quando o corpo é ilegível. `ControlIdOnlineOptions` ganhou: `DecisionTimeout` aceita `Timeout.InfiniteTimeSpan`; `ParseFormWithoutContentType`; `AdditionalIdentificationRoutes`; `NoCacheHeaders`; `UserImageNotFoundStatus` (padrão 404); `DeviceIsAliveGetBody`.
+- **Monitor** (`ControlIdMonitorOptions`): `AcceptForm` (padrão `false`) aceita notificações `application/x-www-form-urlencoded` além de JSON; `AlwaysOk` (padrão `false`) responde 200 com corpo vazio quando um `IMonitorNotificationHandler` lança e chama `OnFailedAsync` do sink. Os padrões mantêm o comportamento anterior (formulário = 400, falha do handler = 500).
+- **Opções de compatibilidade para o CID** (todas desligadas por padrão, que mantém o comportamento anterior):
+  - **Monitor** (`ControlIdMonitorOptions`): `ParseFormWithoutContentType` lê como formulário o corpo sem `Content-Type` que pareça `campo=valor` (só com `AcceptForm`; JSON nunca é tomado por formulário); `InvalidPayloadStatus` (`int?`, padrão `null` = 400) responde esse status quando o corpo não pode ser interpretado e chama `OnFailedAsync` do sink; `MapSingularAlias` (padrão `true`) mapeia `api/notification/{endpoint}`, e `false` deixa o singular em 404.
+  - **Online** (`ControlIdOnlineOptions`): `TreatInvalidUserImageRequestAsNotFound` responde `UserImageNotFoundStatus` em `user_get_image` sem `user_id` válido (em vez de 400); `EnabledRoutes` (`null` = todas) limita as rotas mapeadas, as demais respondem 404, e um nome desconhecido falha no `MapControlIdOnline`; `IdentificationResponseCharset` envia `application/json; charset=utf-8` na resposta de identificação (padrão `application/json`). As chaves da resposta já saem em ordem fixa (`event`, `user_id`, `user_name`, `user_image`, `user_image_hash`, `portal_id`, `actions`, `duress`, `message`).
+  - **Resposta de identificação** (`OnlineAuthorization`): `UserIdText` e `PortalIdText` (padrão `null`) escrevem o id como número se o texto for inteiro e como string JSON caso contrário, inclusive `""`, em vez de omitir ou usar `null`.
+  - **Transporte** (`ControlIdDeviceOptions`): `ThrowOnErrorInSuccessBody` lança `ControlIdDeviceErrorException` quando um 2xx traz `{"error":"..."}` (o erro de sessão continua refazendo o login antes); `ThrowOnMissingObjectKey` faz `LoadObjectsAsync` lançar `ControlIdUnexpectedResponseException`, com o corpo, quando a chave do objeto não vem na resposta (`{"users":[]}` continua lista vazia).
 - **Cassetes gravados num iDFace real** (#67, #31): firmware 6.9.12, só com dados fictícios, cobrindo objetos de acesso, cartão, upsert pelo fallback e regravação de configuração; o `CassetteRegressionTests` reproduz os quatro.
 - **Avisos no log** ([ADR 0032](docs/adr/0032-revisao-da-api-para-a-1-0.md)): 1014 quando o cliente usa o login e a senha de fábrica (`admin`/`admin`), uma vez por equipamento no processo; 1015 quando `OpenDoorAsync` não descobre se a porta é relé ou SecBox e segue com a ação `door`, que não abre nada num equipamento com SecBox.
 
+- **`ControlIdUnexpectedResponseException`**: resposta 2xx cujo corpo não é JSON (uma página HTML de portal ou proxy, por exemplo) em um comando que espera JSON. Deriva de `ControlIdException` e traz o corpo recebido em `ResponseBody`.
+
 ### Changed
+- **Sessão expirada avisada pelo corpo renova o login**: além do HTTP 401, a resposta com `{"error":"...session..."}` (por exemplo `{"error":"Invalid session"}`), em 200 ou 400, refaz o login e repete o comando uma vez. Só corpos JSON pequenos são olhados; imagens, AFD e respostas grandes não são lidas. Se o erro persistir depois do novo login, ele é lançado como antes, sem laço.
+- **Resposta 2xx que não é JSON lança `ControlIdUnexpectedResponseException`** nos comandos que desserializam JSON (antes, `ControlIdException` genérica com "Resposta inválida"). **Migração:** quem captura `ControlIdException` continua funcionando.
 - **Mais comandos ausentes no iDFace 6.9.12** (#69): a matriz de capacidades inclui os que responderam "Invalid command" em campo (I/O, NTP, SecBox, OSDP, ícones, logs de VPN e Wi-Fi, entre outros; lista na [cobertura](docs/COBERTURA.md)). Com o firmware conhecido, eles lançam `ControlIdNotSupportedException` sem requisição.
 - **`SyncUserAsync` com uma assinatura só** (#69): `SyncUserAsync(desired, options = null, cancellationToken = default)`. **Migração:** quem passava o token como segundo argumento escreve `cancellationToken: token` ([guia](docs/migrando-para-0.12.md)).
 - **Coleções das respostas somente leitura** (#69): `DoorsState`, `IoState`, `ObjectMetadata`, `FaceImageResult`, `RemoteEnrollResult`, `WifiData`, `DaoNotification`, `RepUserPage` e `RepCsvImportResult` expõem `IReadOnlyList<T>` e `IReadOnlyDictionary<,>`. **Migração:** copie com `ToList()` quando precisar alterar.
@@ -355,7 +369,8 @@ Cobertura completa da documentação pública da API de acesso (veja [docs/COBER
 - `RepClient.GetAfdFileFromNsrAsync`/`GetAfdFileFromDateAsync`/`GetAfdFileAsync` devolvem o AFD interpretado.
 - `RepClient` (REP iDClass): about, informações do sistema, data/hora, usuários (PIS/CPF) e download de AFD (incluindo modo Portaria 671).
 
-[Unreleased]: https://github.com/DaviLuisSantos/ControlId.Net/compare/v0.11.0-alpha.1...HEAD
+[Unreleased]: https://github.com/DaviLuisSantos/ControlId.Net/compare/v0.12.0-alpha.2...HEAD
+[0.12.0-alpha.2]: https://github.com/DaviLuisSantos/ControlId.Net/compare/v0.11.0-alpha.1...v0.12.0-alpha.2
 [0.11.0-alpha.1]: https://github.com/DaviLuisSantos/ControlId.Net/compare/v0.10.0-alpha.1...v0.11.0-alpha.1
 [0.10.0-alpha.1]: https://github.com/DaviLuisSantos/ControlId.Net/compare/v0.9.0-alpha.1...v0.10.0-alpha.1
 [0.9.0-alpha.1]: https://github.com/DaviLuisSantos/ControlId.Net/compare/v0.8.0-alpha.1...v0.9.0-alpha.1

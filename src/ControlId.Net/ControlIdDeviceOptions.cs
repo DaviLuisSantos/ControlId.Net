@@ -66,6 +66,24 @@ public sealed class ControlIdDeviceOptions
     public ExceptionResponseBody ExceptionResponseBody { get; set; } = ExceptionResponseBody.ErrorOnly;
 
     /// <summary>
+    /// Quando <see langword="true"/>, uma resposta 2xx cujo corpo é um objeto JSON com <c>error</c> em texto (ex.:
+    /// <c>{"error":"Invalid parameter"}</c>) lança <see cref="ControlIdDeviceErrorException"/>, como se o equipamento tivesse
+    /// respondido com HTTP de erro. Alguns firmwares respondem assim em escritas (<c>create_objects</c>,
+    /// <c>modify_objects</c>, <c>destroy_objects</c>...) e, por padrão, o cliente os trata como sucesso. Vale para os comandos
+    /// que devolvem JSON ou texto (não para imagens, AFD e outros downloads). O erro de sessão (<c>error</c> que menciona
+    /// "session") continua refazendo o login antes; só se persistir depois do novo login é que esta opção o lança. Padrão:
+    /// <see langword="false"/>.
+    /// </summary>
+    public bool ThrowOnErrorInSuccessBody { get; set; }
+
+    /// <summary>
+    /// Quando <see langword="true"/>, <c>LoadObjectsAsync</c> lança <see cref="ControlIdUnexpectedResponseException"/> (com o
+    /// corpo recebido) se a chave do objeto pedido (ex.: <c>users</c>) não vem na resposta, em vez de devolver uma lista
+    /// vazia. Uma lista vazia legítima (<c>{"users":[]}</c>) continua vazia. Padrão: <see langword="false"/>.
+    /// </summary>
+    public bool ThrowOnMissingObjectKey { get; set; }
+
+    /// <summary>
     /// Impressão digital SHA-256 do certificado do equipamento (hexadecimal; aceita <c>:</c> e espaços). Com ela, só esse
     /// certificado é aceito, mesmo autoassinado, e <see cref="AcceptAnyServerCertificate"/> é ignorado: é o jeito seguro de
     /// falar com o REP iDClass. Obtenha o valor com <see cref="ControlIdCertificates.GetServerCertificateSha256Async"/>.

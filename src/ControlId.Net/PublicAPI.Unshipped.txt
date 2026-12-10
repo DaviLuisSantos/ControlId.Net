@@ -74,3 +74,16 @@ ControlId.Rep.RepCsvImportResult.ErrorRows.get -> System.Collections.Generic.IRe
 *REMOVED*ControlId.Rep.RepCsvImportResult.ErrorRows.get -> System.Collections.Generic.List<int>!
 ControlId.Rep.RepUserPage.Users.get -> System.Collections.Generic.IReadOnlyList<ControlId.Rep.RepUser!>!
 *REMOVED*ControlId.Rep.RepUserPage.Users.get -> System.Collections.Generic.List<ControlId.Rep.RepUser!>!
+ControlId.ControlIdUnexpectedResponseException
+ControlId.ControlIdUnexpectedResponseException.ControlIdUnexpectedResponseException(string! message, System.Net.HttpStatusCode? statusCode, string! responseBody, System.Exception? innerException = null) -> void
+ControlId.ControlIdUnexpectedResponseException.ResponseBody.get -> string!
+ControlId.Access.Online.OnlineIdentificationEvent.RawBody.get -> string!
+static ControlId.Access.Online.OnlineEvents.Parse(string! endpoint, System.Collections.Generic.IEnumerable<System.Collections.Generic.KeyValuePair<string!, string!>>! values, byte[]? body, string? rawBody) -> ControlId.Access.Online.OnlineIdentificationEvent?
+ControlId.Access.Online.OnlineAuthorization.UserIdText.get -> string?
+ControlId.Access.Online.OnlineAuthorization.UserIdText.set -> void
+ControlId.Access.Online.OnlineAuthorization.PortalIdText.get -> string?
+ControlId.Access.Online.OnlineAuthorization.PortalIdText.set -> void
+ControlId.ControlIdDeviceOptions.ThrowOnErrorInSuccessBody.get -> bool
+ControlId.ControlIdDeviceOptions.ThrowOnErrorInSuccessBody.set -> void
+ControlId.ControlIdDeviceOptions.ThrowOnMissingObjectKey.get -> bool
+ControlId.ControlIdDeviceOptions.ThrowOnMissingObjectKey.set -> void

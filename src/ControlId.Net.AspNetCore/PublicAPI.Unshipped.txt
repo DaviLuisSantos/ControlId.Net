@@ -1,1 +1,39 @@
 #nullable enable
+ControlId.AspNetCore.ControlIdRawRequest
+ControlId.AspNetCore.ControlIdRawRequest.Body.get -> byte[]!
+ControlId.AspNetCore.ControlIdRawRequest.ContentType.get -> string?
+ControlId.AspNetCore.ControlIdRawRequest.ControlIdRawRequest(string! path, string! query, string? contentType, byte[]! body, string? remoteIp) -> void
+ControlId.AspNetCore.ControlIdRawRequest.Path.get -> string!
+ControlId.AspNetCore.ControlIdRawRequest.Query.get -> string!
+ControlId.AspNetCore.ControlIdRawRequest.RemoteIp.get -> string?
+ControlId.AspNetCore.IControlIdRawCallbackSink
+ControlId.AspNetCore.IControlIdRawCallbackSink.OnFailedAsync(ControlId.AspNetCore.ControlIdRawRequest! request, System.Exception! exception, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task!
+ControlId.AspNetCore.IControlIdRawCallbackSink.OnReceivedAsync(ControlId.AspNetCore.ControlIdRawRequest! request, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task!
+static Microsoft.Extensions.DependencyInjection.ControlIdServiceCollectionExtensions.AddControlIdRawCallbackSink<TSink>(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+ControlId.AspNetCore.ControlIdMonitorOptions
+ControlId.AspNetCore.ControlIdMonitorOptions.AcceptForm.get -> bool
+ControlId.AspNetCore.ControlIdMonitorOptions.AcceptForm.set -> void
+ControlId.AspNetCore.ControlIdMonitorOptions.AlwaysOk.get -> bool
+ControlId.AspNetCore.ControlIdMonitorOptions.AlwaysOk.set -> void
+ControlId.AspNetCore.ControlIdMonitorOptions.ControlIdMonitorOptions() -> void
+ControlId.AspNetCore.ControlIdOnlineOptions.AdditionalIdentificationRoutes.get -> System.Collections.Generic.IList<string!>!
+ControlId.AspNetCore.ControlIdOnlineOptions.DeviceIsAliveGetBody.get -> string?
+ControlId.AspNetCore.ControlIdOnlineOptions.DeviceIsAliveGetBody.set -> void
+ControlId.AspNetCore.ControlIdOnlineOptions.NoCacheHeaders.get -> bool
+ControlId.AspNetCore.ControlIdOnlineOptions.NoCacheHeaders.set -> void
+ControlId.AspNetCore.ControlIdOnlineOptions.ParseFormWithoutContentType.get -> bool
+ControlId.AspNetCore.ControlIdOnlineOptions.ParseFormWithoutContentType.set -> void
+ControlId.AspNetCore.ControlIdOnlineOptions.UserImageNotFoundStatus.get -> int
+ControlId.AspNetCore.ControlIdOnlineOptions.UserImageNotFoundStatus.set -> void
+ControlId.AspNetCore.ControlIdMonitorOptions.ParseFormWithoutContentType.get -> bool
+ControlId.AspNetCore.ControlIdMonitorOptions.ParseFormWithoutContentType.set -> void
+ControlId.AspNetCore.ControlIdMonitorOptions.InvalidPayloadStatus.get -> int?
+ControlId.AspNetCore.ControlIdMonitorOptions.InvalidPayloadStatus.set -> void
+ControlId.AspNetCore.ControlIdMonitorOptions.MapSingularAlias.get -> bool
+ControlId.AspNetCore.ControlIdMonitorOptions.MapSingularAlias.set -> void
+ControlId.AspNetCore.ControlIdOnlineOptions.TreatInvalidUserImageRequestAsNotFound.get -> bool
+ControlId.AspNetCore.ControlIdOnlineOptions.TreatInvalidUserImageRequestAsNotFound.set -> void
+ControlId.AspNetCore.ControlIdOnlineOptions.EnabledRoutes.get -> System.Collections.Generic.IReadOnlyCollection<string!>?
+ControlId.AspNetCore.ControlIdOnlineOptions.EnabledRoutes.set -> void
+ControlId.AspNetCore.ControlIdOnlineOptions.IdentificationResponseCharset.get -> bool
+ControlId.AspNetCore.ControlIdOnlineOptions.IdentificationResponseCharset.set -> void

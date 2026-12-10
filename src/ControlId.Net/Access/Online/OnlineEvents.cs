@@ -39,7 +39,7 @@ public enum OnlineIdentificationKind
 
 /// <summary>
 /// Tentativa de acesso enviada pelo equipamento no modo online. O servidor responde com uma
-/// <see cref="OnlineAuthorization"/>. Use <see cref="OnlineEvents.Parse"/> para obter o tipo concreto.
+/// <see cref="OnlineAuthorization"/>. Use <see cref="OnlineEvents.Parse(string, IEnumerable{KeyValuePair{string, string}}, byte[])"/> para obter o tipo concreto.
 /// </summary>
 public abstract class OnlineIdentificationEvent
 {
@@ -93,6 +93,13 @@ public abstract class OnlineIdentificationEvent
 
     /// <summary>Todos os campos recebidos, como texto (para os que não têm propriedade).</summary>
     public IReadOnlyDictionary<string, string> Values { get; }
+
+    /// <summary>
+    /// Corpo da requisição como o equipamento o enviou, em texto UTF-8 (sem a marca de ordem de bytes). Vazio quando o
+    /// evento não veio de uma requisição HTTP (ex.: criado por <see cref="OnlineEvents.Parse(string, IEnumerable{KeyValuePair{string, string}}, byte[])"/>).
+    /// Serve a quem guarda o evento bruto; na biometria o corpo é binário e o texto não é fiel aos bytes (use <see cref="BiometricEvent.Data"/>).
+    /// </summary>
+    public string RawBody { get; internal set; } = string.Empty;
 
     internal static string DecodeIdentifier(long id)
     {
@@ -357,7 +364,31 @@ public static class OnlineEvents
     /// <param name="values">Campos do formulário e da query string (a biometria manda tudo na query).</param>
     /// <param name="body">Corpo binário da biometria; ignorado nos demais.</param>
     /// <returns><c>null</c> se a rota não for de identificação.</returns>
-    public static OnlineIdentificationEvent? Parse(string endpoint, IEnumerable<KeyValuePair<string, string>> values, byte[]? body = null)
+    public static OnlineIdentificationEvent? Parse(string endpoint, IEnumerable<KeyValuePair<string, string>> values, byte[]? body = null) =>
+        Parse(endpoint, values, body, rawBody: null);
+
+    /// <summary>
+    /// Igual a <see cref="Parse(string, IEnumerable{KeyValuePair{string, string}}, byte[])"/>, guardando em
+    /// <see cref="OnlineIdentificationEvent.RawBody"/> o corpo recebido como texto.
+    /// </summary>
+    /// <param name="endpoint">Rota chamada, com ou sem <c>.fcgi</c> e caminho.</param>
+    /// <param name="values">Campos do formulário e da query string.</param>
+    /// <param name="body">Corpo binário da biometria; ignorado nos demais.</param>
+    /// <param name="rawBody">Corpo da requisição como texto; <see langword="null"/> vira vazio.</param>
+    /// <returns><c>null</c> se a rota não for de identificação.</returns>
+    public static OnlineIdentificationEvent? Parse(
+        string endpoint, IEnumerable<KeyValuePair<string, string>> values, byte[]? body, string? rawBody)
+    {
+        var parsed = ParseCore(endpoint, values, body);
+        if (parsed is not null)
+        {
+            parsed.RawBody = rawBody ?? string.Empty;
+        }
+
+        return parsed;
+    }
+
+    private static OnlineIdentificationEvent? ParseCore(string endpoint, IEnumerable<KeyValuePair<string, string>> values, byte[]? body)
     {
         if (endpoint is null)
         {

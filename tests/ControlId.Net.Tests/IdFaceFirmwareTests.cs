@@ -64,7 +64,7 @@ public class IdFaceFirmwareTests
     [Fact]
     public async Task Other_configuration_errors_are_not_swallowed()
     {
-        var device = LoggedDevice().On("get_configuration.fcgi", HttpStatusCode.BadRequest, """{"error":"Invalid session","code":1}""");
+        var device = LoggedDevice().On("get_configuration.fcgi", HttpStatusCode.BadRequest, """{"error":"Invalid parameter","code":1}""");
         using var client = new AccessClient(Options, device.CreateClient());
 
         await Assert.ThrowsAnyAsync<ControlIdException>(() => client.GetConfigurationSectionAsync<GeneralSettings>());

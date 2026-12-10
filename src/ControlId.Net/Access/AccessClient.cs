@@ -123,8 +123,21 @@ public sealed partial class AccessClient : IAccessClient, IControlIdClientDiagno
             throw new ArgumentNullException(nameof(request));
         }
 
-        var response = await _transport.PostAsync<Dictionary<string, List<T>>>("load_objects.fcgi", request, cancellationToken).ConfigureAwait(false);
-        return response.TryGetValue(request.Object, out var items) ? items : new List<T>();
+        var (response, text) = await _transport.PostWithTextAsync<Dictionary<string, List<T>>>("load_objects.fcgi", request, cancellationToken).ConfigureAwait(false);
+        if (response.TryGetValue(request.Object, out var items))
+        {
+            return items;
+        }
+
+        if (_transport.Options.ThrowOnMissingObjectKey)
+        {
+            throw new ControlIdUnexpectedResponseException(
+                $"'load_objects.fcgi' não trouxe a chave '{request.Object}' na resposta.",
+                System.Net.HttpStatusCode.OK,
+                _transport.CaptureUnexpectedBody(text));
+        }
+
+        return new List<T>();
     }
 
     /// <inheritdoc/>

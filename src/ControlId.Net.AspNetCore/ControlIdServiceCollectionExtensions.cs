@@ -138,6 +138,24 @@ public static class ControlIdServiceCollectionExtensions
         return services;
     }
 
+    /// <summary>
+    /// Registra o <see cref="IControlIdRawCallbackSink"/> que recebe o corpo bruto de todo callback das rotas do pacote,
+    /// antes da autenticação, do limite de tamanho e do <c>Parse</c>. O <typeparamref name="TSink"/> é scoped (pode
+    /// receber DbContext etc.). Há um só sink: um novo registro substitui o anterior.
+    /// </summary>
+    /// <param name="services">Coleção de serviços.</param>
+    public static IServiceCollection AddControlIdRawCallbackSink<TSink>(this IServiceCollection services)
+        where TSink : class, IControlIdRawCallbackSink
+    {
+        if (services is null)
+        {
+            throw new ArgumentNullException(nameof(services));
+        }
+
+        services.Replace(ServiceDescriptor.Scoped<IControlIdRawCallbackSink, TSink>());
+        return services;
+    }
+
     private static PushServer CreatePushServer(IServiceProvider provider)
     {
         var options = provider.GetRequiredService<IOptions<PushServerOptions>>().Value;

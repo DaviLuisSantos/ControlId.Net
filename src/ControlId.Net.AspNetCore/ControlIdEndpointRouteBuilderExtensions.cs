@@ -61,7 +61,8 @@ public static class ControlIdEndpointRouteBuilderExtensions
     /// </para>
     /// <para>
     /// As rotas são fechadas por padrão (401): encadeie <c>RequireControlIdToken</c> ou, só em rede isolada,
-    /// <c>AllowAnonymousControlIdCallbacks()</c>. Todos os handlers rodam, mesmo que um falhe; se algum falhar, a resposta é 500.
+    /// <c>AllowAnonymousControlIdCallbacks()</c>. Todos os handlers rodam, mesmo que um falhe; se algum falhar, a resposta é 500
+    /// (ou 200, com <see cref="ControlIdMonitorOptions.AlwaysOk"/>). Formulários só com <see cref="ControlIdMonitorOptions.AcceptForm"/>.
     /// </para>
     /// </summary>
     /// <returns>O grupo das rotas (as duas grafias), para encadear <c>RequireHost</c>, <c>RequireControlIdToken</c>, filtros etc.</returns>
@@ -76,7 +77,9 @@ public static class ControlIdEndpointRouteBuilderExtensions
         var group = endpoints.MapGroup("/");
         var handler = CallbackTelemetry.Measure(CallbackTelemetry.Monitor, HandleMonitorAsync);
         group.MapPost(trimmed + "/{endpoint}", handler);
-        if (trimmed.EndsWith("notifications", StringComparison.Ordinal))
+        var mapSingular = (endpoints.ServiceProvider.GetService<IOptions<ControlIdMonitorOptions>>()?.Value
+            ?? new ControlIdMonitorOptions()).MapSingularAlias;
+        if (mapSingular && trimmed.EndsWith("notifications", StringComparison.Ordinal))
         {
             group.MapPost(trimmed.Substring(0, trimmed.Length - 1) + "/{endpoint}", handler);
         }
@@ -184,10 +187,23 @@ public static class ControlIdEndpointRouteBuilderExtensions
         await CallbackObservation.NotifyBeforeParseAsync(
             context, ControlIdCallbackKind.Monitor, authorizeFirst, MonitorQueryDeviceId(context), bytes).ConfigureAwait(false);
 
+        var monitorOptions = context.RequestServices.GetService<IOptions<ControlIdMonitorOptions>>()?.Value
+            ?? new ControlIdMonitorOptions();
         MonitorNotification notification;
         try
         {
-            notification = MonitorNotifications.Parse(endpoint, CallbackBody.ToText(bytes));
+            var text = CallbackBody.ToText(bytes);
+            var contentType = context.Request.ContentType;
+            if (monitorOptions.AcceptForm
+                && (MonitorForm.IsForm(contentType)
+                    || (monitorOptions.ParseFormWithoutContentType
+                        && string.IsNullOrWhiteSpace(contentType)
+                        && MonitorForm.LooksLikeForm(bytes))))
+            {
+                text = MonitorForm.ToJson(text);
+            }
+
+            notification = MonitorNotifications.Parse(endpoint, text);
         }
         catch (ControlIdException ex)
         {
@@ -203,7 +219,15 @@ public static class ControlIdEndpointRouteBuilderExtensions
                 }
 
                 Log.InvalidMonitorNotification(GetLogger(context), ex, endpoint);
-                context.Response.StatusCode = StatusCodes.Status400BadRequest;
+                if (monitorOptions.InvalidPayloadStatus is { } invalidStatus)
+                {
+                    await NotifySinkFailureAsync(context, ex).ConfigureAwait(false);
+                    context.Response.StatusCode = invalidStatus;
+                }
+                else
+                {
+                    context.Response.StatusCode = StatusCodes.Status400BadRequest;
+                }
             }
 
             return;
@@ -247,10 +271,40 @@ public static class ControlIdEndpointRouteBuilderExtensions
                 CallbackTelemetry.RecordHandler(CallbackTelemetry.Monitor, start, ex);
                 Log.MonitorHandlerFailed(GetLogger(context), ex, handler.GetType().FullName ?? handler.GetType().Name, endpoint);
                 failed = true;
+                if (monitorOptions.AlwaysOk)
+                {
+                    await NotifySinkFailureAsync(context, ex).ConfigureAwait(false);
+                }
             }
         }
 
-        context.Response.StatusCode = failed ? StatusCodes.Status500InternalServerError : StatusCodes.Status200OK;
+        context.Response.StatusCode = failed && !monitorOptions.AlwaysOk
+            ? StatusCodes.Status500InternalServerError
+            : StatusCodes.Status200OK;
+    }
+
+    /// <summary>Com <c>AlwaysOk</c> a exceção do handler não chega ao middleware: o sink é avisado aqui.</summary>
+    private static async Task NotifySinkFailureAsync(HttpContext context, Exception error)
+    {
+        var sink = context.RequestServices.GetService<IControlIdRawCallbackSink>();
+        var request = RawCallbackMiddleware.GetRequest(context);
+        if (sink is null || request is null)
+        {
+            return;
+        }
+
+        try
+        {
+            await (sink.OnFailedAsync(request, error, context.RequestAborted) ?? Task.CompletedTask).ConfigureAwait(false);
+        }
+        catch (OperationCanceledException) when (context.RequestAborted.IsCancellationRequested)
+        {
+            throw;
+        }
+        catch (Exception sinkEx)
+        {
+            Log.RawCallbackSinkFailedFailed(GetLogger(context), sinkEx, sink.GetType().FullName ?? sink.GetType().Name, request.Path);
+        }
     }
 
     private static bool TryGetDeviceId(HttpContext context, out long deviceId) =>
@@ -294,8 +348,19 @@ internal static class CallbackGuard
     }
 
     /// <summary>Uma instância de <see cref="CallbackRouteState"/> por rota do grupo (aviso 2006 uma vez por rota).</summary>
-    public static void AddRouteState(IEndpointConventionBuilder group) =>
+    public static void AddRouteState(IEndpointConventionBuilder group)
+    {
         group.Add(endpoint => endpoint.Metadata.Add(new CallbackRouteState()));
+
+        // Gancho do corpo bruto: convenção final, depois de o delegate da rota estar montado.
+        group.Finally(endpoint =>
+        {
+            if (endpoint is RouteEndpointBuilder { RequestDelegate: { } inner } route)
+            {
+                route.RequestDelegate = RawCallbackMiddleware.Wrap(inner);
+            }
+        });
+    }
 
     /// <summary>
     /// <see langword="true"/> quando a autorização depende do <c>deviceId</c> que pode estar no corpo (token por equipamento).
