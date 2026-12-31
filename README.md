@@ -145,6 +145,9 @@ and trigger a person at the device with `POST /simulator/identify`. It also simu
 [real-time dashboard](samples/ControlId.Net.Dashboard) at `http://localhost:8081`, which configures the device Monitor on
 its own and updates live (the demo at the top of this page).
 
+Further reading: [how to test an access-control integration without a device](https://portfolio.daviluis.dev/en/articles/controle-de-acesso-sem-hardware?utm_source=github)
+(article, fictional data) and the [case study](https://portfolio.daviluis.dev/en/projects/controlid-net?utm_source=github).
+
 ## Packages
 
 | Package | Purpose |
