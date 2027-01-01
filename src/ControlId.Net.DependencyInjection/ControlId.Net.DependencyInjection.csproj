@@ -21,6 +21,7 @@
 
   <ItemGroup Condition="'$(TargetFramework)' != 'netstandard2.0'">
     <!-- BackgroundService do guardião de configuração (AddControlIdConfigurationGuard). -->
+    <PackageReference Include="Microsoft.Extensions.Configuration" />
     <PackageReference Include="Microsoft.Extensions.Hosting.Abstractions" />
     <PackageReference Include="Microsoft.Extensions.Http" />
     <PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" />
