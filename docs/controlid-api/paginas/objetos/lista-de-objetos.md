@@ -20,9 +20,9 @@ Representa um usuário.
 | **end_time** | *int* | Inteiro representando até que data e hora (Unix timestamp) o usuário é válido. Se este campo for definido com valor igual a 0 a verificação não é feita. Já para um valor maior que 0, qualquer que seja o tipo de usuário, após a sua expiração ocorrerá a exclusão das credenciais como explicado em [Suporte a visitantes](../visitantes/introducao-visitas.md). |
 | **image_timestamp** | *int* | Inteiro representando a data e hora (Unix timestamp) em que a imagem do usuário foi cadastrada. Se o valor do campo for 0, o usuário não possui imagens cadastradas. Disponível nas versões **[V6](../particularidade-dos-produtos/versoes-de-firmware.md)**, **[V7](../particularidade-dos-produtos/versoes-de-firmware.md)** e **[V8](../particularidade-dos-produtos/versoes-de-firmware.md)**. |
 | **last_access** | *int* | Inteiro representando a data e hora (Unix timestamp) do último acesso feito pelo usuário. Se o valor deste campo for 0 o usuário ainda não fez seu primeiro acesso. |
-| **expires** | *int* | Campo reservado (legado), não utilizado pelo equipamento. Para definir a validade do usuário, utilize **begin_time** e **end_time**. |
-| **panic_password** | *string* | Hash da senha de pânico do usuário. Campo gerenciado pelo equipamento; não deve ser escrito diretamente por integradores. |
-| **panic_salt** | *string* | Salt usado para calcular o hash da senha de pânico (**panic_password**). Campo gerenciado pelo equipamento; não deve ser escrito diretamente por integradores. |
+| **expires** NEW! | *int* | Campo reservado (legado), não utilizado pelo equipamento. Para definir a validade do usuário, utilize **begin_time** e **end_time**. |
+| **panic_password** NEW! | *string* | Hash da senha de pânico do usuário. Campo gerenciado pelo equipamento; não deve ser escrito diretamente por integradores. |
+| **panic_salt** NEW! | *string* | Salt usado para calcular o hash da senha de pânico (**panic_password**). Campo gerenciado pelo equipamento; não deve ser escrito diretamente por integradores. |
 
 ### *change_logs*
 
@@ -161,7 +161,7 @@ Representa os PINs utilizados para identificação.
 | **id** | *int 64* | Identificador único de um PIN de identificação (**obrigatório**). |
 | **value** | *string* | Este campo indica o valor do PIN. Este também é o valor a ser recebido da API (**obrigatório e único, não podem existir dois PINs com mesmo *value* no banco de dados**). |
 | **user_id** | *int 64* | Identificador único do usuário ao qual pertence o PIN de identificação (**obrigatório e único, não podem existir dois PINs com mesmo *user_id* no banco de dados**). |
-| **pin_type** | *int* | Tipo do PIN: "0" (PIN comum) ou "1" (PIN de pânico). |
+| **pin_type** NEW! | *int* | Tipo do PIN: "0" (PIN comum) ou "1" (PIN de pânico). |
 
 ### *alarm_zones*
 
@@ -224,7 +224,7 @@ Representa as liberações agendadas de acesso.
 | **id** | *int 64* | Identificador único da liberação agendada (**obrigatório**). |
 | **name** | *string* | Nome da liberação agendada (**obrigatório**). |
 | **message** | *string* | Mensagem a ser exibida durante a liberação. |
-| **timestamp** | *int* | Data e hora (Unix timestamp) de controle interno da liberação agendada. Campo gerenciado pelo equipamento. Disponível nas versões **[V6](../particularidade-dos-produtos/versoes-de-firmware.md)**, **[V7](../particularidade-dos-produtos/versoes-de-firmware.md)** e **[V8](../particularidade-dos-produtos/versoes-de-firmware.md)**. |
+| **timestamp** NEW! | *int* | Data e hora (Unix timestamp) de controle interno da liberação agendada. Campo gerenciado pelo equipamento. Disponível nas versões **[V6](../particularidade-dos-produtos/versoes-de-firmware.md)**, **[V7](../particularidade-dos-produtos/versoes-de-firmware.md)** e **[V8](../particularidade-dos-produtos/versoes-de-firmware.md)**. |
 
 ### *actions*
 
@@ -395,7 +395,7 @@ Contém os logs de acesso do equipamento.
 | --- | --- | --- |
 | **id** | *int 64* | Identificador do log de acesso (**obrigatório**). |
 | **time** | *int* | Horário da ocorrência em Unix [Timestamp](http://pt.wikipedia.org/wiki/Era_Unix). |
-| **event** | *int* | Tipo do evento, pode ser:  1. Equipamento inválido 2. Parâmetros de identificação inválidos 3. Não identificado 4. Identificação pendente 5. Tempo de identificação esgotado 6. Acesso negado 7. Acesso concedido 8. Acesso pendente (usado quando o acesso depende de mais de uma pessoa) 9. Usuário não é administrador (usado quando um usuário tenta acessar o menu, mas não é administrador) 10. Acesso não identificado (quando o portal é aberto através da API e o motivo não é informado) 11. Acesso por botoeira 12. Acesso pela interface web 13. Desistência de entrada (*exclusivo para iDBlock*) 14. Sem resposta (nenhuma ação é tomada) 15. Acesso pela interfonia (*exclusivo para iDFace*)   Valores exclusivos dos **equipamentos da linha iDAccess**:  - 16: Acesso via OSDP (a partir da versão V5.9.4) - 17: Acesso negado por intertravamento (a partir da versão V5.16.0) - 18: Liberação pelo lado oposto (a partir da versão V5.20.0) |
+| **event** NEW! | *int* | Tipo do evento, pode ser:  1. Equipamento inválido 2. Parâmetros de identificação inválidos 3. Não identificado 4. Identificação pendente 5. Tempo de identificação esgotado 6. Acesso negado 7. Acesso concedido 8. Acesso pendente (usado quando o acesso depende de mais de uma pessoa) 9. Usuário não é administrador (usado quando um usuário tenta acessar o menu, mas não é administrador) 10. Acesso não identificado (quando o portal é aberto através da API e o motivo não é informado) 11. Acesso por botoeira 12. Acesso pela interface web 13. Desistência de entrada (*exclusivo para iDBlock*) 14. Sem resposta (nenhuma ação é tomada) 15. Acesso pela interfonia (*exclusivo para iDFace*)   Valores exclusivos dos **equipamentos da linha iDAccess**:  - 16: Acesso via OSDP (a partir da versão V5.9.4) - 17: Acesso negado por intertravamento (a partir da versão V5.16.0) - 18: Liberação pelo lado oposto (a partir da versão V5.20.0) |
 | **device_id** | *int 64* | Identificador do equipamento onde o evento de acesso ocorreu. |
 | **identifier_id** | *int* | Identificador do módulo de identificação que registrou o evento no equipamento. |
 | **user_id** | *int* | Identificador do usuário envolvido na ocorrência. |
@@ -407,9 +407,9 @@ Contém os logs de acesso do equipamento.
 | **card_value** | *int 64* | Número do cartão utilizado durante a identificação. |
 | **confidence** | *int 64* | Indica o grau de confiança do rosto reconhecido. O valor varia de 0 (mínimo) a 1800 (máximo). Disponível nas versões **[V6](../particularidade-dos-produtos/versoes-de-firmware.md)**, **[V7](../particularidade-dos-produtos/versoes-de-firmware.md)** e **[V8](../particularidade-dos-produtos/versoes-de-firmware.md)**. |
 | **mask** | *int 64* | Indica se o usuário está usando máscara ou não. O valor 1 indica a presença de máscara e o valor 0 indica que o usuário não está usando máscara. Disponível nas versões **[V6](../particularidade-dos-produtos/versoes-de-firmware.md)**, **[V7](../particularidade-dos-produtos/versoes-de-firmware.md)** e **[V8](../particularidade-dos-produtos/versoes-de-firmware.md)**. |
-| **log_type_id** | *int 64* | Identificador único do tipo de log, aplicável somente para o iDFlex Attendance (solução para marcação de ponto disponível apenas para exportação). |
-| **equipment_id** | *int 64* | Campo reservado (legado). Para identificar o equipamento, utilize **device_id**. |
-| **component_id** | *int* | Identificador do componente (por exemplo, leitor ou módulo externo) que originou o evento. |
+| **log_type_id** NEW! | *int 64* | Identificador do tipo (objeto [*log_types*](../objetos/lista-de-objetos.md#log_types)) selecionado na tela do equipamento no momento do acesso. Preenchido apenas quando o parâmetro **log_type** do módulo [*identifier*](../configuracoes/parametros-configuracao.md#identifier) está habilitado; caso contrário, vale -1. |
+| **equipment_id** NEW! | *int 64* | Campo reservado (legado). Para identificar o equipamento, utilize **device_id**. |
+| **component_id** NEW! | *int* | Identificador do componente (por exemplo, leitor ou módulo externo) que originou o evento. |
 
 ### *access_log_access_rules*
 
@@ -428,7 +428,7 @@ Contém os logs de alarmes do equipamento.
 | --- | --- | --- |
 | **id** | *int 64* | Identificador do log de alarme (**obrigatório**). |
 | **event** | *int* | Tipo do evento, pode ser:  1. Alarme ativado 2. Alarme desativado |
-| **cause** | *int* | Causa do evento, pode ser:  1. Zona de alarme 1 2. Zona de alarme 2 3. Zona de alarme 3 4. Zona de alarme 4 5. Zona de alarme 5 6. Porta aberta 7. Arrombamento de porta 8. Dedo de pânico 9. Violação do equipamento 10. Cartão de pânico  Os valores a partir de 11 dependem da linha do equipamento:  - Equipamentos da linha iDFace ([V6](../particularidade-dos-produtos/versoes-de-firmware.md)), iDFace Max ([V7](../particularidade-dos-produtos/versoes-de-firmware.md)) e iDFace e iDFace Max ([V8](../particularidade-dos-produtos/versoes-de-firmware.md)): 11 = Senha de pânico; 12 = PIN de pânico. - Equipamentos da linha iDAccess: 11 = Zona monitorada sem presença; 12 = Zona monitorada aberta; 13 = Senha de pânico; 14 = PIN de pânico; 15 = Violação de entrada supervisionada (a partir da versão V5.15.0).  Veja [Introdução ao Alarme](../alarme/introducao-ao-alarme.md). |
+| **cause** NEW! | *int* | Causa do evento, pode ser:  1. Zona de alarme 1 2. Zona de alarme 2 3. Zona de alarme 3 4. Zona de alarme 4 5. Zona de alarme 5 6. Porta aberta 7. Arrombamento de porta 8. Dedo de pânico 9. Violação do equipamento 10. Cartão de pânico  Os valores a partir de 11 dependem da linha do equipamento:  - Equipamentos da linha iDFace ([V6](../particularidade-dos-produtos/versoes-de-firmware.md)), iDFace Max ([V7](../particularidade-dos-produtos/versoes-de-firmware.md)) e iDFace e iDFace Max ([V8](../particularidade-dos-produtos/versoes-de-firmware.md)): 11 = Senha de pânico; 12 = PIN de pânico. - Equipamentos da linha iDAccess: 11 = Zona monitorada sem presença; 12 = Zona monitorada aberta; 13 = Senha de pânico; 14 = PIN de pânico; 15 = Violação de entrada supervisionada (a partir da versão V5.15.0).  Veja [Introdução ao Alarme](../alarme/introducao-ao-alarme.md). |
 | **user_id** | *int 64* | Identificador do usuário envolvido na ocorrência. |
 | **time** | *int* | Horário da ocorrência em Unix [Timestamp](http://pt.wikipedia.org/wiki/Era_Unix). |
 | **access_log_id** | *int* | Identificador do registro de log de acesso envolvido na ocorrência. |
@@ -443,7 +443,7 @@ Representa os equipamentos cadastrados e reconhecidos pelo dispositivo, incluind
 | **id** | *int 64* | Identificador do equipamento (**obrigatório**). |
 | **name** | *string* | Nome descritivo do equipamento (**obrigatório**). |
 | **ip** | *string* | Endereço do equipamento. Exemplo: 192.168.0.129 ou exemplo.controlid.com.br (**obrigatório**). |
-| **public_key** | *string Base64* | Chave pública do equipamento, usada na comunicação segura entre equipamentos. Campo gerenciado pelo equipamento; não deve ser escrito por integradores. |
+| **public_key** NEW! | *string Base64* | Chave pública do equipamento, usada na comunicação segura entre equipamentos. Campo gerenciado pelo equipamento; não deve ser escrito por integradores. |
 
 ### *user_access_rules*
 
@@ -502,8 +502,8 @@ Configura o módulo de acionamento externo (MAE/Security Box) usado no iDFlex, i
 | **door_sensor_enabled** | *bool* | Esse campo representa se o sensor de porta está habilitado ou não. |
 | **door_sensor_idle** | *bool* | Esse campo representa se o sensor de porta está NO = 1 ou NC = 0. |
 | **auto_close_enabled** | *int* | Inteiro (0 ou 1) indicando se o relé deverá fechar quando o sensor de porta abrir. |
-| **give_up_enabled** | *int* | Inteiro (0 ou 1) indicando se a detecção de desistência de entrada está habilitada. Disponível nos **equipamentos da linha iDAccess** e nas versões **[V6](../particularidade-dos-produtos/versoes-de-firmware.md)** e **[V7](../particularidade-dos-produtos/versoes-de-firmware.md)**. |
-| **rex_mode** | *int* | Modo de operação da botoeira (REX): "0" (sempre abre a porta) ou "1" (abre condicionalmente). |
+| **give_up_enabled** NEW! | *int* | Inteiro (0 ou 1) indicando se a detecção de desistência de entrada está habilitada. |
+| **rex_mode** NEW! | *int* | Modo de operação da botoeira (REX): "0" (sempre abre a porta) ou "1" (abre condicionalmente). |
 
 ### *contacts*
 
@@ -515,7 +515,7 @@ Permite manipular os contatos que podem ser utilizados em ligações de interfon
 | **name** | *string* | Nome do contato. |
 | **number** | *string* | Número (ramal) do contato. |
 | **info** | *string* | Informações adicionais sobre o contato. |
-| **user_id** | *int* | Identificador do usuário vinculado ao contato. Disponível nas versões **[V6](../particularidade-dos-produtos/versoes-de-firmware.md)**, **[V7](../particularidade-dos-produtos/versoes-de-firmware.md)** e **[V8](../particularidade-dos-produtos/versoes-de-firmware.md)**. |
+| **user_id** NEW! | *int* | Identificador do usuário vinculado ao contato. Disponível nas versões **[V6](../particularidade-dos-produtos/versoes-de-firmware.md)**, **[V7](../particularidade-dos-produtos/versoes-de-firmware.md)** e **[V8](../particularidade-dos-produtos/versoes-de-firmware.md)**. |
 
 ### *contact_groups*
 
@@ -587,7 +587,7 @@ Observação:
 | **identification** | *string* | Caso **event** seja *secbox* ou *door*, indica o id em texto da SecBox ou porta correspondente, caso **event** seja *catra*, indica o UUID do evento (**obrigatório**). |
 | **device_id** | *int 64* | Id associado ao equipamento que reportou o evento (**obrigatório**). |
 | **timestamp** | *int* | Horário da ocorrência em Unix [Timestamp](http://pt.wikipedia.org/wiki/Era_Unix) (**obrigatório**). |
-| **uuid** | *string* | Identificador único universal (UUID) do evento. Disponível nos **equipamentos da linha iDAccess** e nas versões **[V6](../particularidade-dos-produtos/versoes-de-firmware.md)** e **[V7](../particularidade-dos-produtos/versoes-de-firmware.md)**. |
+| **uuid** NEW! | *string* | Identificador único universal (UUID) do evento. |
 
 ### *custom_thresholds*
 
@@ -616,5 +616,5 @@ O objetivo do intertravamento remoto é impedir a abertura simultânea das porta
 | **password** | *string* | Senha do dispositivo remoto (dispositivo B). É a mesma senha utilizada para acessar a interface Web (**obrigatório**). |
 | **portal_name** | *string* | Nome da regra de intertravamento (**obrigatório**). |
 | **enabled** | *int* | Habilita ou desabilita esta regra de intertravamento. 1 = Habilitado, 0 = Desabilitado (**obrigatório**). |
-| **port** | *string* | Porta do dispositivo remoto (dispositivo B). |
-| **session_hash** | *string* | Sessão mantida pelo equipamento junto ao dispositivo remoto. Campo gerenciado pelo equipamento; não deve ser escrito por integradores. |
+| **port** NEW! | *string* | Porta do dispositivo remoto (dispositivo B). |
+| **session_hash** NEW! | *string* | Sessão mantida pelo equipamento junto ao dispositivo remoto. Campo gerenciado pelo equipamento; não deve ser escrito por integradores. |

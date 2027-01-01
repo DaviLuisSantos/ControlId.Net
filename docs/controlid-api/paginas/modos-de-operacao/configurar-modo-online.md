@@ -84,7 +84,7 @@ $.ajax({
 });
 ```
 
-**Observação:** O parâmetro *ihm_enterprise_mode* não está disponível em **equipamentos da linha iDFace Max com firmware [V7](../particularidade-dos-produtos/versoes-de-firmware.md)**. Nesses equipamentos, remova a linha `ihm_enterprise_mode: "0"` da requisição acima; caso contrário, a requisição falha.
+**Observação:** NEW! O parâmetro *ihm_enterprise_mode* não está disponível em **equipamentos da linha iDFace Max com firmware [V7](../particularidade-dos-produtos/versoes-de-firmware.md)**. Nesses equipamentos, remova a linha `ihm_enterprise_mode: "0"` da requisição acima; caso contrário, a requisição falha.
 
 ## Passo 4 - Verificar validade da sessão
 

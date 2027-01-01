@@ -56,7 +56,7 @@
 | `get_ac_log.fcgi` | POST | Sistema / Obter logs de sistema | [configuracoes/ferramentas-diagnostico](paginas/configuracoes/ferramentas-diagnostico.md) |
 | `get_audio_access_message.fcgi` | POST | Configurações / Download de mensagem sonora customizada | [particularidade-dos-produtos/mensagens-sonoras-acesso-idface](paginas/particularidade-dos-produtos/mensagens-sonoras-acesso-idface.md) |
 | `get_catra_info.fcgi` | GET | Cadastro facial / Obter informações da catraca | [reconhecimento-facial/informacoes-catraca](paginas/reconhecimento-facial/informacoes-catraca.md) |
-| `get_configuration.fcgi` | POST | Configurações / Buscar todas configurações (iDAccess/iDFit)<br>Configurações / Buscar todas configurações (iDBlock)<br>Configurações / Buscar todas configurações (iDBox)<br>Configurações / Buscar todas configurações (iDFlex)<br>Configurações / Visualizar configurações do módulo mifare | [configuracoes/obter-configuracoes](paginas/configuracoes/obter-configuracoes.md) |
+| `get_configuration.fcgi` | POST | Configurações / Buscar todas configurações (iDAccess/iDFit)<br>Configurações / Buscar todas configurações (iDBlock)<br>Configurações / Buscar todas configurações (iDBox)<br>Configurações / Buscar todas configurações (iDFlex)<br>Configurações / Visualizar configurações do módulo mifare | [configuracoes/obter-configuracoes](paginas/configuracoes/obter-configuracoes.md)<br>[sistema/obter-informacoes-do-sistema](paginas/sistema/obter-informacoes-do-sistema.md) |
 | `get_dual_sided_status.fcgi` | — | — | [changelog/setembro-2026](paginas/changelog/setembro-2026.md)<br>[sistema/dual-sided-secbox](paginas/sistema/dual-sided-secbox.md) |
 | `get_eap_tls_csr_file.fcgi` | — | — | [sistema/certificados-eap](paginas/sistema/certificados-eap.md) |
 | `get_hid_last_card.fcgi` | — | — | [changelog/setembro-2026](paginas/changelog/setembro-2026.md)<br>[hardware/modulo-rfid](paginas/hardware/modulo-rfid.md) |
@@ -65,8 +65,8 @@
 | `get_last_snapshot.fcgi` | — | — | [reconhecimento-facial/captura-de-camera](paginas/reconhecimento-facial/captura-de-camera.md) |
 | `get_ntp_server.fcgi` | — | — | [configuracoes/servidor-ntp](paginas/configuracoes/servidor-ntp.md) |
 | `get_ntp_server_status.fcgi` | — | — | [configuracoes/servidor-ntp](paginas/configuracoes/servidor-ntp.md) |
-| `get_oem_code.fcgi` | — | — | [sistema/obter-informacoes-do-sistema](paginas/sistema/obter-informacoes-do-sistema.md) |
-| `get_oem_downgrade_approved_versions.fcgi` | — | — | [changelog/setembro-2026](paginas/changelog/setembro-2026.md)<br>[sistema/firmware-aprovado-oem](paginas/sistema/firmware-aprovado-oem.md) |
+| `get_oem_code.fcgi` | — | — | [changelog/novembro-2026](paginas/changelog/novembro-2026.md)<br>[sistema/obter-informacoes-do-sistema](paginas/sistema/obter-informacoes-do-sistema.md) |
+| `get_oem_downgrade_approved_versions.fcgi` | — | — | [changelog/novembro-2026](paginas/changelog/novembro-2026.md)<br>[changelog/setembro-2026](paginas/changelog/setembro-2026.md)<br>[sistema/obter-informacoes-do-sistema](paginas/sistema/obter-informacoes-do-sistema.md) |
 | `get_openvpn_log.fcgi` | — | — | [changelog/setembro-2026](paginas/changelog/setembro-2026.md)<br>[configuracoes/ferramentas-diagnostico](paginas/configuracoes/ferramentas-diagnostico.md) |
 | `get_osdp_installation_mode.fcgi` | POST | Configurações / Status do Modo de Instalação | [sistema/configuracoes-de-rede](paginas/sistema/configuracoes-de-rede.md) |
 | `get_phone_icon.fcgi` | — | — | [particularidade-dos-produtos/interfonia-sip-idface](paginas/particularidade-dos-produtos/interfonia-sip-idface.md) |
@@ -152,7 +152,7 @@
 | `report_generate.fcgi` | POST | Objetos / Relatórios / Gerar Relatório | [modo-ponto/funcionamento](paginas/modo-ponto/funcionamento.md)<br>[objetos/exportar-relatorio](paginas/objetos/exportar-relatorio.md) |
 | `request_redirect.fcgi` | — | — | [sistema/redirecionar-requisicao](paginas/sistema/redirecionar-requisicao.md) |
 | `reset_crypto_key.fcgi` | — | — | [sistema/alterar-chave-de-seguranca-secbox](paginas/sistema/alterar-chave-de-seguranca-secbox.md) |
-| `reset_to_factory_default.fcgi` | POST | Sistema / Voltar todas configurações de fábrica<br>Sistema / Voltar configurações de fábrica exceto rede | [changelog/setembro-2026](paginas/changelog/setembro-2026.md)<br>[sistema/redefinir-as-configuracoes](paginas/sistema/redefinir-as-configuracoes.md) |
+| `reset_to_factory_default.fcgi` | POST | Sistema / Voltar todas configurações de fábrica<br>Sistema / Voltar configurações de fábrica exceto rede | [changelog/novembro-2026](paginas/changelog/novembro-2026.md)<br>[changelog/setembro-2026](paginas/changelog/setembro-2026.md)<br>[sistema/redefinir-as-configuracoes](paginas/sistema/redefinir-as-configuracoes.md) |
 | `save_screenshot.fcgi` | POST | Cadastro facial / Captura de câmera via API | [changelog/setembro-2026](paginas/changelog/setembro-2026.md)<br>[reconhecimento-facial/captura-de-camera](paginas/reconhecimento-facial/captura-de-camera.md) |
 | `secbox_is_active.fcgi` | — | — | [sistema/secbox](paginas/sistema/secbox.md) |
 | `secbox_serial_number.fcgi` | — | — | [sistema/secbox](paginas/sistema/secbox.md) |
@@ -166,8 +166,8 @@
 | `set_kiosk_icon.fcgi` | — | — | [particularidade-dos-produtos/modo-quiosque](paginas/particularidade-dos-produtos/modo-quiosque.md) |
 | `set_network_interlock.fcgi` | POST | Configurações / Configurar o Intertravamento via Rede | [changelog/setembro-2026](paginas/changelog/setembro-2026.md)<br>[configuracoes/intertravamento-via-rede](paginas/configuracoes/intertravamento-via-rede.md) |
 | `set_ntp_server.fcgi` | — | — | [configuracoes/servidor-ntp](paginas/configuracoes/servidor-ntp.md) |
-| `set_oem_approved_fw.fcgi` | — | — | [changelog/setembro-2026](paginas/changelog/setembro-2026.md)<br>[sistema/firmware-aprovado-oem](paginas/sistema/firmware-aprovado-oem.md) |
-| `set_oem_code.fcgi` | — | — | [sistema/obter-informacoes-do-sistema](paginas/sistema/obter-informacoes-do-sistema.md) |
+| `set_oem_approved_fw.fcgi` | — | — | [changelog/novembro-2026](paginas/changelog/novembro-2026.md)<br>[changelog/setembro-2026](paginas/changelog/setembro-2026.md)<br>[sistema/obter-informacoes-do-sistema](paginas/sistema/obter-informacoes-do-sistema.md) |
+| `set_oem_code.fcgi` | — | — | [changelog/novembro-2026](paginas/changelog/novembro-2026.md)<br>[sistema/obter-informacoes-do-sistema](paginas/sistema/obter-informacoes-do-sistema.md) |
 | `set_osdp_installation_mode.fcgi` | POST | Configurações / Habilitar o Modo de Instalação OSDP<br>Configurações / Desabilitar o Modo de Instalação OSDP | [sistema/configuracoes-de-rede](paginas/sistema/configuracoes-de-rede.md) |
 | `set_phone_icon.fcgi` | — | — | [particularidade-dos-produtos/interfonia-sip-idface](paginas/particularidade-dos-produtos/interfonia-sip-idface.md) |
 | `set_pjsip_audio_message.fcgi` | POST | Interfonia SIP / Carregar som de chamada personalizado | [particularidade-dos-produtos/interfonia-sip-idface](paginas/particularidade-dos-produtos/interfonia-sip-idface.md) |

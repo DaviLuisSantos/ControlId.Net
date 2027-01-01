@@ -4,8 +4,7 @@
 
 Esta página lista tudo o que foi adicionado a esta documentação na versão de setembro de 2026. O
 conteúdo novo é sinalizado ao longo da documentação com um selo
-NEW! na página ou seção afetada, e as linhas de tabela e parâmetros
-recém-adicionados aparecem destacados em amarelo.
+NEW! na página ou seção afetada.
 
 Todas as entradas abaixo são aditivas: nenhum endpoint ou parâmetro foi removido.
 
@@ -15,18 +14,18 @@ Todas as entradas abaixo são aditivas: nenhum endpoint ou parâmetro foi removi
 
 | Endpoint | Disponibilidade | Página |
 | --- | --- | --- |
-| `POST /face_template_extract_list.fcgi` | A partir do iDFace V6.x.x | [Operações de Template Facial](../reconhecimento-facial/operacoes-template-facial.md#extrair-templates-faciais-em-lote) |
-| `POST /face_template_enroll.fcgi` | A partir do iDFace V6.x.x | [Operações de Template Facial](../reconhecimento-facial/operacoes-template-facial.md#cadastrar-template-facial) |
-| `POST /face_template_destroy.fcgi` | A partir do iDFace V6.x.x | [Operações de Template Facial](../reconhecimento-facial/operacoes-template-facial.md#remover-template-facial) |
-| `GET /face_template_count_distinct.fcgi` | A partir do iDFace V6.x.x | [Operações de Template Facial](../reconhecimento-facial/operacoes-template-facial.md#contar-templates-cadastrados) |
-| `POST /remote_camera_calibration.fcgi` | Apenas iDFace V6.x.x | [Calibração remota da câmera](../reconhecimento-facial/calibracao-da-camera.md#post-remote_camera_calibrationfcgi) |
-| `POST /cancel_remote_camera_calibration.fcgi` | Apenas iDFace V6.x.x | [Calibração remota da câmera](../reconhecimento-facial/calibracao-da-camera.md#post-cancel_remote_camera_calibrationfcgi) |
-| `POST /camera_calibration_status.fcgi` | Apenas iDFace V6.x.x | [Calibração remota da câmera](../reconhecimento-facial/calibracao-da-camera.md#post-camera_calibration_statusfcgi) |
+| `POST /face_template_extract_list.fcgi` | A partir do iDFace **[V6](../particularidade-dos-produtos/versoes-de-firmware.md)** | [Operações de Template Facial](../reconhecimento-facial/operacoes-template-facial.md#extrair-templates-faciais-em-lote) |
+| `POST /face_template_enroll.fcgi` | A partir do iDFace **[V6](../particularidade-dos-produtos/versoes-de-firmware.md)** | [Operações de Template Facial](../reconhecimento-facial/operacoes-template-facial.md#cadastrar-template-facial) |
+| `POST /face_template_destroy.fcgi` | A partir do iDFace **[V6](../particularidade-dos-produtos/versoes-de-firmware.md)** | [Operações de Template Facial](../reconhecimento-facial/operacoes-template-facial.md#remover-template-facial) |
+| `GET /face_template_count_distinct.fcgi` | A partir do iDFace **[V6](../particularidade-dos-produtos/versoes-de-firmware.md)** | [Operações de Template Facial](../reconhecimento-facial/operacoes-template-facial.md#contar-templates-cadastrados) |
+| `POST /remote_camera_calibration.fcgi` | Apenas iDFace **[V6](../particularidade-dos-produtos/versoes-de-firmware.md)** | [Calibração remota da câmera](../reconhecimento-facial/calibracao-da-camera.md#post-remote_camera_calibrationfcgi) |
+| `POST /cancel_remote_camera_calibration.fcgi` | Apenas iDFace **[V6](../particularidade-dos-produtos/versoes-de-firmware.md)** | [Calibração remota da câmera](../reconhecimento-facial/calibracao-da-camera.md#post-cancel_remote_camera_calibrationfcgi) |
+| `POST /camera_calibration_status.fcgi` | Apenas iDFace **[V6](../particularidade-dos-produtos/versoes-de-firmware.md)** | [Calibração remota da câmera](../reconhecimento-facial/calibracao-da-camera.md#post-camera_calibration_statusfcgi) |
 
 ### Wi-Fi
 
-Disponível apenas em **equipamentos da linha iDFace e iDFace Max com firmware V8.x.x**. O suporte
-para **equipamentos da linha iDFace Max com firmware V7.x.x** por meio de um dongle Wi-Fi USB está
+Disponível apenas em **equipamentos da linha iDFace e iDFace Max com firmware [V8](../particularidade-dos-produtos/versoes-de-firmware.md)**. O suporte
+para **equipamentos da linha iDFace Max com firmware [V7](../particularidade-dos-produtos/versoes-de-firmware.md)** por meio de um dongle Wi-Fi USB está
 previsto.
 
 | Endpoint | Finalidade | Página |
@@ -65,9 +64,9 @@ estão documentados na nova página
 
 | Endpoint | Disponibilidade | Página |
 | --- | --- | --- |
-| `POST /recovery_password.fcgi` | Apenas iDFace Max V7.x.x | [Senha do modo de update](../sistema/senha-do-modo-de-update.md#post-recovery_passwordfcgi) |
-| `POST /get_oem_downgrade_approved_versions.fcgi` | Apenas iDFace Max V7.x.x | [Firmware aprovado pelo OEM](../sistema/firmware-aprovado-oem.md#post-get_oem_downgrade_approved_versionsfcgi) |
-| `POST /set_oem_approved_fw.fcgi` | Apenas iDFace Max V7.x.x | [Firmware aprovado pelo OEM](../sistema/firmware-aprovado-oem.md#post-set_oem_approved_fwfcgi) |
+| `POST /recovery_password.fcgi` | Apenas iDFace Max **[V7](../particularidade-dos-produtos/versoes-de-firmware.md)** | [Senha do modo de update](../sistema/senha-do-modo-de-update.md#post-recovery_passwordfcgi) |
+| `POST /get_oem_downgrade_approved_versions.fcgi` | Apenas iDFace Max **[V7](../particularidade-dos-produtos/versoes-de-firmware.md)** | [Firmware aprovado pelo OEM](../sistema/obter-informacoes-do-sistema.md#post-get_oem_downgrade_approved_versionsfcgi) |
+| `POST /set_oem_approved_fw.fcgi` | Apenas iDFace Max **[V7](../particularidade-dos-produtos/versoes-de-firmware.md)** | [Firmware aprovado pelo OEM](../sistema/obter-informacoes-do-sistema.md#post-set_oem_approved_fwfcgi) |
 | `POST /set_dual_sided_secret.fcgi` | Apenas linha iDAccess | [Dual sided do SecBox](../sistema/dual-sided-secbox.md#post-set_dual_sided_secretfcgi) |
 | `POST /get_dual_sided_status.fcgi` | Apenas linha iDAccess | [Dual sided do SecBox](../sistema/dual-sided-secbox.md#post-get_dual_sided_statusfcgi) |
 | `POST /dual_sided_query.fcgi` | Apenas linha iDAccess | [Dual sided do SecBox](../sistema/dual-sided-secbox.md#post-dual_sided_queryfcgi) |
@@ -76,7 +75,7 @@ estão documentados na nova página
 
 | Endpoint | Disponibilidade | Página |
 | --- | --- | --- |
-| `POST /io_state.fcgi` | Apenas iDFace Max V7.x.x | [Diagnóstico de entradas e saídas](../hardware/diagnostico-de-entradas-e-saidas.md#post-io_statefcgi) |
+| `POST /io_state.fcgi` | Apenas iDFace Max **[V7](../particularidade-dos-produtos/versoes-de-firmware.md)** | [Diagnóstico de entradas e saídas](../hardware/diagnostico-de-entradas-e-saidas.md#post-io_statefcgi) |
 
 ## Novas páginas
 
@@ -84,7 +83,7 @@ estão documentados na nova página
 | --- | --- |
 | [Gerenciamento de Chaves do Leitor HID](../hardware/gerenciamento-de-chaves-hid.md) | A hierarquia de chaves do OMNIKEY, os modos de injeção plain e wrapped, e os sete endpoints de chave/OID |
 | [Senha do modo de update](../sistema/senha-do-modo-de-update.md) | Definir, remover e consultar a senha do modo de update |
-| [Firmware aprovado pelo OEM](../sistema/firmware-aprovado-oem.md) | Versões aprovadas para downgrade OEM e definição da versão de firmware aprovada |
+| [Firmware aprovado pelo OEM](../sistema/obter-informacoes-do-sistema.md#firmware-aprovado-pelo-oem) | Versões aprovadas para downgrade OEM e definição da versão de firmware aprovada |
 | [Diagnóstico de entradas e saídas](../hardware/diagnostico-de-entradas-e-saidas.md) | Estado de todos os GPIOs, relés e SecBoxes em uma única chamada |
 | [Dual sided do SecBox](../sistema/dual-sided-secbox.md) | Configuração do dual sided, segredo compartilhado, estado e a rota de consulta entre os pares |
 | [Calibração remota da câmera](../reconhecimento-facial/calibracao-da-camera.md) | Iniciar, cancelar e acompanhar a calibração da câmera |
@@ -164,7 +163,7 @@ Parâmetros que a API já aceitava, mas que não constavam na documentação.
 | `POST /set_system_network.fcgi` | Os parâmetros de DNS se chamam **primary_dns** e **secondary_dns**. Estavam documentados como *dns_primary* e *dns_secondary*, nomes que o equipamento ignora. |
 | `POST /system_information.fcgi` | Mesma correção nos campos de resposta: **primary_dns** e **secondary_dns**. |
 | `POST /face_template_enroll.fcgi` | O parâmetro **match** tem padrão `true`, e não `false`. Faces duplicadas são recusadas, a menos que ele seja explicitamente definido como `false`. |
-| [Operações de Template Facial](../reconhecimento-facial/operacoes-template-facial.md) | Disponibilidade corrigida para **equipamentos da linha iDFace com firmware V6.x.x** em diante (antes constava V7.x.x). |
+| [Operações de Template Facial](../reconhecimento-facial/operacoes-template-facial.md) | Disponibilidade corrigida para **equipamentos da linha iDFace com firmware [V6](../particularidade-dos-produtos/versoes-de-firmware.md)** em diante (antes constava **[V7](../particularidade-dos-produtos/versoes-de-firmware.md)**). |
 | *sec_boxs* **out_mode** | Descrição dos valores atualizada: `"ID"` para transmissão do user_id, `"CARD"` (padrão) para cartões autorizados, `"RELAY_CARD"` para qualquer cartão. |
 | `GET /device_rfid_module.fcgi` | Esclarecido que o campo **module** retorna `"HID"` em equipamentos construídos em torno do OMNIKEY Reader Core. |
 

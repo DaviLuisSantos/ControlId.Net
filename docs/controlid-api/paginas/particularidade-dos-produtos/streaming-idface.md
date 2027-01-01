@@ -194,6 +194,33 @@ $.ajax({
 });
 ```
 
+### Descoberta ONVIF (WS-Discovery)
+
+Por padrão, o iDFace é encontrado automaticamente na rede por softwares e gravadores compatíveis com ONVIF, por meio do protocolo WS-Discovery. Para que o equipamento deixe de responder a essas buscas, deve-se desabilitar o parâmetro `onvif_discoverable` do módulo `video_stream`. O valor padrão é "1" (habilitado).
+
+Com o parâmetro em "0", o serviço ONVIF continua funcionando normalmente para quem informar diretamente o endereço IP e a porta do equipamento (`onvif_port`); apenas a descoberta automática na rede é desativada.
+
+Essa configuração pode ser feita na GUI, na interface WEB ou via API. Diferente dos demais parâmetros desta seção, a alteração é aplicada sem a necessidade de reiniciar o equipamento.
+
+#### Exemplo de requisição
+
+Esta requisição desabilita a descoberta do equipamento via ONVIF.
+
+```
+$.ajax({
+    url: "/set_configuration.fcgi?session=" + session,
+    type: 'POST',
+    contentType: 'application/json',
+    data: JSON.stringify(
+        {
+            "video_stream": {
+                "onvif_discoverable": "0"
+            }
+        }
+    )
+});
+```
+
 ## Parametrizações de visualização
 
 O controlador de acesso iDFace também é capaz de transmitir o vídeo de sua câmera com resolução de 360x640, com a possibilidade de configurar o espelhamento da imagem a fim de melhorar a visualização do local.

@@ -189,8 +189,8 @@ Recomendações sobre formato e tamanho das imagens, além de posicionamento de 
 - **user_id** *(int64)* : Identificador do usuário cuja foto será atribuída (**obrigatório**).
 - **timestamp** *(int)* : Timestamp no formato Unix Timestamp a ser registrado para o cadastro da foto (**obrigatório**).
 - **match** *(int)* : Assume os valores 0 ou 1. Quando seu valor é 1, o cadastro da foto deverá ser rejeitado se o rosto já estiver cadastrado para outro usuário. Para cadastros em massa, é recomendável não verificar duplicados (match = 0) para acelerar o processo.
-- **bypass_quality_score** *(int)*: Assume os valores 0 ou 1. Quando seu valor é 1, ignora a verificação de qualidade da imagem no cadastro da foto. Padrão: 0.
-- **import** *(int)*: Assume os valores 0 ou 1. Quando seu valor é 1 e o equipamento está no modo de cadastro facial estrito, a foto é avaliada com os critérios de qualidade do modo padrão, sem as verificações de imagem em escala de cinza e de múltiplos rostos. Padrão: 0. Disponível nas versões **[V6](../particularidade-dos-produtos/versoes-de-firmware.md)**, **[V7](../particularidade-dos-produtos/versoes-de-firmware.md)** e **[V8](../particularidade-dos-produtos/versoes-de-firmware.md)**.
+- **bypass_quality_score** NEW! *(int)*: Assume os valores 0 ou 1. Quando seu valor é 1, ignora a verificação de qualidade da imagem no cadastro da foto. Padrão: 0.
+- **import** NEW! *(int)*: Assume os valores 0 ou 1. Quando seu valor é 1 e o equipamento está no modo de cadastro facial estrito, a foto é avaliada com os critérios de qualidade do modo padrão, sem as verificações de imagem em escala de cinza e de múltiplos rostos. Padrão: 0. Disponível nas versões **[V6](../particularidade-dos-produtos/versoes-de-firmware.md)**, **[V7](../particularidade-dos-produtos/versoes-de-firmware.md)** e **[V8](../particularidade-dos-produtos/versoes-de-firmware.md)**.
 
 > **Esses parâmetros são passados na Query String.**
 
@@ -211,8 +211,8 @@ O parâmetro **bypass_quality_score** existe para facilitar a migração de banc
 - **errors** *(array de objetos JSON)* : Lista contendo um ou mais erros justificando um cadastro mal-sucedido. Para cada erro:
   > - **code** *(int)* : Código correspondente ao erro informado.
   > - **message** *(string)* : Mensagem descrevendo o erro.
-  > - **info** *(objeto JSON)*: Retornado apenas com o erro de código 3 ("Face exists"). Contém **match_user_id** *(int64)*, o ID do usuário cuja face corresponde à foto enviada, e **match_score** *(int)*, a pontuação da correspondência. Em alguns equipamentos com firmware [V6](../particularidade-dos-produtos/versoes-de-firmware.md), a pontuação é retornada em **match_confidence** *(int)* no lugar de **match_score**. A partir dos **equipamentos da linha iDFace Max com firmware [V7](../particularidade-dos-produtos/versoes-de-firmware.md)**, contém também **match_similarity** *(int)*, o grau de similaridade entre as faces.
-- **face_template** *(string)*: Template facial extraído da foto, em Base64. Retornado apenas quando a foto é aceita e a configuração **return_face_template** do módulo **enroller** está em 1.
+  > - **info** NEW! *(objeto JSON)*: Retornado apenas com o erro de código 3 ("Face exists"). Contém **match_user_id** *(int64)*, o ID do usuário cuja face corresponde à foto enviada, e **match_score** *(int)*, a pontuação da correspondência. Em alguns equipamentos com firmware [V6](../particularidade-dos-produtos/versoes-de-firmware.md), a pontuação é retornada em **match_confidence** *(int)* no lugar de **match_score**. A partir dos **equipamentos da linha iDFace Max com firmware [V7](../particularidade-dos-produtos/versoes-de-firmware.md)**, contém também **match_similarity** *(int)*, o grau de similaridade entre as faces.
+- **face_template** NEW! *(string)*: Template facial extraído da foto, em Base64. Retornado apenas quando a foto é aceita e a configuração **return_face_template** do módulo **enroller** está em 1.
 
 #### Erros possíveis da imagem a ser cadastrada
 
@@ -287,7 +287,7 @@ Recomendações sobre formato e tamanho das imagens, além de posicionamento de 
 
 - **match** *(bool)* : Indica se o cadastro das fotos deverá rejeitar aquelas cujos rostos já estiverem cadastrados para outros usuários. Para cadastros em massa, é recomendável não verificar duplicados (match = false) para acelerar o processo.
 - **user_images** *(array de objetos JSON)* : Cada elemento deverá ser um objeto JSON contendo os membros **user_id**, **timestamp** e **image** (a imagem em Base64), todos **obrigatórios**.
-- **bypass_quality_score** *(bool)*: Ignora a verificação de qualidade da imagem no cadastro das fotos. Padrão: false.
+- **bypass_quality_score** NEW! *(bool)*: Ignora a verificação de qualidade da imagem no cadastro das fotos. Padrão: false.
 
 Atenção: uso de bypass_quality_score
 
@@ -295,7 +295,7 @@ O parâmetro **bypass_quality_score** existe para facilitar a migração de banc
 
 *Resposta*
 
-- **results** *(array de objetos JSON)* : Lista dos resultados individuais para o cadastro de cada foto enviada na requisição. Cada objeto de resultado possui o mesmo formato de resposta que o da chamada *Cadastrar foto de usuário* acrescido do respectivo identificador de usuário (incluindo, quando aplicáveis, **face_template** e o objeto **info** nos erros).
+- **results** NEW! *(array de objetos JSON)* : Lista dos resultados individuais para o cadastro de cada foto enviada na requisição. Cada objeto de resultado possui o mesmo formato de resposta que o da chamada *Cadastrar foto de usuário* acrescido do respectivo identificador de usuário (incluindo, quando aplicáveis, **face_template** e o objeto **info** nos erros).
 
 #### Exemplo de requisição
 
@@ -434,7 +434,7 @@ Disponível nas versões **[V6](../particularidade-dos-produtos/versoes-de-firmw
 *Parâmetros*
 
 - Imagem, em formato binário, que será testada.
-- **match** *(int)*: Assume os valores 0 ou 1. Quando seu valor é 1 (padrão), o teste também verifica se o rosto já está cadastrado para outro usuário e, nesse caso, retorna o erro de código 3 ("Face exists"). **Esse parâmetro é passado na Query String.**
+- **match** NEW! *(int)*: Assume os valores 0 ou 1. Quando seu valor é 1 (padrão), o teste também verifica se o rosto já está cadastrado para outro usuário e, nesse caso, retorna o erro de código 3 ("Face exists"). **Esse parâmetro é passado na Query String.**
 
 *Resposta*
 

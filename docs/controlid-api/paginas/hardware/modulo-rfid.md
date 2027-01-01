@@ -56,7 +56,7 @@ Disponível nas versões **[V7](../particularidade-dos-produtos/versoes-de-firmw
 - **pac** *(string)*: Valor de credencial do cartão (PAC).
 - **type** *(string)*: Identificador do tipo de cartão.
 - **bits** *(int)*: Número de bits nos dados do cartão.
-- **custom** *(string)*: String hexadecimal do bloco `custom_data[custom_use_index]` (ver os parâmetros **hid_reader.card_process** e **hid_reader.custom_use_index** em [Parâmetros de Configuração](../configuracoes/parametros-configuracao.md#hid)) do último cartão lido, ou string vazia se não houver dado custom disponível/configurado.
+- **custom** NEW! *(string)*: String hexadecimal do bloco `custom_data[custom_use_index]` (ver os parâmetros **hid_reader.card_process** e **hid_reader.custom_use_index** em [Parâmetros de Configuração](../configuracoes/parametros-configuracao.md#hid)) do último cartão lido, ou string vazia se não houver dado custom disponível/configurado.
 
 #### Exemplo de requisição
 
